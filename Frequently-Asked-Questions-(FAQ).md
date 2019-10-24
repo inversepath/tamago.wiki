@@ -84,7 +84,7 @@ specific behaviors are implemented in a
 and that the resulting [language support differs from standard Go](https://tinygo.org/lang-supp).
 
 The TamaGo compiler modifications are however minimal on both the Go compiler
-(< ~1000k LOC changed) as well as the target application (only one import
+(< ~4000 LOC changed) as well as the target application (only one import
 required), with a clean separation/architecture from the rest of the Go
 compiler.
 

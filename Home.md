@@ -29,7 +29,7 @@ The TamaGo framework consists of the following components:
 
  - Go packages for board support.
 
-The modifications are meant to be minimal for both the Go compiler (< ~1000k
+The modifications are meant to be minimal for both the Go compiler (< ~3000
 LOC changed) and the target application (one import required), with a clean
 separation/architecture from the rest of the Go compiler.
 
