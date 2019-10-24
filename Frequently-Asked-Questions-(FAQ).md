@@ -36,7 +36,7 @@ guess you can call it TamaGotchi ＼(＾O＾)／.
 
 TamaGo is in early stages of development, for now the I/O support is limited to
 serial communication (using the `imx6` [UART driver](https://github.com/inversepath/tamago/tree/master/imx6/uart.go))
-which on the [usbarmory/mark-two](https://github.com/inversepath/tamago/tree/master/usbarmory/mark-two)
+which on the [USB armory Mk II](https://github.com/inversepath/tamago/tree/master/usbarmory)
 board can be used for serial or Bluetooth communication.
 
 In the short term we plan to piggyback on the U-Boot bootloader network functions

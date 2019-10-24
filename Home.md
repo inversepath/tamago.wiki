@@ -47,7 +47,7 @@ The following table summarizes currently supported SoCs and boards.
 
 | SoC           | Board                                                             | SoC package                                                    | Board package                                                                              |
 |---------------|-------------------------------------------------------------------|----------------------------------------------------------------|--------------------------------------------------------------------------------------------|
-| NXP i.MX6 ULL | [USB armory Mk II](https://github.com/inversepath/usbarmory/wiki) | [imx6](https://github.com/inversepath/tamago/tree/master/imx6) | [usbarmory/mark-two](https://github.com/inversepath/tamago/tree/master/usbarmory/mark-two) |
+| NXP i.MX6ULL | [USB armory Mk II](https://github.com/inversepath/usbarmory/wiki) | [imx6](https://github.com/inversepath/tamago/tree/master/imx6) | [usbarmory/mark-two](https://github.com/inversepath/tamago/tree/master/usbarmory) |
 
 Compiling
 =========
@@ -92,6 +92,13 @@ can be launched as follows:
 ```
 make clean && make qemu
 ```
+
+Additional resources
+====================
+
+* [Internals](https://github.com/inversepath/tamago/wiki/Internals)
+* [Go stdlib support](https://github.com/inversepath/tamago/wiki/Import-report)
+* [FAQ](https://github.com/inversepath/tamago/Frequently-Asked-Questions-(FAQ))
 
 Maintainers
 ===========
