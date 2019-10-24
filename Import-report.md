@@ -2,149 +2,149 @@
 
 The following import test has been performed with `GOOS=tamago` and `GOARCH=arm`.
 
-| Package | Imported? | Failure reason |
-| --- | --- | --- |
-| archive/tar |  ok  | | 
-| archive/zip |  ok  | | 
-| bufio |  ok  | | 
-| bytes |  ok  | | 
-| compress/bzip2 |  ok  | | 
-| compress/flate |  ok  | | 
-| compress/gzip |  ok  | | 
-| compress/lzw |  ok  | | 
-| compress/zlib |  ok  | | 
-| container/heap |  ok  | | 
-| container/list |  ok  | | 
-| container/ring |  ok  | | 
-| context |  ok  | | 
-| crypto |  ok  | | 
-| crypto/aes |  ok  | | 
-| crypto/cipher |  ok  | | 
-| crypto/des |  ok  | | 
-| crypto/dsa |  ok  | | 
-| crypto/ecdsa |  ok  | | 
-| crypto/ed25519 |  ok  | | 
-| crypto/elliptic |  ok  | | 
-| crypto/hmac |  ok  | | 
-| crypto/md5 |  ok  | | 
-| crypto/rand |  ok  | | 
-| crypto/rc4 |  ok  | | 
-| crypto/rsa |  ok  | | 
-| crypto/sha1 |  ok  | | 
-| crypto/sha256 |  ok  | | 
-| crypto/sha512 |  ok  | | 
-| crypto/subtle |  ok  | | 
-| crypto/tls |  ok  | | 
-| crypto/x509 |  ok  | | 
-| crypto/x509/pkix |  ok  | | 
-| database/sql |  ok  | | 
-| database/sql/driver |  ok  | | 
-| debug/dwarf |  ok  | | 
-| debug/elf |  ok  | | 
-| debug/gosym |  ok  | | 
-| debug/macho |  ok  | | 
-| debug/pe |  ok  | | 
-| debug/plan9obj |  ok  | | 
-| encoding |  ok  | | 
-| encoding/ascii85 |  ok  | | 
-| encoding/asn1 |  ok  | | 
-| encoding/base32 |  ok  | | 
-| encoding/base64 |  ok  | | 
-| encoding/binary |  ok  | | 
-| encoding/csv |  ok  | | 
-| encoding/gob |  ok  | | 
-| encoding/hex |  ok  | | 
-| encoding/json |  ok  | | 
-| encoding/pem |  ok  | | 
-| encoding/xml |  ok  | | 
-| errors |  ok  | | 
-| expvar |  ok  | | 
-| flag |  ok  | | 
-| fmt |  ok  | | 
-| go/ast |  ok  | | 
-| go/build |  ok  | | 
-| go/constant |  ok  | | 
-| go/doc |  ok  | | 
-| go/format |  ok  | | 
-| go/importer |  ok  | | 
-| go/parser |  ok  | | 
-| go/printer |  ok  | | 
-| go/scanner |  ok  | | 
-| go/token |  ok  | | 
-| go/types |  ok  | | 
-| hash |  ok  | | 
-| hash/adler32 |  ok  | | 
-| hash/crc32 |  ok  | | 
-| hash/crc64 |  ok  | | 
-| hash/fnv |  ok  | | 
-| html |  ok  | | 
-| html/template |  ok  | | 
-| image |  ok  | | 
-| image/color |  ok  | | 
-| image/color/palette |  ok  | | 
-| image/draw |  ok  | | 
-| image/gif |  ok  | | 
-| image/jpeg |  ok  | | 
-| image/png |  ok  | | 
-| index/suffixarray |  ok  | | 
-| io |  ok  | | 
-| io/ioutil |  ok  | | 
-| log |  ok  | | 
-| log/syslog |  ok  | | 
-| math |  ok  | | 
-| math/big |  ok  | | 
-| math/bits |  ok  | | 
-| math/cmplx |  ok  | | 
-| math/rand |  ok  | | 
-| mime |  ok  | | 
-| mime/multipart |  ok  | | 
-| mime/quotedprintable |  ok  | | 
-| net |  ok  | | 
-| net/http |  ok  | | 
-| net/http/cgi |  ok  | | 
-| net/http/cookiejar |  ok  | | 
-| net/http/fcgi |  ok  | | 
-| net/http/httptest |  ok  | | 
-| net/http/httptrace |  ok  | | 
-| net/http/httputil |  ok  | | 
-| net/http/pprof |  ok  | | 
-| net/mail |  ok  | | 
-| net/rpc |  ok  | | 
-| net/rpc/jsonrpc |  ok  | | 
-| net/smtp |  ok  | | 
-| net/textproto |  ok  | | 
-| net/url |  ok  | | 
-| os |  ok  | | 
-| os/exec |  ok  | | 
-| os/signal |  failed  | There is no signal support given the lack of an OS |
-| os/user |  ok  | | 
-| path |  ok  | | 
-| path/filepath |  ok  | | 
-| plugin |  ok  | | 
-| reflect |  ok  | | 
-| regexp |  ok  | | 
-| regexp/syntax |  ok  | | 
-| runtime |  ok  | | 
-| runtime/cgo |  failed  | Work in progress |
-| runtime/debug |  ok  | | 
-| runtime/pprof |  ok  | | 
-| runtime/race |  ok  | | 
-| runtime/trace |  ok  | | 
-| sort |  ok  | | 
-| strconv |  ok  | | 
-| strings |  ok  | | 
-| sync |  ok  | | 
-| sync/atomic |  ok  | | 
-| syscall |  ok  | | 
-| testing |  ok  | | 
-| testing/iotest |  ok  | | 
-| testing/quick |  ok  | | 
-| text/scanner |  ok  | | 
-| text/tabwriter |  ok  | | 
-| text/template |  ok  | | 
-| text/template/parse |  ok  | | 
-| time |  ok  | | 
-| unicode |  ok  | | 
-| unicode/utf16 |  ok  | | 
-| unicode/utf8 |  ok  | | 
-| unsafe |  ok  | | 
+| Package | Status |
+| --- | --- |
+| archive/tar |  ok  |
+| archive/zip |  ok  |
+| bufio |  ok  |
+| bytes |  ok  |
+| compress/bzip2 |  ok  |
+| compress/flate |  ok  |
+| compress/gzip |  ok  |
+| compress/lzw |  ok  |
+| compress/zlib |  ok  |
+| container/heap |  ok  |
+| container/list |  ok  |
+| container/ring |  ok  |
+| context |  ok  |
+| crypto |  ok  |
+| crypto/aes |  ok  |
+| crypto/cipher |  ok  |
+| crypto/des |  ok  |
+| crypto/dsa |  ok  |
+| crypto/ecdsa |  ok  |
+| crypto/ed25519 |  ok  |
+| crypto/elliptic |  ok  |
+| crypto/hmac |  ok  |
+| crypto/md5 |  ok  |
+| crypto/rand |  ok  |
+| crypto/rc4 |  ok  |
+| crypto/rsa |  ok  |
+| crypto/sha1 |  ok  |
+| crypto/sha256 |  ok  |
+| crypto/sha512 |  ok  |
+| crypto/subtle |  ok  |
+| crypto/tls |  ok  |
+| crypto/x509 |  ok  |
+| crypto/x509/pkix |  ok  |
+| database/sql |  ok  |
+| database/sql/driver |  ok  |
+| debug/dwarf |  ok  |
+| debug/elf |  ok  |
+| debug/gosym |  ok  |
+| debug/macho |  ok  |
+| debug/pe |  ok  |
+| debug/plan9obj |  ok  |
+| encoding |  ok  |
+| encoding/ascii85 |  ok  |
+| encoding/asn1 |  ok  |
+| encoding/base32 |  ok  |
+| encoding/base64 |  ok  |
+| encoding/binary |  ok  |
+| encoding/csv |  ok  |
+| encoding/gob |  ok  |
+| encoding/hex |  ok  |
+| encoding/json |  ok  |
+| encoding/pem |  ok  |
+| encoding/xml |  ok  |
+| errors |  ok  |
+| expvar |  ok  |
+| flag |  ok  |
+| fmt |  ok  |
+| go/ast |  ok  |
+| go/build |  ok  |
+| go/constant |  ok  |
+| go/doc |  ok  |
+| go/format |  ok  |
+| go/importer |  ok  |
+| go/parser |  ok  |
+| go/printer |  ok  |
+| go/scanner |  ok  |
+| go/token |  ok  |
+| go/types |  ok  |
+| hash |  ok  |
+| hash/adler32 |  ok  |
+| hash/crc32 |  ok  |
+| hash/crc64 |  ok  |
+| hash/fnv |  ok  |
+| html |  ok  |
+| html/template |  ok  |
+| image |  ok  |
+| image/color |  ok  |
+| image/color/palette |  ok  |
+| image/draw |  ok  |
+| image/gif |  ok  |
+| image/jpeg |  ok  |
+| image/png |  ok  |
+| index/suffixarray |  ok  |
+| io |  ok  |
+| io/ioutil |  ok  |
+| log |  ok  |
+| log/syslog |  ok  |
+| math |  ok  |
+| math/big |  ok  |
+| math/bits |  ok  |
+| math/cmplx |  ok  |
+| math/rand |  ok  |
+| mime |  ok  |
+| mime/multipart |  ok  |
+| mime/quotedprintable |  ok  |
+| net |  ok  |
+| net/http |  ok  |
+| net/http/cgi |  ok  |
+| net/http/cookiejar |  ok  |
+| net/http/fcgi |  ok  |
+| net/http/httptest |  ok  |
+| net/http/httptrace |  ok  |
+| net/http/httputil |  ok  |
+| net/http/pprof |  ok  |
+| net/mail |  ok  |
+| net/rpc |  ok  |
+| net/rpc/jsonrpc |  ok  |
+| net/smtp |  ok  |
+| net/textproto |  ok  |
+| net/url |  ok  |
+| os |  ok  |
+| os/exec |  ok  |
+| os/signal |  failed  (no signal support given the lack of an OS) |
+| os/user |  ok  |
+| path |  ok  |
+| path/filepath |  ok  |
+| plugin |  ok  |
+| reflect |  ok  |
+| regexp |  ok  |
+| regexp/syntax |  ok  |
+| runtime |  ok  |
+| runtime/cgo |  failed  (TODO) |
+| runtime/debug |  ok  |
+| runtime/pprof |  ok  |
+| runtime/race |  ok  |
+| runtime/trace |  ok  |
+| sort |  ok  |
+| strconv |  ok  |
+| strings |  ok  |
+| sync |  ok  |
+| sync/atomic |  ok  |
+| syscall |  ok  |
+| testing |  ok  |
+| testing/iotest |  ok  |
+| testing/quick |  ok  |
+| text/scanner |  ok  |
+| text/tabwriter |  ok  |
+| text/template |  ok  |
+| text/template/parse |  ok  |
+| time |  ok  |
+| unicode |  ok  |
+| unicode/utf16 |  ok  |
+| unicode/utf8 |  ok  |
+| unsafe |  ok  |
