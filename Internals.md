@@ -1,0 +1,144 @@
+### Key concepts
+
+* Go applications built with TamaGo run on bare metal, without any underlying
+  OS. All required support is provided by the Go runtime and driver packages,
+  also written in Go. The TamaGo ELF image is executed directly by a bootloader
+  such as U-Boot, responsible for the initial hardware configuration.
+
+### Go compiler changes
+
+* TamaGo modifications to the Go Runtime are [minimal](https://github.com/golang/go/compare/go1.13.3...inversepath:tamago1.13.3)
+to ease maintainability and potential upstream acceptance.
+
+* TamaGo support is implemented with a clean separation from other OSes, all
+  modifications are conditional to compilation option `GOOS=tamago` and do not
+  affect other architectures.
+
+### Go runtime changes
+
+* The core support is implemented in [os_tamago_arm.go](https://github.com/inversepath/tamago-go/blob/tamago1.13.3/src/runtime/os_tamago_arm.go)
+the supporting board drivers need to define the following functions to support the runtime:
+
+  * `hwinit()`
+  * `printk(byte)` to provide standard output (typically on a serial console) ([example](https://github.com/inversepath/tamago/tree/master/imx6/uart.go))
+  * `initRNG()` to initialize random number generation ([example](https://github.com/inversepath/tamago/tree/master/imx6/rngb.go))
+  * `getRandomData([]byte)` to provide hardware backed random number generation ([example](https://github.com/inversepath/tamago/tree/master/imx6/imx6.go))
+  * `nanotime() int64` to provide hardware based ticks ([example](https://github.com/inversepath/tamago/tree/master/imx6/timer.go))
+
+* The [memory allocation](https://github.com/inversepath/tamago-go/blob/tamago1.13.3/src/runtime/mem_tamago.go)
+is identical to [plan9](https://github.com/inversepath/tamago-go/blob/tamago1.13.3/src/runtime/mem_plan9.go)
+with the exception of the [brk](https://9p.io/magic/man2html/2/brk) call which is not required.
+
+* There is no support for threads, just like for Go NaCl or js/wasm, and
+[locking](https://github.com/inversepath/tamago-go/blob/tamago1.13.3/src/runtime/lock_tamago.go) is identical
+to [js/wasm](https://github.com/inversepath/tamago-go/blob/tamago1.13.3/src/runtime/lock_js.go) with the
+exception of lack of timer support (TODO).
+
+* The only supported, and required, syscall is [write](https://github.com/inversepath/tamago-go/blob/tamago1.13.3/src/syscall/zsyscall_tamago_arm.go)
+  which allows only stdout and stderr file descriptors.
+
+* The [crypto/rand](https://github.com/inversepath/tamago-go/blob/tamago1.13.3/src/crypto/rand/rand_tamago.go)
+support is delegated to the supporting SoC driver, for example with the
+[imx6](https://github.com/inversepath/tamago/tree/master/imx6) packages support for the
+[RNGB]((https://github.com/inversepath/tamago/tree/master/imx6/rngb.go) True Random Number Generator.
+
+* The [file system support](https://github.com/inversepath/tamago-go/blob/tamago1.13.3/src/runtime/fs_tamago.go)
+is identical to [NaCl](https://github.com/inversepath/tamago-go/blob/tamago1.13.3/src/runtime/fs_nacl.go) and
+provides a volatile in-memory emulated disk, the [file descriptor support](https://github.com/inversepath/tamago-go/blob/tamago1.13.3/src/runtime/fd_tamago.go)
+is therefore also identical to [NaCl](https://github.com/inversepath/tamago-go/blob/tamago1.13.3/src/runtime/fd_nacl.go)
+to support it.
+
+### Go application limitations
+
+TamaGo is in early stages of development, the following limitations apply:
+
+* Almost every standard library package can be imported, with
+[very few exceptions](https://github.com/inversepath/tamago/wiki/Import-report). It is
+likely that we missed some required stubs or `+build tamago` tags in certain
+packages that otherwise would work fine, if this happens please open a GitHub issue for us to fix.
+
+* Applications which import packages that rely on unsupported system calls will
+not compile (for instance terminal prompt packages will not be able to access
+`syscall.SYS_IOCTL`).
+
+* There is no thread support and GOMAXPROCS is fixed to 1, therefore remember to
+[avoid starving the scheduler](http://www.sarathlakshman.com/2016/06/15/pitfall-of-golang-scheduler)
+
+* Due to the lack of timer support in locking code (TODO) sleeping in a
+  goroutine blocks all others until it wakes up.
+
+* Due to the intrinsic a nature of a bare metal application: there is no OS,
+  there are no users, there are no signals, there are no environment variables.
+
+* Currently only ARMv7 is supported by the runtime.
+
+#### imx6
+
+* There are currently no media storage support drivers, file operations are
+  done in volatile memory with an emulated filesystem.
+
+* There are currently no networking drivers, therefore I/O is limited to serial
+  communication (console, BLE).
+
+### Memory layout
+
+```
+  +----------------------------------+ 0000 0000
+  |                                  |
+  |                                  |
+  |                                  |
+  |                                  |
+  |                                  |
+  +----------------------------------+ runtime.ramStart
+  |                                  |
+  |  INTERRUPT VECTOR TABLE (16 kB)  |
+  |                                  |
+  +----------------------------------+ runtime.ramStart + 0x4000 (16 kB)
+  |                                  |
+  |        L1 PAGE TABLE (16 kB)     |
+  |                                  |
+  +----------------------------------+ runtime.ramStart + 0x8000 (32 kB)
+  |                                  |
+  |       EXCEPTION STACK (16 kB)    |
+  |                                  |
+  +----------------------------------+ runtime.ramStart + 0xC000 (48 kB)
+  |                                  |
+  |           UNUSED (16 kB)         |
+  |                                  |
+  +----------------------------------+ runtime.ramStart + 0x10000 (64 kB)
+  |                                  |
+  | .text                            |
+  |                                  |
+  | .noptrdata                       |
+  |                Go application    |
+  | .data                            |
+  |                                  |
+  | .bss                             |
+  |                                  |
+  | .noptrbss                        |
+  |                                  |
+  +----------------------------------+
+  |                                  |
+  |                                  |
+  |                                  |
+  |                                  |
+  |              HEAP                |
+  |                                  |
+  |                                  |
+  |                                  |
+  |                                  |
+  +----------------------------------+ runtime.g0.stack.lo
+  |                                  |
+  |                                  |
+  |             STACK                |
+  |                                  |
+  |                                  |
+  +----------------------------------+ runtime.go.stack.hi (runtime.ramStart + runtime.ramSize - runtime.stackOffset)
+  |                                  |
+  |             UNUSED               |
+  |                                  |
+  +----------------------------------+ runtime.ramStart + runtime.ramSize
+  |                                  |
+  |                                  |
+  +----------------------------------+ FFFF FFFF
+```

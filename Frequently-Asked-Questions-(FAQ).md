@@ -1,0 +1,170 @@
+### What is TamaGo?
+
+TamaGo is a project that aims to provide compilation and execution of
+unencumbered Go applications for bare metal ARM System-on-Chip (SoC)
+components.
+
+The project spawns from the desire of reducing the attack surface of embedded
+systems firmware by removing any runtime dependency on C code and Operating
+Systems.
+
+### Why?
+
+A lot of our custom [USB armory](https://github.com/inversepath/usbarmory/wiki)
+projects entail developing Go applications executed under minimal
+[Buildroot](https://github.com/inversepath/usbarmory/tree/master/software/buildroot)
+environments, typically we are asked to develop cryptocurrency wallets, HSMs,
+cryptographic provisioning dongles, secure storage, etc.
+
+The USB armory and Go are perfect for such applications, but somewhat the
+burden of carrying over a full Linux kernel and runtime, albeit minimal, feels
+excessive and requires a fair deal of maintenance.
+
+We love Go and we love for unencumbered Go applications to be executed without
+any C code supporting its execution, to decrease the overall attack surface,
+improve security and aid maintainability of the code.
+
+For this reason TamaGo was born.
+
+### Why the name TamaGo?
+
+In Japanese tamago (卵) means "egg", given that we are surrounding Go just with
+the bare metal the name seemed appropriate. When running under QEMU emulation I
+guess you can call it TamaGotchi ＼(＾O＾)／.
+
+### How do I perform I/O from my TamaGo application?
+
+TamaGo is in early stages of development, for now the I/O support is limited to
+serial communication (using the `imx6` [UART driver](https://github.com/inversepath/tamago/tree/master/imx6/uart.go))
+which on the [usbarmory/mark-two](https://github.com/inversepath/tamago/tree/master/usbarmory/mark-two)
+board can be used for serial or Bluetooth communication.
+
+In the short term we plan to piggyback on the U-Boot bootloader network functions
+for UDP communication, this is currently a
+[work in progress](https://github.com/inversepath/tamago/tree/master/example/net.go)).
+
+However, as the goal is to eliminate any runtime C dependency, in the mid-term
+we plan to write a USB stack in Go and adapt something like
+[netstack](https://github.com/google/netstack), or write a minimal Go TCP/IP
+stack, to enable full network communication.
+
+With a Go USB stack other protocols, such as mass-storage or WebUSB will likely
+be implemented.
+
+### What are the current limitations for compiled applications?
+
+See [Go application limitations](https://github.com/inversepath/tamago/wiki/Internals#go-application-limitations).
+
+### What is the performance compared to Go running under a conventional OS?
+
+Preliminary tests indicate that, as expected, performance is identical if not
+superior on a single core (for now there is no multi-core/multi-thread support
+in TamaGo).
+
+### So what can I do with it?
+
+On the [USB armory Mk II](https://github.com/inversepath/usbarmory/wiki) TamaGo
+is currently capable of perform cryptographic operations leveraging on Go
+crypto library, the RNGB driver for True Random Number Generation and the DCP
+driver for hardware specific key derivation/wrapping.
+
+We plan to expand driver support to networking and storage in the future to
+allow more use cases.
+
+### How does TamaGo differ from TinyGo?
+
+The wonderful [TinyGo](https://tinygo.org) project targets microcontrollers
+with a [new LLVM based Go compiler](https://tinygo.org/faq/what-is-tinygo/)
+that minimizes the footprint of the resulting programs, to make them suitable
+for constrained MCU environments.
+
+This entails that, inevitably, memory allocation, datatypes, and other Go
+specific behaviors are implemented in a
+[different way](https://tinygo.org/compiler-internals/differences-from-go/)
+and that the resulting [language support differs from standard Go](https://tinygo.org/lang-supp).
+
+The TamaGo compiler modifications are however minimal on both the Go compiler
+(< ~1000k LOC changed) as well as the target application (only one import
+required), with a clean separation/architecture from the rest of the Go
+compiler.
+
+The focus on more powerful hardware (SoC vs microcontrollers), with an
+extensive re-use of the original Go runtime and compiler, entails that
+[TamaGo standard library support](https://github.com/inversepath/tamago/wiki/Import-report)
+is almost complete, opposed to [TinyGo standard library support](https://tinygo.org/lang-support/stdlib/).
+
+### How does TamaGo differ from Biscuit?
+
+The [Biscuit research OS](https://github.com/mit-pdos/biscuit) is a research
+project that provides a full OS kernel written in Go, therefore meant to run
+non-Go software underneath.
+
+The project definitely inspired TamaGo as it proven the possibility of adapting
+the Go runtime, on amd64 hardware, for bare metal execution.
+
+However Biscuit scope is far larger than TamaGo, which remains a focused effort
+to purely run a monolithic Go application on the bare metal, requiring a less
+invasive approach.
+
+Unlike Biscuit, which hijacks the `GOOS=linux` support, TamaGo places strong
+emphasis on code re-use from existing architectures already included within the
+standard Go runtime while cleanly separating them with its own `GOOS=tamago`.
+
+Additionally TamaGo does not require any C intermediate bootloader, present in
+Biscuit, as the compiled application can be natively loaded by U-Boot.
+
+See [Internals](https://github.com/inversepath/tamago/wiki/Internals) for more
+information.
+
+### How does TamaGo differ from G.E.R.T.?
+
+The [G.E.R.T.](https://github.com/ycoroneos/G.E.R.T) project is a Biscuit based
+modification which aims to achieve a similar goal to TamaGo.
+
+The Go runtime modifications applied by G.E.R.T. are however fairly extensive
+for the required task, Biscuit concepts are adapted to the ARM architecture
+with a rather extensive overhaul of the runtime, also to include multi-threaded
+support which is not initially sought by TamaGo.
+
+Unlike G.E.R.T, which hijacks the `GOOS=linux` support like Biscuit does,
+TamaGo places strong emphasis on code re-use from existing architectures
+already included within the standard Go runtime while cleanly separating them
+with its own `GOOS=tamago`.
+
+Additionally TamaGo does not require any C intermediate bootloader, present in
+G.E.R.T., as the compiled application can be natively loaded by U-Boot.
+
+G.E.R.T. greatly inspired TamaGO in proving the feasibility of an ARM port of
+Biscuit, however TamaGo provides a much simpler implementation with minimal
+modifications to the Go runtime.
+
+See [Internals](https://github.com/inversepath/tamago/wiki/Internals) for more
+information.
+
+### Why Go and not Rust?
+
+The TinyGo FAQ has an excellent
+[response](https://tinygo.org/faq/why-go-instead-of-rust/).
+
+Additionally the TamaGo project spawns from the desire of being able to use Go
+excellent cryptographic primitives on embedded systems, without carrying the
+burden of a full blown OS.
+
+### Are there plans to get TamaGo merged upstream?
+
+It would be a dream for this code to reach a level of polish good enough for
+upstream acceptance in the Go compiler.
+
+We certainly aspire to this, despite the objective challenges. In the meantime
+we do our best to maintain the TamaGo modifications as clean and isolated as
+possible to facilitate this ambitious goal.
+
+### How can I help?
+
+Start developing drivers and send pull requests!
+
+### Can you provide commercial support for custom firmware, drivers, development?
+
+Of course!
+
+This is precisely what we do at [F-Secure Foundry](https://foundry.f-secure.com)
