@@ -1,7 +1,7 @@
 * [Home](https://github.com/inversepath/tamago/wiki)
 * [Internals](https://github.com/inversepath/tamago/wiki/Internals)
 * [Go stdlib support](https://github.com/inversepath/tamago/wiki/Import-report)
-* [FAQ](https://github.com/inversepath/tamago/Frequently-Asked-Questions-(FAQ))
+* [FAQ](https://github.com/inversepath/tamago/wiki/Frequently-Asked-Questions-(FAQ))
 
 ## Board support packages
 
