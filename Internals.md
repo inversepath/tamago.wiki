@@ -62,10 +62,11 @@ not compile (for instance terminal prompt packages will not be able to access
 `syscall.SYS_IOCTL`).
 
 * There is no thread support and GOMAXPROCS is fixed to 1, therefore remember to
-[avoid starving the scheduler](http://www.sarathlakshman.com/2016/06/15/pitfall-of-golang-scheduler)
+[avoid starving the scheduler](http://www.sarathlakshman.com/2016/06/15/pitfall-of-golang-scheduler).
 
 * Due to the lack of timer support in locking code (TODO) sleeping in a
-  goroutine blocks all others until it wakes up.
+  goroutine blocks all others until it wakes up. This also affects forced runs
+  of `runtime.GC()` which should be avoided for now (because of `runtime.bgscavenge`).
 
 * Due to the intrinsic a nature of a bare metal application: there is no OS,
   there are no users, there are no signals, there are no environment variables.
