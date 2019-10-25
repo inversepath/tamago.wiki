@@ -40,6 +40,17 @@ included within the standard Go runtime, see
 Both aspects are motivated by the desire of providing a framework that allows
 secure Go firmware development on embedded systems.
 
+Current release level
+=====================
+
+The current release is
+[tamago1.13.3](https://github.com/inversepath/tamago-go/tree/tamago1.13.3),
+which [adds](https://github.com/golang/go/compare/go1.13.3...inversepath:tamago1.13.3)
+`GOOS=tamago` support to go-1.13.3 release.
+
+TamaGo is in early stages of development, all code should be considered at
+alpha stage and yet ready for production use.
+
 Supported hardware
 ==================
 
