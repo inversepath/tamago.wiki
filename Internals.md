@@ -72,6 +72,12 @@ not compile (for instance terminal prompt packages will not be able to access
 
 * Currently only ARMv7 is supported by the runtime.
 
+* Importing libraries that require cgo triggers external linking, which is not
+supported. Internal linking is forced with `GO_EXTLINK_ENABLED=0`, however this
+entails that external functions (e.g. `malloc()`) will be referenced but not found.
+Therefore compiling C code with cgo is possible, however the C code must be self standing
+and without calls to external functions or system calls.
+
 #### imx6
 
 * There are currently no media storage support drivers, file operations are
