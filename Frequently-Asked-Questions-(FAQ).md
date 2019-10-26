@@ -134,7 +134,7 @@ with its own `GOOS=tamago`.
 Additionally TamaGo does not require any C intermediate bootloader, present in
 G.E.R.T., as the compiled application can be natively loaded by U-Boot.
 
-G.E.R.T. greatly inspired TamaGO in proving the feasibility of an ARM port of
+G.E.R.T. greatly inspired TamaGo in proving the feasibility of an ARM port of
 Biscuit, however TamaGo provides a much simpler implementation with minimal
 modifications to the Go runtime.
 
