@@ -66,8 +66,8 @@ not compile (for instance terminal prompt packages will not be able to access
 
 * Due to the lack of timer support in locking code (TODO) sleeping in a
   goroutine blocks all others until it wakes up. This also affects:
-  * forced runs of `runtime.GC()` which should be avoided for now (because of `runtime.bgscavenge` blocking forever).
-  * operations with `time.Timer`
+  * forced runs of `runtime.GC()`, which should be avoided for now (because of `runtime.bgscavenge` blocking forever).
+  * operations with `time.Ticker`
 
 * Due to the intrinsic a nature of a bare metal application: there is no OS,
   there are no users, there are no signals, there are no environment variables.
