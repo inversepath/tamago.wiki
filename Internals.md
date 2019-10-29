@@ -134,10 +134,10 @@ and without calls to external functions or system calls.
   |                                  |
   |                                  |
   |                                  |
-  +----------------------------------+ runtime.g0.stack.lo
+  +----------------------------------+ runtime.g0.stack.lo (runtime.go.stack.hi - 0x10000)
   |                                  |
   |                                  |
-  |             STACK                |
+  |           STACK (64 kB)          |
   |                                  |
   |                                  |
   +----------------------------------+ runtime.go.stack.hi (runtime.ramStart + runtime.ramSize - runtime.stackOffset)
