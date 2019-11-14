@@ -39,14 +39,8 @@ serial communication (using the `imx6` [UART driver](https://github.com/inversep
 which on the [USB armory Mk II](https://github.com/inversepath/tamago/tree/master/usbarmory)
 board can be used for serial or Bluetooth communication.
 
-In the short term we plan to piggyback on the U-Boot bootloader network functions
-for UDP communication, this is currently a
-[work in progress](https://github.com/inversepath/tamago/tree/master/example/net.go)).
-
-However, as the goal is to eliminate any runtime C dependency, in the mid-term
-we plan to write a USB stack in Go and adapt something like
-[netstack](https://github.com/google/netstack), or write a minimal Go TCP/IP
-stack, to enable full network communication.
+However, as the goal is to eliminate any runtime C dependency, we are working on USB driver and stack implementation in Go to later adapt something like [netstack](https://github.com/google/netstack), or
+write a minimal Go TCP/IP stack, enabling full network communication over USB.
 
 With a Go USB stack other protocols, such as mass-storage or WebUSB will likely
 be implemented.
