@@ -85,7 +85,7 @@ with the addition of the following flags/variables, also make sure that the
 required SoC and board packages are available in your `GOPATH`:
 
 ```
-# USB armory Mk II from the root directory of this repository
+git clone https://github.com/inversepath/tamago && cd tamago
 cd example &&
   GO_EXTLINK_ENABLED=0 CGO_ENABLED=0 GOOS=tamago GOARM=7 GOARCH=arm \
   ${TAMAGO} build -ldflags "-T 0x80010000  -E _rt0_arm_tamago -R 0x1000"
