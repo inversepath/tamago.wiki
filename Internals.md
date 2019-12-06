@@ -66,12 +66,12 @@ not compile (for instance terminal prompt packages will not be able to access
 
 * Due to the lack of timer support in locking code (TODO):
   * sleeping in a goroutine blocks all others until it wakes up
-  * forced runs of `runtime.GC()` block forever (because of `runtime.bgscavenge`)
+  * the background scavenger (`runtime.bgscavenge`) is not operational
 
-* Due to the intrinsic a nature of a bare metal application: there is no OS,
+* Due to the intrinsic nature of a bare metal application: there is no OS,
   there are no users, there are no signals, there are no environment variables.
 
-* Currently only ARMv7 is supported by the runtime.
+* Currently only ARMv7 is supported with `GOOS=tamago`.
 
 * Importing libraries that require cgo triggers external linking, which is not
 supported. Internal linking is forced with `GO_EXTLINK_ENABLED=0`, however this
