@@ -34,12 +34,14 @@ guess you can call it TamaGotchi ＼(＾O＾)／.
 
 ### How do I perform I/O from my TamaGo application?
 
-TamaGo is in early stages of development, for now the I/O support is limited to
-serial communication (using the `imx6` [UART driver](https://github.com/inversepath/tamago/tree/master/imx6/uart.go))
-which on the [USB armory Mk II](https://github.com/inversepath/tamago/tree/master/usbarmory)
-board can be used for serial or Bluetooth communication.
+TamaGo is in early stages of development, limited I/O is available and more is planned in the near future.
 
-However, as the goal is to eliminate any runtime C dependency, we are working on USB driver and stack implementation in Go to later adapt something like [netstack](https://github.com/google/netstack), or
+Serial communication is supported in the `imx6` [UART driver](https://github.com/inversepath/tamago/tree/master/imx6/uart.go),
+allowing on the [USB armory Mk II](https://github.com/inversepath/tamago/tree/master/usbarmory) console or Bluetooth communication.
+
+The `imx6` [USB driver](https://github.com/inversepath/tamago/tree/master/imx6/usb) is under active development and currently supports enumeration and bulk endpoints ([example](https://github.com/inversepath/tamago/blob/master/example/usb.go)).
+
+Our goal is to eliminate any runtime C dependency, we are continuing our work on the USB driver and stack implementation in Go to later adapt something like [netstack](https://github.com/google/netstack), or
 write a minimal Go TCP/IP stack, enabling full network communication over USB.
 
 With a Go USB stack other protocols, such as mass-storage or WebUSB will likely
