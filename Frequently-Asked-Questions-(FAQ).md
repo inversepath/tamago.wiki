@@ -39,7 +39,7 @@ TamaGo is in early stages of development, limited I/O is available and more is p
 Serial communication is supported in the `imx6` [UART driver](https://github.com/inversepath/tamago/tree/master/imx6/uart.go),
 allowing on the [USB armory Mk II](https://github.com/inversepath/tamago/tree/master/usbarmory) console or Bluetooth communication.
 
-The `imx6` [USB driver](https://github.com/inversepath/tamago/tree/master/imx6/usb) is under active development and currently supports enumeration and bulk endpoints ([example](https://github.com/inversepath/tamago/blob/master/example/usb.go)).
+The `imx6` [USB driver](https://github.com/inversepath/tamago/tree/master/imx6/usb) is under active development and currently supports enumeration and bulk endpoints (examples: [Gadget Zero](https://github.com/inversepath/tamago/blob/master/example/usb_zero.go), [USB Ethernet](https://github.com/inversepath/tamago/blob/master/example/usb_ethernet.go)).
 
 Our goal is to eliminate any runtime C dependency, we are continuing our work on the USB driver and stack implementation in Go to later adapt something like [netstack](https://github.com/google/netstack), or
 write a minimal Go TCP/IP stack, enabling full network communication over USB.
