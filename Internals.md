@@ -65,8 +65,9 @@ not compile (for instance terminal prompt packages will not be able to access
 [avoid starving the scheduler](http://www.sarathlakshman.com/2016/06/15/pitfall-of-golang-scheduler).
 
 * Due to the lack of timer support in locking code (TODO):
-  * sleeping in a goroutine blocks all others until it wakes up
   * the background scavenger (`runtime.bgscavenge`) is not operational
+  * parking goroutines (`runtime.gopark`) is not operational
+  * sleeping in a goroutine blocks all others until it wakes up
 
 * Due to the intrinsic nature of a bare metal application: there is no OS,
   there are no users, there are no signals, there are no environment variables.
