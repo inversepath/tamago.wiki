@@ -64,8 +64,7 @@ is currently capable of perform cryptographic operations leveraging on Go
 crypto library, the RNGB driver for True Random Number Generation and the DCP
 driver for hardware specific key derivation/wrapping.
 
-We plan to expand driver support to networking and storage in the future to
-allow more use cases.
+Additionally basic USB over Ethernet connectivity is available with ICMP and UDP communication based on Google gVisor TCP/IP [nestack](https://github.com/google/gvisor/tree/go/pkg/tcpip) (TCP not yet available due to [current limitations](https://github.com/inversepath/tamago/wiki/Internals#go-application-limitations)).
 
 ### How does TamaGo differ from TinyGo?
 
