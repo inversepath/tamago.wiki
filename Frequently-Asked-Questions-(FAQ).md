@@ -76,7 +76,7 @@ for constrained MCU environments.
 This entails that, inevitably, memory allocation, datatypes, and other Go
 specific behaviors are implemented in a
 [different way](https://tinygo.org/compiler-internals/differences-from-go/)
-and that the resulting [language support differs from standard Go](https://tinygo.org/lang-supp).
+and that the resulting [language support differs from standard Go](https://tinygo.org/lang-support/).
 
 The TamaGo compiler modifications are however minimal on both the Go compiler
 (< ~4000 LOC changed) as well as the target application (only one import
