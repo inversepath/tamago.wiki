@@ -41,11 +41,7 @@ allowing on the [USB armory Mk II](https://github.com/inversepath/tamago/tree/ma
 
 The [imx6 USB driver](https://github.com/inversepath/tamago/tree/master/imx6/usb) is under active development and currently supports enumeration and bulk endpoints (examples: [Gadget Zero](https://github.com/inversepath/tamago/blob/master/example/usb_zero.go), [USB Ethernet](https://github.com/inversepath/tamago/blob/master/example/usb_ethernet.go)).
 
-Our goal is to eliminate any runtime C dependency, we are continuing our work on the USB driver and stack implementation in Go to later adapt something like [netstack](https://github.com/google/netstack), or
-write a minimal Go TCP/IP stack, enabling full network communication over USB.
-
-With a Go USB stack other protocols, such as mass-storage or WebUSB will likely
-be implemented.
+Our goal is to eliminate any runtime C dependency, the USB driver and stack implementation have been successfuly tested with [netstack](https://github.com/google/netstack), a pure Go TCP/IP stack to enable full network communication over USB.
 
 ## What are the current limitations for compiled applications?
 
@@ -53,9 +49,8 @@ See [Go application limitations](https://github.com/inversepath/tamago/wiki/Inte
 
 ## What is the performance compared to Go running under a conventional OS?
 
-Preliminary tests indicate that, as expected, performance is identical if not
-superior on a single core (for now there is no multi-core/multi-thread support
-in TamaGo).
+As expected, performance is identical if not superior on a single core (for now there is
+no multi-core support in TamaGo).
 
 ## So what can I do with it?
 
@@ -64,7 +59,8 @@ is currently capable of perform cryptographic operations leveraging on Go
 crypto library, the RNGB driver for True Random Number Generation and the DCP
 driver for hardware specific key derivation/wrapping.
 
-Additionally basic USB over Ethernet connectivity is available with ICMP and UDP communication based on Google gVisor TCP/IP [nestack](https://github.com/google/gvisor/tree/go/pkg/tcpip) (TCP not yet available due to [current limitations](https://github.com/inversepath/tamago/wiki/Internals#go-application-limitations)).
+Additionally USB over Ethernet connectivity is available, integration of a full TCP/IP stack based on Google gVisor TCP/IP [nestack](https://github.com/google/gvisor/tree/go/pkg/tcpip) is included
+in the [example application](https://github.com/inversepath/tamago/blob/master/example).
 
 ## How does TamaGo differ from past/current similar efforts?
 
