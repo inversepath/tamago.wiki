@@ -7,7 +7,7 @@
 
 ### Go compiler changes
 
-* TamaGo modifications to the Go Runtime are [minimal](https://github.com/golang/go/compare/go1.13.5...inversepath:tamago1.13.5)
+* TamaGo modifications to the Go Runtime are [minimal](https://github.com/golang/go/compare/go1.13.6...inversepath:tamago1.13.6)
 to ease maintainability and potential upstream acceptance.
 
 * TamaGo support is implemented with a clean separation from other OSes, all
@@ -16,7 +16,7 @@ to ease maintainability and potential upstream acceptance.
 
 ### Go runtime changes
 
-* The core support is implemented in [os_tamago_arm.go](https://github.com/inversepath/tamago-go/blob/tamago1.13.5/src/runtime/os_tamago_arm.go)
+* The core support is implemented in [os_tamago_arm.go](https://github.com/inversepath/tamago-go/blob/tamago1.13.6/src/runtime/os_tamago_arm.go)
 the supporting board drivers need to define the following functions to support the runtime:
 
   * `hwinit()`
@@ -25,27 +25,27 @@ the supporting board drivers need to define the following functions to support t
   * `getRandomData([]byte)` to provide hardware backed random number generation ([example](https://github.com/inversepath/tamago/tree/master/imx6/imx6.go))
   * `nanotime() int64` to provide hardware based ticks ([example](https://github.com/inversepath/tamago/tree/master/imx6/timer.go))
 
-* The [memory allocation](https://github.com/inversepath/tamago-go/blob/tamago1.13.5/src/runtime/mem_tamago.go)
-is identical to [plan9](https://github.com/inversepath/tamago-go/blob/tamago1.13.5/src/runtime/mem_plan9.go)
+* The [memory allocation](https://github.com/inversepath/tamago-go/blob/tamago1.13.6/src/runtime/mem_tamago.go)
+is identical to [plan9](https://github.com/inversepath/tamago-go/blob/tamago1.13.6/src/runtime/mem_plan9.go)
 with the exception of the [brk](https://9p.io/magic/man2html/2/brk) call which is not required.
 
 * There is no support for threads, just like for Go NaCl or js/wasm, and
-[locking](https://github.com/inversepath/tamago-go/blob/tamago1.13.5/src/runtime/lock_tamago.go) is identical
-to [js/wasm](https://github.com/inversepath/tamago-go/blob/tamago1.13.5/src/runtime/lock_js.go) with the
+[locking](https://github.com/inversepath/tamago-go/blob/tamago1.13.6/src/runtime/lock_tamago.go) is identical
+to [js/wasm](https://github.com/inversepath/tamago-go/blob/tamago1.13.6/src/runtime/lock_js.go) with the
 exception of lack of timer support (TODO).
 
-* The only supported, and required, syscall is [write](https://github.com/inversepath/tamago-go/blob/tamago1.13.5/src/syscall/zsyscall_tamago_arm.go)
+* The only supported, and required, syscall is [write](https://github.com/inversepath/tamago-go/blob/tamago1.13.6/src/syscall/zsyscall_tamago_arm.go)
   which allows only stdout and stderr file descriptors.
 
-* The [crypto/rand](https://github.com/inversepath/tamago-go/blob/tamago1.13.5/src/crypto/rand/rand_tamago.go)
+* The [crypto/rand](https://github.com/inversepath/tamago-go/blob/tamago1.13.6/src/crypto/rand/rand_tamago.go)
 support is delegated to the supporting SoC driver, for example with the
 [imx6](https://github.com/inversepath/tamago/tree/master/imx6) packages support for the
 [RNGB]((https://github.com/inversepath/tamago/tree/master/imx6/rngb.go) True Random Number Generator.
 
-* The [file system support](https://github.com/inversepath/tamago-go/blob/tamago1.13.5/src/runtime/fs_tamago.go)
-is identical to [NaCl](https://github.com/inversepath/tamago-go/blob/tamago1.13.5/src/runtime/fs_nacl.go) and
-provides a volatile in-memory emulated disk, the [file descriptor support](https://github.com/inversepath/tamago-go/blob/tamago1.13.5/src/runtime/fd_tamago.go)
-is therefore also identical to [NaCl](https://github.com/inversepath/tamago-go/blob/tamago1.13.5/src/runtime/fd_nacl.go)
+* The [file system support](https://github.com/inversepath/tamago-go/blob/tamago1.13.6/src/runtime/fs_tamago.go)
+is identical to [NaCl](https://github.com/inversepath/tamago-go/blob/tamago1.13.6/src/runtime/fs_nacl.go) and
+provides a volatile in-memory emulated disk, the [file descriptor support](https://github.com/inversepath/tamago-go/blob/tamago1.13.6/src/runtime/fd_tamago.go)
+is therefore also identical to [NaCl](https://github.com/inversepath/tamago-go/blob/tamago1.13.6/src/runtime/fd_nacl.go)
 to support it.
 
 ### Go application limitations
