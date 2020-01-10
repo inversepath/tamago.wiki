@@ -111,15 +111,16 @@ Additional resources
 * [Internals](https://github.com/inversepath/tamago/wiki/Internals)
 * [Go stdlib support](https://github.com/inversepath/tamago/wiki/Import-report)
 * [FAQ](https://github.com/inversepath/tamago/wiki/Frequently-Asked-Questions-(FAQ))
+* [TamaGo presentation](https://github.com/abarisani/abarisani.github.io/tree/master/research/tamago)
 
 Maintainers
 ===========
 
-Andrea Barisani..
-andrea.barisani@f-secure.com | andrea@inversepath.com  
+Andrea Barisani  
+andrea.barisani@f-secure.com
 
-Andrej Rosano..
-andrej.rosano@f-secure.com | andrej@inversepath.com  
+Andrej Rosano  
+andrej.rosano@f-secure.com
 
 License
 =======
