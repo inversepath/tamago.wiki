@@ -31,11 +31,9 @@ with the exception of the [brk](https://9p.io/magic/man2html/2/brk) call which i
 
 * There is no support for threads, just like for Go NaCl or js/wasm, and
 [locking](https://github.com/inversepath/tamago-go/blob/tamago1.13.6/src/runtime/lock_tamago.go) is identical
-to [js/wasm](https://github.com/inversepath/tamago-go/blob/tamago1.13.6/src/runtime/lock_js.go) with the
-exception of lack of timer support (TODO).
+to [js/wasm](https://github.com/inversepath/tamago-go/blob/tamago1.13.6/src/runtime/lock_js.go).
 
-* The only supported, and required, syscall is [write](https://github.com/inversepath/tamago-go/blob/tamago1.13.6/src/syscall/zsyscall_tamago_arm.go)
-  which allows only stdout and stderr file descriptors.
+* The only supported, and required, syscall is [write](https://github.com/inversepath/tamago-go/blob/tamago1.13.6/src/syscall/zsyscall_tamago_arm.go) which allows only stdout and stderr file descriptors.
 
 * The [crypto/rand](https://github.com/inversepath/tamago-go/blob/tamago1.13.6/src/crypto/rand/rand_tamago.go)
 support is delegated to the supporting SoC driver, for example with the
@@ -64,10 +62,7 @@ not compile (for instance terminal prompt packages will not be able to access
 * There is no thread support and GOMAXPROCS is fixed to 1, therefore remember to
 [avoid starving the scheduler](http://www.sarathlakshman.com/2016/06/15/pitfall-of-golang-scheduler).
 
-* Due to the lack of timer support in locking code (TODO):
-  * the background scavenger (`runtime.bgscavenge`) is not operational
-  * parking goroutines (`runtime.gopark`) is not operational
-  * sleeping in a goroutine blocks all others until it wakes up
+* Just like Go `js/wasm` blocking functions which are not executed in a new goroutine, while no other goroutine is running, will cause a deadlock (similar to [this](https://github.com/golang/go/issues/34478) and [this](https://github.com/golang/go/issues/32764). As long as you never sleep in your main() function without anything else going on this is quite natural to avoid.
 
 * Due to the intrinsic nature of a bare metal application: there is no OS,
   there are no users, there are no signals, there are no environment variables.
