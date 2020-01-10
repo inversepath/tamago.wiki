@@ -162,6 +162,14 @@ We certainly aspire to this, despite the objective challenges. In the meantime
 we do our best to maintain the TamaGo modifications as clean and isolated as
 possible to facilitate this ambitious goal.
 
+## How can I debug applications?
+
+On real hardware [GDB and JTAG are available](https://github.com/inversepath/tamago/tree/master/usbarmory#executing-and-debugging).
+
+On emulated hardware, such as QEMU, [GDB can also be used](https://github.com/inversepath/tamago/tree/master/usbarmory#qemu).
+
+Additionally networked applications can use Go [pprof](https://golang.org/pkg/net/http/pprof/) as usual.
+
 ## How can I help?
 
 Start developing drivers and send pull requests!
