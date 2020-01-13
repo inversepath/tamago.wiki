@@ -98,11 +98,12 @@ Executing and debugging
 See the respective board package README file for execution and debugging
 information for each specific target (real or emulated).
 
-An emulated run of the [example application](https://github.com/f-secure-foundry/tamago/tree/master/example)
+An emulated run of the [example application](https://github.com/f-secure-foundry/tamago-example)
 can be launched as follows:
 
 ```
-make clean && make qemu
+git clone https://github.com/f-secure-foundry/tamago-example
+cd tamago-example && make qemu
 ```
 
 Additional resources
@@ -137,3 +138,7 @@ WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
 PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
 See accompanying LICENSE file for full details.
+
+The TamaGo logo is adapted from the Go gopher designed by Renee French and
+licensed under the Creative Commons 3.0 Attributions license. Go Gopher vector
+illustration by Hugo Arganda.

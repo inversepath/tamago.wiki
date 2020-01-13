@@ -39,7 +39,7 @@ TamaGo is in early stages of development, limited I/O is available and more is p
 Serial communication is supported in the [imx6 UART driver](https://github.com/f-secure-foundry/tamago/tree/master/imx6/uart.go),
 allowing on the [USB armory Mk II](https://github.com/f-secure-foundry/tamago/tree/master/usbarmory) console or Bluetooth communication.
 
-The [imx6 USB driver](https://github.com/f-secure-foundry/tamago/tree/master/imx6/usb) is under active development and currently supports enumeration and bulk endpoints (examples: [Gadget Zero](https://github.com/f-secure-foundry/tamago/blob/master/example/usb_zero.go), [USB Ethernet](https://github.com/f-secure-foundry/tamago/blob/master/example/usb_ethernet.go)).
+The [imx6 USB driver](https://github.com/f-secure-foundry/tamago/tree/master/imx6/usb) is under active development and currently supports enumeration and bulk endpoints (examples: [Gadget Zero](https://github.com/f-secure-foundry/tamago-example/blob/master/usb_zero.go), [USB Ethernet](https://github.com/f-secure-foundry/tamago-example/blob/master/usb_ethernet.go)).
 
 Our goal is to eliminate any runtime C dependency, the USB driver and stack implementation have been successfuly tested with [netstack](https://github.com/google/netstack), a pure Go TCP/IP stack to enable full network communication over USB.
 
@@ -60,7 +60,7 @@ crypto library, the RNGB driver for True Random Number Generation and the DCP
 driver for hardware specific key derivation/wrapping.
 
 Additionally USB over Ethernet connectivity is available, integration of a full TCP/IP stack based on Google gVisor TCP/IP [nestack](https://github.com/google/gvisor/tree/go/pkg/tcpip) is included
-in the [example application](https://github.com/f-secure-foundry/tamago/blob/master/example).
+in the [example application](https://github.com/f-secure-foundry/tamago-example).
 
 ## How does TamaGo differ from past/current similar efforts?
 
