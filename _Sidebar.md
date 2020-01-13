@@ -1,12 +1,12 @@
-* [Home](https://github.com/inversepath/tamago/wiki)
-* [Internals](https://github.com/inversepath/tamago/wiki/Internals)
-* [Go stdlib support](https://github.com/inversepath/tamago/wiki/Import-report)
-* [FAQ](https://github.com/inversepath/tamago/wiki/Frequently-Asked-Questions-(FAQ))
+* [Home](https://github.com/f-secure-foundry/tamago/wiki)
+* [Internals](https://github.com/f-secure-foundry/tamago/wiki/Internals)
+* [Go stdlib support](https://github.com/f-secure-foundry/tamago/wiki/Import-report)
+* [FAQ](https://github.com/f-secure-foundry/tamago/wiki/Frequently-Asked-Questions-(FAQ))
 
 ## Board support packages
 
-* USB armory: [usbarmory](https://github.com/inversepath/tamago/tree/master/usbarmory)
+* USB armory: [usbarmory](https://github.com/f-secure-foundry/tamago/tree/master/usbarmory)
 
 ## SoC support packages
 
-* NXP i.MX6: [imx6](https://github.com/inversepath/tamago/tree/master/imx6)
+* NXP i.MX6: [imx6](https://github.com/f-secure-foundry/tamago/tree/master/imx6)

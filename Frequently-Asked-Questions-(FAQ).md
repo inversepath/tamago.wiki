@@ -10,9 +10,9 @@ Systems.
 
 ## Why?
 
-A lot of our custom [USB armory](https://github.com/inversepath/usbarmory/wiki)
+A lot of our custom [USB armory](https://github.com/f-secure-foundry/usbarmory/wiki)
 projects entail developing Go applications executed under minimal
-[Buildroot](https://github.com/inversepath/usbarmory/tree/master/software/buildroot)
+[Buildroot](https://github.com/f-secure-foundry/usbarmory/tree/master/software/buildroot)
 environments, typically we are asked to develop cryptocurrency wallets, HSMs,
 cryptographic provisioning dongles, secure storage, etc.
 
@@ -36,16 +36,16 @@ guess you can call it TamaGotchi ＼(＾O＾)／.
 
 TamaGo is in early stages of development, limited I/O is available and more is planned in the near future.
 
-Serial communication is supported in the [imx6 UART driver](https://github.com/inversepath/tamago/tree/master/imx6/uart.go),
-allowing on the [USB armory Mk II](https://github.com/inversepath/tamago/tree/master/usbarmory) console or Bluetooth communication.
+Serial communication is supported in the [imx6 UART driver](https://github.com/f-secure-foundry/tamago/tree/master/imx6/uart.go),
+allowing on the [USB armory Mk II](https://github.com/f-secure-foundry/tamago/tree/master/usbarmory) console or Bluetooth communication.
 
-The [imx6 USB driver](https://github.com/inversepath/tamago/tree/master/imx6/usb) is under active development and currently supports enumeration and bulk endpoints (examples: [Gadget Zero](https://github.com/inversepath/tamago/blob/master/example/usb_zero.go), [USB Ethernet](https://github.com/inversepath/tamago/blob/master/example/usb_ethernet.go)).
+The [imx6 USB driver](https://github.com/f-secure-foundry/tamago/tree/master/imx6/usb) is under active development and currently supports enumeration and bulk endpoints (examples: [Gadget Zero](https://github.com/f-secure-foundry/tamago/blob/master/example/usb_zero.go), [USB Ethernet](https://github.com/f-secure-foundry/tamago/blob/master/example/usb_ethernet.go)).
 
 Our goal is to eliminate any runtime C dependency, the USB driver and stack implementation have been successfuly tested with [netstack](https://github.com/google/netstack), a pure Go TCP/IP stack to enable full network communication over USB.
 
 ## What are the current limitations for compiled applications?
 
-See [Go application limitations](https://github.com/inversepath/tamago/wiki/Internals#go-application-limitations).
+See [Go application limitations](https://github.com/f-secure-foundry/tamago/wiki/Internals#go-application-limitations).
 
 ## What is the performance compared to Go running under a conventional OS?
 
@@ -54,13 +54,13 @@ no multi-core support in TamaGo).
 
 ## So what can I do with it?
 
-On the [USB armory Mk II](https://github.com/inversepath/usbarmory/wiki) TamaGo
+On the [USB armory Mk II](https://github.com/f-secure-foundry/usbarmory/wiki) TamaGo
 is currently capable of perform cryptographic operations leveraging on Go
 crypto library, the RNGB driver for True Random Number Generation and the DCP
 driver for hardware specific key derivation/wrapping.
 
 Additionally USB over Ethernet connectivity is available, integration of a full TCP/IP stack based on Google gVisor TCP/IP [nestack](https://github.com/google/gvisor/tree/go/pkg/tcpip) is included
-in the [example application](https://github.com/inversepath/tamago/blob/master/example).
+in the [example application](https://github.com/f-secure-foundry/tamago/blob/master/example).
 
 ## How does TamaGo differ from past/current similar efforts?
 
@@ -83,7 +83,7 @@ compiler.
 
 The focus on more powerful hardware (SoC vs microcontrollers), with an
 extensive re-use of the original Go runtime and compiler, entails that
-[TamaGo standard library support](https://github.com/inversepath/tamago/wiki/Import-report)
+[TamaGo standard library support](https://github.com/f-secure-foundry/tamago/wiki/Import-report)
 is almost complete, opposed to [TinyGo standard library support](https://tinygo.org/lang-support/stdlib/).
 
 ### Embedded Go
@@ -116,7 +116,7 @@ standard Go runtime while cleanly separating them with its own `GOOS=tamago`.
 Additionally TamaGo does not require any C intermediate bootloader, present in
 Biscuit, as the compiled application can be natively loaded by U-Boot.
 
-See [Internals](https://github.com/inversepath/tamago/wiki/Internals) for more
+See [Internals](https://github.com/f-secure-foundry/tamago/wiki/Internals) for more
 information.
 
 ### G.E.R.T.
@@ -141,7 +141,7 @@ G.E.R.T. greatly inspired TamaGo in proving the feasibility of an ARM port of
 Biscuit, however TamaGo provides a much simpler implementation with minimal
 modifications to the Go runtime.
 
-See [Internals](https://github.com/inversepath/tamago/wiki/Internals) for more
+See [Internals](https://github.com/f-secure-foundry/tamago/wiki/Internals) for more
 information.
 
 ## Why Go and not Rust?
@@ -164,9 +164,9 @@ possible to facilitate this ambitious goal.
 
 ## How can I debug applications?
 
-On real hardware [GDB and JTAG are available](https://github.com/inversepath/tamago/tree/master/usbarmory#executing-and-debugging).
+On real hardware [GDB and JTAG are available](https://github.com/f-secure-foundry/tamago/tree/master/usbarmory#executing-and-debugging).
 
-On emulated hardware, such as QEMU, [GDB can also be used](https://github.com/inversepath/tamago/tree/master/usbarmory#qemu).
+On emulated hardware, such as QEMU, [GDB can also be used](https://github.com/f-secure-foundry/tamago/tree/master/usbarmory#qemu).
 
 Additionally networked applications can use Go [pprof](https://golang.org/pkg/net/http/pprof/) as usual.
 
