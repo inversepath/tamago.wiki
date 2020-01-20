@@ -146,12 +146,16 @@ information.
 
 ## Why Go and not Rust?
 
-The TinyGo FAQ has an excellent
-[response](https://tinygo.org/faq/why-go-instead-of-rust/).
+Well why not both? :)
 
-Additionally the TamaGo project spawns from the desire of being able to use Go
+Someone is already working on [bare metal Rust for the USB armory Mk II](https://github.com/iqlusioninc/usbarmory.rs).
+
+The TamaGo project spawns from the desire of being able to use Go
 excellent cryptographic primitives on embedded systems, without carrying the
 burden of a full blown OS.
+
+The TinyGo FAQ has an excellent
+[response to this question](https://tinygo.org/faq/why-go-instead-of-rust/).
 
 ## Are there plans to get TamaGo merged upstream?
 
