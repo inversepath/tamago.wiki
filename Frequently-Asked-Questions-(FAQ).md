@@ -76,13 +76,12 @@ specific behaviors are implemented in a
 [different way](https://tinygo.org/compiler-internals/differences-from-go/)
 and that the resulting [language support differs from standard Go](https://tinygo.org/lang-support/).
 
-The TamaGo compiler modifications are however minimal on both the Go compiler
-(< ~4000 LOC changed) as well as the target application (only one import
-required), with a clean separation/architecture from the rest of the Go
-compiler.
+The TamaGo modifications are however minimal on both the Go distribution (<
+~4000 LOC changed) as well as the target application (only one import
+required), with a clean separation from other architectures.
 
 The focus on more powerful hardware (SoC vs microcontrollers), with an
-extensive re-use of the original Go runtime and compiler, entails that
+extensive re-use of the original Go runtime and packages, entails that
 [TamaGo standard library support](https://github.com/f-secure-foundry/tamago/wiki/Import-report)
 is almost complete, opposed to [TinyGo standard library support](https://tinygo.org/lang-support/stdlib/).
 
@@ -160,7 +159,7 @@ The TinyGo FAQ has an excellent
 ## Are there plans to get TamaGo merged upstream?
 
 It would be a dream for this code to reach a level of polish good enough for
-upstream acceptance in the Go compiler.
+upstream acceptance in the Go distribution.
 
 We certainly aspire to this, despite the objective challenges. In the meantime
 we do our best to maintain the TamaGo modifications as clean and isolated as

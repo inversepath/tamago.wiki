@@ -5,9 +5,10 @@
   also written in Go. The TamaGo ELF image is executed directly by a bootloader
   such as U-Boot, responsible for the initial hardware configuration.
 
-### Go compiler changes
+### Go distribution changes
 
-* TamaGo modifications to the Go Runtime are [minimal](https://github.com/golang/go/compare/go1.14...f-secure-foundry:tamago1.14)
+* TamaGo modifications to the original Go distribution are
+[minimal](https://github.com/golang/go/compare/go1.14...f-secure-foundry:tamago1.14)
 to ease maintainability and potential upstream acceptance.
 
 * TamaGo support is implemented with a clean separation from other OSes, all
