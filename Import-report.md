@@ -77,6 +77,7 @@ The following import test has been performed with `GOOS=tamago` and `GOARCH=arm`
 | hash/crc32 |  ok  |
 | hash/crc64 |  ok  |
 | hash/fnv |  ok  |
+| hash/maphash |  ok  |
 | html |  ok  |
 | html/template |  ok  |
 | image |  ok  |
