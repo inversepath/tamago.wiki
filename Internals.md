@@ -30,7 +30,7 @@ the supporting board drivers need to define the following functions to support t
 is identical to [plan9](https://github.com/golang/go/blob/go1.14/src/runtime/mem_plan9.go)
 with the exception of the [brk](https://9p.io/magic/man2html/2/brk) call which is not required.
 
-* There is no support for threads, just like for Go `js/wasm` support, and
+* There is no support for threads, just like for Go js/wasm support, and
 [locking](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.14/src/runtime/lock_tamago.go) is identical
 to [js/wasm](https://github.com/golang/go/blob/go1.14/src/runtime/lock_js.go).
 
@@ -60,10 +60,10 @@ packages that otherwise would work fine, if this happens please open a GitHub is
 not compile (for instance terminal prompt packages will not be able to access
 `syscall.SYS_IOCTL`).
 
-* There is no thread support and GOMAXPROCS is fixed to 1, this also means that Go >= 1.14 asynchronous preemption for Goroutines is also not supported (just like `js/wasm`). Therefore remember to
+* There is no thread support and GOMAXPROCS is fixed to 1, this also means that Go >= 1.14 asynchronous preemption for Goroutines is also not supported (just like js/wasm). Therefore remember to
 [avoid starving the scheduler](http://www.sarathlakshman.com/2016/06/15/pitfall-of-golang-scheduler).
 
-* Just like Go `js/wasm` blocking functions which are not executed in a new goroutine, while no other goroutine is running, will cause a deadlock (similar to [this](https://github.com/golang/go/issues/34478) and [this](https://github.com/golang/go/issues/32764). As long as you never sleep in your main() function without anything else going on this is quite natural to avoid.
+* Just like Go js/wasm blocking functions which are not executed in a new goroutine, while no other goroutine is running, will cause a deadlock (similar to [this](https://github.com/golang/go/issues/34478) and [this](https://github.com/golang/go/issues/32764). As long as you never sleep in your main() function without anything else going on this is quite natural to avoid.
 
 * Due to the intrinsic nature of a bare metal application: there is no OS,
   there are no users, there are no signals, there are no environment variables.
