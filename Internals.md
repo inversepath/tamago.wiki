@@ -30,7 +30,7 @@ the supporting board drivers need to define the following functions to support t
 is identical to [plan9](https://github.com/golang/go/blob/go1.14/src/runtime/mem_plan9.go)
 with the exception of the [brk](https://9p.io/magic/man2html/2/brk) call which is not required.
 
-* There is no support for threads, just like for Go NaCl or js/wasm, and
+* There is no support for threads, just like for Go js/wasm support, and
 [locking](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.14/src/runtime/lock_tamago.go) is identical
 to [js/wasm](https://github.com/golang/go/blob/go1.14/src/runtime/lock_js.go).
 
