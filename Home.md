@@ -44,9 +44,9 @@ Current release level
 =====================
 
 The current release is
-[tamago1.14](https://github.com/f-secure-foundry/tamago-go/tree/tamago1.14),
-which [adds](https://github.com/golang/go/compare/go1.14...f-secure-foundry:tamago1.14)
-`GOOS=tamago` support to go-1.14 release.
+[tamago1.14.1](https://github.com/f-secure-foundry/tamago-go/tree/tamago1.14.1),
+which [adds](https://github.com/golang/go/compare/go1.14.1...f-secure-foundry:tamago1.14.1)
+`GOOS=tamago` support to go-1.14.1 release.
 
 Supported hardware
 ==================
@@ -72,7 +72,7 @@ import (
 Build the [TamaGo compiler](https://github.com/f-secure-foundry/tamago-go):
 
 ```
-git clone https://github.com/f-secure-foundry/tamago-go -b tamago1.14
+git clone https://github.com/f-secure-foundry/tamago-go -b tamago1.14.1
 cd tamago-go/src && ./all.bash
 cd ../bin && export TAMAGO=`pwd`/go
 ```
