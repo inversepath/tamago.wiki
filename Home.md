@@ -67,11 +67,11 @@ ensure that hardware initialization and runtime support takes place:
 
 ```golang
 import (
-	_ "usbarmory/mark-two"
+	_ "github.com/f-secure-foundry/tamago/usbarmory/mark-two"
 )
 ```
 
-Build the [TamaGo compiler](https://github.com/f-secure-foundry/tamago-go):
+Build the [TamaGo compiler](https://github.com/f-secure-foundry/tamago-go) (or use a binary release):
 
 ```
 git clone https://github.com/f-secure-foundry/tamago-go -b tamago1.14.1
