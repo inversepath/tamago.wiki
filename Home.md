@@ -48,8 +48,6 @@ The current release is
 which [adds](https://github.com/golang/go/compare/go1.14.1...f-secure-foundry:tamago1.14.1)
 `GOOS=tamago` support to go-1.14.1 release.
 
-A pre-compiled binary package [is available for armv7l targets](https://github.com/f-secure-foundry/tamago-go/releases/edit/tamago1.14.1) such as the [USB armory Mk II](https://github.com/f-secure-foundry/usbarmory/wiki).
-
 Supported hardware
 ==================
 
@@ -71,8 +69,8 @@ import (
 )
 ```
 
-Build the [TamaGo compiler](https://github.com/f-secure-foundry/tamago-go) (or use a binary release):
-
+Build the [TamaGo compiler](https://github.com/f-secure-foundry/tamago-go)
+(or use the [latest binary release](https://github.com/f-secure-foundry/tamago-go/releases/tag/tamago1.14.1)):
 ```
 git clone https://github.com/f-secure-foundry/tamago-go -b tamago1.14.1
 cd tamago-go/src && ./all.bash
