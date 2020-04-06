@@ -10,3 +10,8 @@
 ## SoC support packages
 
 * NXP i.MX6: [imx6](https://github.com/f-secure-foundry/tamago/tree/master/imx6)
+
+## Applications
+
+* [GoKey](https://github.com/f-secure-foundry/GoKey)
+* [Example](https://github.com/f-secure-foundry/tamago-example)
