@@ -103,8 +103,8 @@ cd tamago-example && make qemu
 Applications using TamaGo
 ==========================
 
+* [GoKey](https://github.com/f-secure-foundry/GoKey) - the bare metal Go smartcard
 * [TamaGo example application](https://github.com/f-secure-foundry/tamago-example)
-* [GoKey](https://github.com/f-secure-foundry/GoKey), the bare metal Go smartcard
 
 Additional resources
 ====================
