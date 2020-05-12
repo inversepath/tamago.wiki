@@ -76,14 +76,6 @@ entails that external functions (e.g. `malloc()`) will be referenced but not fou
 Therefore compiling C code with cgo is possible, however the C code must be self standing
 and without calls to external functions or system calls.
 
-#### imx6
-
-* There are currently no media storage support drivers, file operations are
-  done in volatile memory with an emulated filesystem.
-
-* There are currently no networking drivers, therefore I/O is limited to serial
-  communication (console, BLE).
-
 ### Memory layout
 
 ```
