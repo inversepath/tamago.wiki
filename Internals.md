@@ -138,3 +138,7 @@ and without calls to external functions or system calls.
   |                                  |
   +----------------------------------+ FFFF FFFF
 ```
+
+Additionally the [imx6](https://github.com/f-secure-foundry/tamago/tree/master/imx6)
+package uses the 128KB On-Chip RAM (sometimes referred to as iRAM) for
+[DMA transfers](https://github.com/f-secure-foundry/tamago/blob/master/imx6/internal/mem/dma.go).
