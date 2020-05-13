@@ -78,6 +78,7 @@ and without calls to external functions or system calls.
 
 ### Memory layout
 
+
 ```
   +----------------------------------+ 0000 0000
   |                                  |
@@ -142,3 +143,14 @@ and without calls to external functions or system calls.
 Additionally the [imx6](https://github.com/f-secure-foundry/tamago/tree/master/imx6)
 package uses the 128KB On-Chip RAM (sometimes referred to as iRAM) for
 [DMA transfers](https://github.com/f-secure-foundry/tamago/blob/master/imx6/internal/mem/dma.go).
+
+The Go runtime is not direcly aware of this memory area, to prevent any GC
+operation on it and allow its use for DMA transfers with hardware peripherals.
+
+```
+  +----------------------------------+ mem.iramStart
+  |                                  |
+  |           DMA BUFFERS            |
+  |                                  |
+  +----------------------------------+ mem.iramStart + mem.iramSize
+```
