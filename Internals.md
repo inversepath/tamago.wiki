@@ -39,7 +39,7 @@ to [js/wasm](https://github.com/golang/go/blob/go1.14.2/src/runtime/lock_js.go).
 * The [crypto/rand](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.14.2/src/crypto/rand/rand_tamago.go)
 support is delegated to the supporting SoC driver, for example with the
 [imx6](https://github.com/f-secure-foundry/tamago/tree/master/imx6) packages support for the
-[RNGB]((https://github.com/f-secure-foundry/tamago/tree/master/imx6/rngb.go) True Random Number Generator.
+[RNGB](https://github.com/f-secure-foundry/tamago/tree/master/imx6/rngb.go) True Random Number Generator.
 
 * The [file system support](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.14.2/src/syscall/fs_tamago.go)
 is identical to [NaCl](https://github.com/golang/go/blob/go1.13.8/src/syscall/fs_nacl.go) and
