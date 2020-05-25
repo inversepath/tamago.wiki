@@ -58,7 +58,7 @@ is currently capable of perform cryptographic operations leveraging on Go
 crypto library, the RNGB driver for True Random Number Generation and the DCP
 driver for hardware specific key derivation/wrapping.
 
-Additionally USB over Ethernet connectivity is available, integration of a full TCP/IP stack based on Google gVisor TCP/IP [nestack](https://github.com/google/gvisor/tree/go/pkg/tcpip) is included
+Additionally USB over Ethernet connectivity is available, integration of a full TCP/IP stack based on Google gVisor TCP/IP [netstack](https://github.com/google/gvisor/tree/go/pkg/tcpip) is included
 in the [example application](https://github.com/f-secure-foundry/tamago-example).
 
 The [GoKey project](https://github.com/f-secure-foundry/GoKey) implements a pure Go OpenPGP smartcard using TamaGo.
