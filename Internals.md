@@ -63,7 +63,7 @@ not compile (for instance terminal prompt packages will not be able to access
 * There is no thread support and GOMAXPROCS is fixed to 1, this also means that Go >= 1.14 asynchronous preemption for Goroutines is also not supported (just like js/wasm). Therefore remember to
 [avoid starving the scheduler](http://www.sarathlakshman.com/2016/06/15/pitfall-of-golang-scheduler).
 
-* Just like Go js/wasm blocking functions which are not executed in a new goroutine, while no other goroutine is running, will cause a deadlock (similar to [this](https://github.com/golang/go/issues/34478) and [this](https://github.com/golang/go/issues/32764). As long as you never sleep in your main() function without anything else going on this is quite natural to avoid.
+* Just like Go js/wasm blocking functions which are not executed in a new goroutine, while no other goroutine is running, will cause a deadlock (similar to [this](https://github.com/golang/go/issues/34478) and [this](https://github.com/golang/go/issues/32764)). As long as you never sleep in your main() function without anything else going on this is quite natural to avoid.
 
 * Due to the intrinsic nature of a bare metal application: there is no OS,
   there are no users, there are no signals, there are no environment variables.
