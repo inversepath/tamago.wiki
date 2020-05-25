@@ -154,3 +154,5 @@ operation on it and allow its use for DMA transfers with hardware peripherals.
   |                                  |
   +----------------------------------+ mem.iramStart + mem.iramSize
 ```
+
+Applications are free to [override the default `ramSize`](https://github.com/f-secure-foundry/tamago/blob/master/usbarmory/mark-two/mem.go) and [re-initialize DMA buffers](https://github.com/f-secure-foundry/tamago/blob/master/imx6/dma.go#L29) if more space is required.
