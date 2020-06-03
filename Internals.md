@@ -2,7 +2,14 @@
 
 * Go applications built with TamaGo run on bare metal, without any underlying
   OS. All required support is provided by the Go runtime and driver packages,
-  also written in Go. The TamaGo ELF image is executed directly by a bootloader
+  also written in Go.
+
+* When hardware initialization is provided (like in the
+  [imx6](https://github.com/f-secure-foundry/tamago/tree/master/imx6) package),
+  the compiled binaries can be directly executed by the processor, without any
+  need for a 3rd party bootloader. This completely eliminates any non-Go dependency.
+
+  Alternatively compiled ELF images can be executed directly by a bootloader
   such as U-Boot, responsible for the initial hardware configuration.
 
 ### Go distribution changes
@@ -49,8 +56,6 @@ to support it.
 
 ### Go application limitations
 
-TamaGo is in early stages of development, the following limitations apply:
-
 * Almost every standard library package can be imported, with
 [very few exceptions](https://github.com/f-secure-foundry/tamago/wiki/Import-report). It is
 likely that we missed some required stubs or `+build tamago` tags in certain
@@ -67,6 +72,7 @@ not compile (for instance terminal prompt packages will not be able to access
 
 * Due to the intrinsic nature of a bare metal application: there is no OS,
   there are no users, there are no signals, there are no environment variables.
+  This can be seen as a feature, rather than a limitation.
 
 * Currently only ARMv7 is supported with `GOOS=tamago`.
 
@@ -77,7 +83,6 @@ Therefore compiling C code with cgo is possible, however the C code must be self
 and without calls to external functions or system calls.
 
 ### Memory layout
-
 
 ```
   +----------------------------------+ 0000 0000

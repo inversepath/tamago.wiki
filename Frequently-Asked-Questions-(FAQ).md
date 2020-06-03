@@ -115,8 +115,9 @@ Unlike Biscuit, which hijacks the `GOOS=linux` support, TamaGo places strong
 emphasis on code re-use from existing architectures already included within the
 standard Go runtime while cleanly separating them with its own `GOOS=tamago`.
 
-Additionally TamaGo does not require any C intermediate bootloader, present in
-Biscuit, as the compiled application can be natively loaded by U-Boot.
+Additionally TamaGo does not require any C intermediate bootloader or 3rd party
+initial bootloader (such as U-Boot), both needed by Biscuit, as the compiled
+application can be natively executed.
 
 See [Internals](https://github.com/f-secure-foundry/tamago/wiki/Internals) for more
 information.
@@ -136,8 +137,9 @@ TamaGo places strong emphasis on code re-use from existing architectures
 already included within the standard Go runtime while cleanly separating them
 with its own `GOOS=tamago`.
 
-Additionally TamaGo does not require any C intermediate bootloader, present in
-G.E.R.T., as the compiled application can be natively loaded by U-Boot.
+Additionally TamaGo does not require any C intermediate bootloader or 3rd party
+initial bootloader (such as U-Boot), both needed by G.E.R.T., as the compiled
+application can be natively executed.
 
 G.E.R.T. greatly inspired TamaGo in proving the feasibility of an ARM port of
 Biscuit, however TamaGo provides a much simpler implementation with minimal
