@@ -14,4 +14,5 @@
 ## Applications
 
 * [GoKey](https://github.com/f-secure-foundry/GoKey)
+* [armory-ums](https://github.com/f-secure-foundry/armory-ums)
 * [Example](https://github.com/f-secure-foundry/tamago-example)

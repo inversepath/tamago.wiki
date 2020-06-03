@@ -38,7 +38,7 @@ TamaGo is in early stages of development, limited I/O is available and more is p
 Serial communication is supported in the [imx6 UART driver](https://github.com/f-secure-foundry/tamago/tree/master/imx6/uart.go),
 allowing on the [USB armory Mk II](https://github.com/f-secure-foundry/tamago/tree/master/usbarmory) console or Bluetooth communication.
 
-The [imx6 USB driver](https://github.com/f-secure-foundry/tamago/tree/master/imx6/usb) is under active development and currently supports enumeration and bulk endpoints (examples: [Gadget Zero](https://github.com/f-secure-foundry/tamago-example/blob/master/usb_zero.go), [USB Ethernet](https://github.com/f-secure-foundry/tamago-example/blob/master/usb_ethernet.go), [CCID](https://github.com/f-secure-foundry/GoKey/tree/master/internal/ccid)).
+The [imx6 USB driver](https://github.com/f-secure-foundry/tamago/tree/master/imx6/usb) is under active development and currently supports enumeration and bulk endpoints (examples: [USB Mass Storage](https://github.com/f-secure-foundry/armory-ums), [USB Ethernet](https://github.com/f-secure-foundry/tamago-example/blob/master/usb_ethernet.go), [CCID](https://github.com/f-secure-foundry/GoKey/tree/master/internal/ccid)).
 
 Our goal is to eliminate any runtime C dependency, the USB driver and stack implementation have been successfuly tested with [netstack](https://github.com/google/netstack), a pure Go TCP/IP stack to enable full network communication over USB.
 
@@ -61,7 +61,9 @@ driver for hardware specific key derivation/wrapping.
 Additionally USB over Ethernet connectivity is available, integration of a full TCP/IP stack based on Google gVisor TCP/IP [netstack](https://github.com/google/gvisor/tree/go/pkg/tcpip) is included
 in the [example application](https://github.com/f-secure-foundry/tamago-example).
 
-The [GoKey project](https://github.com/f-secure-foundry/GoKey) implements a pure Go OpenPGP smartcard using TamaGo.
+Application examples:
+  * [GoKey](https://github.com/f-secure-foundry/GoKey) implements a pure Go OpenPGP smartcard using TamaGo.
+  * [armory-ums](https://github.com/f-secure-foundry/armory-ums) implements USB Mass Storage functionality.
 
 ## How does TamaGo differ from past/current similar efforts?
 
