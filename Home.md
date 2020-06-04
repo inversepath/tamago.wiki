@@ -112,6 +112,7 @@ Applications using TamaGo
 Additional resources
 ====================
 
+* [Package API](https://pkg.go.dev/github.com/f-secure-foundry/tamago)
 * [Internals](https://github.com/f-secure-foundry/tamago/wiki/Internals)
 * [Go stdlib support](https://github.com/f-secure-foundry/tamago/wiki/Import-report)
 * [FAQ](https://github.com/f-secure-foundry/tamago/wiki/Frequently-Asked-Questions-(FAQ))
