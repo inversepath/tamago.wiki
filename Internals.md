@@ -27,7 +27,7 @@ to ease maintainability and potential upstream acceptance.
 * The core support is implemented in [os_tamago_arm.go](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.14.4/src/runtime/os_tamago_arm.go)
 the supporting board drivers need to define the following functions to support the runtime:
 
-  * `hwinit()`
+  * `hwinit()` for preliminary hardware initialization ([example](https://github.com/f-secure-foundry/tamago/tree/master/imx6/imx6.go))
   * `printk(byte)` to provide standard output (typically on a serial console) ([example](https://github.com/f-secure-foundry/tamago/tree/master/imx6/uart.go))
   * `initRNG()` to initialize random number generation ([example](https://github.com/f-secure-foundry/tamago/tree/master/imx6/rngb.go))
   * `getRandomData([]byte)` to provide hardware backed random number generation ([example](https://github.com/f-secure-foundry/tamago/tree/master/imx6/imx6.go))
