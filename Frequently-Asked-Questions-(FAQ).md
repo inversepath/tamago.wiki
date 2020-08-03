@@ -64,6 +64,7 @@ in the [example application](https://github.com/f-secure-foundry/tamago-example)
 Application examples:
   * [GoKey](https://github.com/f-secure-foundry/GoKey) implements a pure Go OpenPGP smartcard using TamaGo.
   * [armory-ums](https://github.com/f-secure-foundry/armory-ums) implements USB Mass Storage functionality.
+  * [armory-boot](https://github.com/f-secure-foundry/armory-boot) implements a primary bootloader for Linux kernels.
 
 ## How does TamaGo differ from past/current similar efforts?
 
