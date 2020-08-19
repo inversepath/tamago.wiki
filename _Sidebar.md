@@ -17,4 +17,4 @@
 * [GoKey](https://github.com/f-secure-foundry/GoKey)
 * [armory-ums](https://github.com/f-secure-foundry/armory-ums)
 * [armory-boot](https://github.com/f-secure-foundry/armory-boot)
-* [Example](https://github.com/f-secure-foundry/tamago-example)
+* [tamago-example](https://github.com/f-secure-foundry/tamago-example)
