@@ -7,6 +7,7 @@
 ## Board support packages
 
 * USB armory: [usbarmory](https://github.com/f-secure-foundry/tamago/tree/master/usbarmory)
+* MCIMX6ULL-EVK: [mx6ullevk](https://github.com/f-secure-foundry/tamago/tree/master/board/nxp/mx6ullevk)
 
 ## SoC support packages
 
