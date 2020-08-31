@@ -27,11 +27,10 @@ to ease maintainability and potential upstream acceptance.
 * The core support is implemented in [os_tamago_arm.go](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.15/src/runtime/os_tamago_arm.go)
 the supporting board drivers need to define the following functions to support the runtime:
 
-  * `hwinit()` for preliminary hardware initialization ([example](https://github.com/f-secure-foundry/tamago/tree/master/imx6/imx6.go))
-  * `printk(byte)` to provide standard output (typically on a serial console) ([example](https://github.com/f-secure-foundry/tamago/tree/master/imx6/uart.go))
-  * `initRNG()` to initialize random number generation ([example](https://github.com/f-secure-foundry/tamago/tree/master/imx6/rngb.go))
-  * `getRandomData([]byte)` to provide hardware backed random number generation ([example](https://github.com/f-secure-foundry/tamago/tree/master/imx6/imx6.go))
-  * `nanotime1() int64` to provide hardware based ticks ([example](https://github.com/f-secure-foundry/tamago/tree/master/imx6/timer.go))
+  * `hwinit()` for preliminary hardware initialization ([example](https://github.com/f-secure-foundry/tamago/blob/master/board/nxp/mx6ullevk/mx6ullevk.go))
+  * `printk(byte)` to provide standard output (typically on a serial console) ([example](https://github.com/f-secure-foundry/tamago/blob/master/board/nxp/mx6ullevk/uart.go))
+  * `initRNG()` and `getRandomData([]byte)` to initialize and provide random number generation ([example](https://github.com/f-secure-foundry/tamago/tree/master/imx6/rngb.go))
+  * `nanotime1() int64` to provide hardware based ticks ([example](https://github.com/f-secure-foundry/tamago/blob/master/imx6/imx6.go))
 
 * The [memory allocation](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.15/src/runtime/mem_tamago.go)
 is identical to [plan9](https://github.com/golang/go/blob/go1.15/src/runtime/mem_plan9.go)
