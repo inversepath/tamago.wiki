@@ -5,7 +5,7 @@
   also written in Go.
 
 * When hardware initialization is provided (like in the
-  [imx6](https://github.com/f-secure-foundry/tamago/tree/master/imx6) package),
+  [imx6](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6) package),
   the compiled binaries can be directly executed by the processor, without any
   need for a 3rd party bootloader. This completely eliminates any non-Go dependency.
 
@@ -29,8 +29,8 @@ the supporting board drivers need to define the following functions to support t
 
   * `hwinit()` for preliminary hardware initialization ([example](https://github.com/f-secure-foundry/tamago/blob/master/board/nxp/mx6ullevk/mx6ullevk.go))
   * `printk(byte)` to provide standard output (typically on a serial console) ([example](https://github.com/f-secure-foundry/tamago/blob/master/board/nxp/mx6ullevk/uart.go))
-  * `initRNG()` and `getRandomData([]byte)` to initialize and provide random number generation ([example](https://github.com/f-secure-foundry/tamago/tree/master/imx6/rngb.go))
-  * `nanotime1() int64` to provide hardware based ticks ([example](https://github.com/f-secure-foundry/tamago/blob/master/imx6/imx6.go))
+  * `initRNG()` and `getRandomData([]byte)` to initialize and provide random number generation ([example](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6/rngb.go))
+  * `nanotime1() int64` to provide hardware based ticks ([example](https://github.com/f-secure-foundry/tamago/blob/master/soc/imx6/imx6.go))
 
 * The [memory allocation](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.15/src/runtime/mem_tamago.go)
 is identical to [plan9](https://github.com/golang/go/blob/go1.15/src/runtime/mem_plan9.go)
@@ -44,8 +44,8 @@ to [js/wasm](https://github.com/golang/go/blob/go1.15/src/runtime/lock_js.go).
 
 * The [crypto/rand](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.15/src/crypto/rand/rand_tamago.go)
 support is delegated to the supporting SoC driver, for example with the
-[imx6](https://github.com/f-secure-foundry/tamago/tree/master/imx6) packages support for the
-[RNGB](https://github.com/f-secure-foundry/tamago/tree/master/imx6/rngb.go) True Random Number Generator.
+[imx6](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6) packages support for the
+[RNGB](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6/rngb.go) True Random Number Generator.
 
 * The [file system support](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.15/src/syscall/fs_tamago.go)
 is identical to [NaCl](https://github.com/golang/go/blob/go1.13.8/src/syscall/fs_nacl.go) and
@@ -144,9 +144,9 @@ and without calls to external functions or system calls.
   +----------------------------------+ FFFF FFFF
 ```
 
-Additionally the [imx6](https://github.com/f-secure-foundry/tamago/tree/master/imx6)
+Additionally the [imx6](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6)
 package uses the 128KB On-Chip RAM (sometimes referred to as iRAM) for
-[DMA transfers](https://github.com/f-secure-foundry/tamago/blob/master/imx6/internal/mem/dma.go).
+[DMA transfers](https://github.com/f-secure-foundry/tamago/blob/master/soc/imx6/internal/mem/dma.go).
 
 The Go runtime is not direcly aware of this memory area, to prevent any GC
 operation on it and allow its use for DMA transfers with hardware peripherals.
@@ -159,4 +159,4 @@ operation on it and allow its use for DMA transfers with hardware peripherals.
   +----------------------------------+ mem.iramStart + mem.iramSize
 ```
 
-Applications are free to [override the default `ramSize`](https://github.com/f-secure-foundry/tamago/blob/master/usbarmory/mark-two/mem.go) and [re-initialize DMA buffers](https://github.com/f-secure-foundry/tamago/blob/master/imx6/dma.go#L29) if more space is required.
+Applications are free to [override the default `ramSize`](https://github.com/f-secure-foundry/tamago/blob/master/board/f-secure/usbarmory/mark-two/mem.go) and [re-initialize DMA buffers](https://github.com/f-secure-foundry/tamago/blob/master/soc/imx6/dma.go#L29) if more space is required.

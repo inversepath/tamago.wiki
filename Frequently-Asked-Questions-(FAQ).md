@@ -35,10 +35,10 @@ guess you can call it TamaGotchi ＼(＾O＾)／.
 
 TamaGo is in early stages of development, limited I/O is available and more is planned in the near future.
 
-Serial communication is supported in the [imx6 UART driver](https://github.com/f-secure-foundry/tamago/tree/master/imx6/uart.go),
-allowing on the [USB armory Mk II](https://github.com/f-secure-foundry/tamago/tree/master/usbarmory) console or Bluetooth communication.
+Serial communication is supported in the [imx6 UART driver](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6/uart.go),
+allowing on the [USB armory Mk II](https://github.com/f-secure-foundry/tamago/tree/master/board/f-secure/usbarmory) console or Bluetooth communication.
 
-The [imx6 USB driver](https://github.com/f-secure-foundry/tamago/tree/master/imx6/usb) is under active development and currently supports enumeration and bulk endpoints (examples: [Mass Storage](https://github.com/f-secure-foundry/armory-ums), [Ethernet](https://github.com/f-secure-foundry/tamago/tree/master/imx6/usb/ethernet) with full [TCP/IP stack integration](https://github.com/f-secure-foundry/tamago-example/blob/master/net.go), [CCID](https://github.com/f-secure-foundry/GoKey/tree/master/internal/ccid)).
+The [imx6 USB driver](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6/usb) is under active development and currently supports enumeration and bulk endpoints (examples: [Mass Storage](https://github.com/f-secure-foundry/armory-ums), [Ethernet](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6/usb/ethernet) with full [TCP/IP stack integration](https://github.com/f-secure-foundry/tamago-example/blob/master/net.go), [CCID](https://github.com/f-secure-foundry/GoKey/tree/master/internal/ccid)).
 
 Our goal is to eliminate any runtime C dependency, the USB driver and stack implementation have been successfuly tested with [netstack](https://github.com/google/netstack), a pure Go TCP/IP stack to enable full network communication over USB.
 
@@ -170,9 +170,9 @@ For this reason the TamaGo patches against the standard Go distribution will rem
 
 ## How can I debug applications?
 
-On real hardware [GDB and JTAG are available](https://github.com/f-secure-foundry/tamago/tree/master/usbarmory#executing-and-debugging).
+On real hardware [GDB and JTAG are available](https://github.com/f-secure-foundry/tamago/tree/master/board/f-secure/usbarmory#executing-and-debugging).
 
-On emulated hardware, such as QEMU, [GDB can also be used](https://github.com/f-secure-foundry/tamago/tree/master/usbarmory#qemu).
+On emulated hardware, such as QEMU, [GDB can also be used](https://github.com/f-secure-foundry/tamago/tree/master/board/f-secure/usbarmory#qemu).
 
 Additionally networked applications can use Go [pprof](https://golang.org/pkg/net/http/pprof/) as usual.
 
