@@ -15,7 +15,7 @@
 ### Go distribution changes
 
 * TamaGo modifications to the original Go distribution are
-[minimal](https://github.com/golang/go/compare/go1.15...f-secure-foundry:tamago1.15)
+[minimal](https://github.com/golang/go/compare/go1.15.1...f-secure-foundry:tamago1.15.1)
 to ease maintainability and potential upstream acceptance.
 
 * TamaGo support is implemented with a clean separation from other OSes, all
@@ -24,7 +24,7 @@ to ease maintainability and potential upstream acceptance.
 
 ### Go runtime changes
 
-* The core support is implemented in [os_tamago_arm.go](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.15/src/runtime/os_tamago_arm.go)
+* The core support is implemented in [os_tamago_arm.go](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.15.1/src/runtime/os_tamago_arm.go)
 the supporting board drivers need to define the following functions to support the runtime:
 
   * `hwinit()` for preliminary hardware initialization ([example](https://github.com/f-secure-foundry/tamago/blob/master/board/nxp/mx6ullevk/mx6ullevk.go))
@@ -32,24 +32,24 @@ the supporting board drivers need to define the following functions to support t
   * `initRNG()` and `getRandomData([]byte)` to initialize and provide random number generation ([example](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6/rngb.go))
   * `nanotime1() int64` to provide hardware based ticks ([example](https://github.com/f-secure-foundry/tamago/blob/master/soc/imx6/imx6.go))
 
-* The [memory allocation](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.15/src/runtime/mem_tamago.go)
-is identical to [plan9](https://github.com/golang/go/blob/go1.15/src/runtime/mem_plan9.go)
+* The [memory allocation](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.15.1/src/runtime/mem_tamago.go)
+is identical to [plan9](https://github.com/golang/go/blob/go1.15.1/src/runtime/mem_plan9.go)
 with the exception of the [brk](https://9p.io/magic/man2html/2/brk) call which is not required.
 
 * There is no support for threads, just like for Go js/wasm support, and
-[locking](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.15/src/runtime/lock_tamago.go) is identical
-to [js/wasm](https://github.com/golang/go/blob/go1.15/src/runtime/lock_js.go).
+[locking](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.15.1/src/runtime/lock_tamago.go) is identical
+to [js/wasm](https://github.com/golang/go/blob/go1.15.1/src/runtime/lock_js.go).
 
-* The only supported, and required, syscall is [write](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.15/src/syscall/zsyscall_tamago_arm.go) which allows only stdout and stderr file descriptors.
+* The only supported, and required, syscall is [write](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.15.1/src/syscall/zsyscall_tamago_arm.go) which allows only stdout and stderr file descriptors.
 
-* The [crypto/rand](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.15/src/crypto/rand/rand_tamago.go)
+* The [crypto/rand](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.15.1/src/crypto/rand/rand_tamago.go)
 support is delegated to the supporting SoC driver, for example with the
 [imx6](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6) packages support for the
 [RNGB](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6/rngb.go) True Random Number Generator.
 
-* The [file system support](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.15/src/syscall/fs_tamago.go)
+* The [file system support](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.15.1/src/syscall/fs_tamago.go)
 is identical to [NaCl](https://github.com/golang/go/blob/go1.13.8/src/syscall/fs_nacl.go) and
-provides a volatile in-memory emulated disk, the [file descriptor support](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.15/src/syscall/fd_tamago.go)
+provides a volatile in-memory emulated disk, the [file descriptor support](https://github.com/f-secure-foundry/tamago-go/blob/tamago1.15.1/src/syscall/fd_tamago.go)
 is therefore also identical to [NaCl](https://github.com/golang/go/blob/go1.13.8/src/syscall/fd_nacl.go)
 to support it.
 
