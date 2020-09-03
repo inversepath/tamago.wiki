@@ -182,11 +182,11 @@ We prepare [binary releases](https://github.com/f-secure-foundry/tamago-go/relea
 
 ```
 git clone https://github.com/f-secure-foundry/tamago-go && \
-cd tamago-go && git pull && git checkout tamago1.15.1 && cd src && \
+cd tamago-go && git pull && git checkout latest && cd src && \
 GOARCH=arm GOROOT_FINAL=/usr/local/tamago GOARM=7 ./make.bash && \
 cd .. && mv bin/linux_arm/* bin/ && rmdir bin/linux_arm && \
 rm -rf pkg/linux_amd64* && rm -rf pkg/tool/linux_amd64 && \
-tar -c --transform 's+^+/usr/local/tamago-go/+'  -f tamago-go1.15.1.linux-armv7l.tar.gz -v -z api bin doc lib misc pkg src test VERSION
+tar -c --transform 's+^+/usr/local/tamago-go/+'  -f tamago-go-latest.linux-armv7l.tar.gz -v -z api bin doc lib misc pkg src test VERSION
 ```
 
 ## How can I help?
