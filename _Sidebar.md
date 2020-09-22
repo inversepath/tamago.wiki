@@ -6,10 +6,9 @@
 
 ## Board support packages
 
-* USB armory Mk II: [usbarmory](https://github.com/f-secure-foundry/tamago/tree/master/board/f-secure/usbarmory)
+* USB armory: [usbarmory](https://github.com/f-secure-foundry/tamago/tree/master/board/f-secure/usbarmory)
 * MCIMX6ULL-EVK: [mx6ullevk](https://github.com/f-secure-foundry/tamago/tree/master/board/nxp/mx6ullevk)
-* Pi Zero: [pizero](https://github.com/f-secure-foundry/tamago/tree/master/board/raspberrypi)
-* Pi 2: [pi2](https://github.com/f-secure-foundry/tamago/tree/master/board/raspberrypi)
+* Raspberry Pi: [pizero](https://github.com/f-secure-foundry/tamago/tree/master/board/raspberrypi)
 
 ## SoC support packages
 
