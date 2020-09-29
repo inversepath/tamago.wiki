@@ -15,7 +15,7 @@ TamaGo is a framework that enables compilation and execution of unencumbered Go
 applications on bare metal ARM System-on-Chip (SoC) components.
 
 The projects spawns from the desire of reducing the attack surface of embedded
-systems firwmare by removing any runtime dependency on C code and Operating
+systems firmware by removing any runtime dependency on C code and Operating
 Systems.
 
 The TamaGo framework consists of the following components:
