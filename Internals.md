@@ -152,11 +152,11 @@ The Go runtime is not direcly aware of this memory area, to prevent any GC
 operation on it and allow its use for DMA transfers with hardware peripherals.
 
 ```
-  +----------------------------------+ mem.iramStart
+  +----------------------------------+ mem.dmaStart
   |                                  |
   |           DMA BUFFERS            |
   |                                  |
-  +----------------------------------+ mem.iramStart + mem.iramSize
+  +----------------------------------+ mem.dmaStart + mem.dmaSize
 ```
 
-Applications are free to [override the default `ramSize`](https://github.com/f-secure-foundry/tamago/blob/master/board/f-secure/usbarmory/mark-two/mem.go) and [re-initialize DMA buffers](https://github.com/f-secure-foundry/tamago/blob/master/soc/imx6/dma.go#L29) if more space is required.
+Board packages and applications are free to [override](https://github.com/f-secure-foundry/tamago/blob/master/board/f-secure/usbarmory/mark-two/mem.go) `ramStart` and `ramSize` as well as [re-initialize](https://github.com/f-secure-foundry/tamago/blob/master/soc/imx6/dma.go#L29) DMA buffers if more space is required.
