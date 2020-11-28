@@ -73,8 +73,6 @@ not compile (for instance terminal prompt packages will not be able to access
   there are no users, there are no signals, there are no environment variables.
   This can be seen as a feature, rather than a limitation.
 
-* Currently only ARMv7 is supported with `GOOS=tamago`.
-
 * Importing libraries that require cgo triggers external linking, which is not
 supported. Internal linking is forced with `GO_EXTLINK_ENABLED=0`, however this
 entails that external functions (e.g. `malloc()`) will be referenced but not found.
