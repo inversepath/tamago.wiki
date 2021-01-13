@@ -28,7 +28,7 @@ to ease maintainability and potential upstream acceptance.
 the supporting board drivers need to define the following functions to support the runtime:
 
   * `hwinit()` for preliminary hardware initialization ([example](https://github.com/f-secure-foundry/tamago/blob/master/board/nxp/mx6ullevk/mx6ullevk.go))
-  * `printk(byte)` to provide standard output (typically on a serial console) ([example](https://github.com/f-secure-foundry/tamago/blob/master/board/nxp/mx6ullevk/uart.go))
+  * `printk(byte)` to provide standard output (typically on a serial console) ([example](https://github.com/f-secure-foundry/tamago/blob/master/board/nxp/mx6ullevk/console.go))
   * `initRNG()` and `getRandomData([]byte)` to initialize and provide random number generation ([example](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6/rngb.go))
   * `nanotime1() int64` to provide hardware based ticks ([example](https://github.com/f-secure-foundry/tamago/blob/master/soc/imx6/imx6.go))
 
