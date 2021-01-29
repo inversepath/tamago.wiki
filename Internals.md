@@ -79,6 +79,8 @@ entails that external functions (e.g. `malloc()`) will be referenced but not fou
 Therefore compiling C code with cgo is possible, however the C code must be self standing
 and without calls to external functions or system calls.
 
+* Care must be taken with direct or indirect (e.g. dependencies) use of the atomic package due to the last of [these bugs](https://golang.org/pkg/sync/atomic/#pkg-note-BUG). This is a generic Go [issue](https://github.com/golang/go/issues/599) not specific to TamaGo, but possible due to TamaGo main targets being 32-bit ones.
+
 ### Memory layout
 
 ```
