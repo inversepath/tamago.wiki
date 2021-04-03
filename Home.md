@@ -43,9 +43,9 @@ Current release level
 =====================
 
 The current release for the [TamaGo modified Go distribution](https://github.com/f-secure-foundry/tamago-go) is
-[tamago1.16.2](https://github.com/f-secure-foundry/tamago-go/tree/tamago1.16.2),
-which [adds](https://github.com/golang/go/compare/go1.16.2...f-secure-foundry:tamago1.16.2)
-`GOOS=tamago` support to go1.16.2.
+[tamago1.16.3](https://github.com/f-secure-foundry/tamago-go/tree/tamago1.16.3),
+which [adds](https://github.com/golang/go/compare/go1.16.3...f-secure-foundry:tamago1.16.3)
+`GOOS=tamago` support to go1.16.3.
 
 Binary releases for amd64 and armv7l Linux hosts [are available](https://github.com/f-secure-foundry/tamago-go/releases/latest).
 
