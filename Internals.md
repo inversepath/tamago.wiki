@@ -154,7 +154,7 @@ not compile (for instance terminal prompt packages will not be able to access
 ```
 
 Additionally the [imx6](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6)
-package uses the 128KB On-Chip RAM (sometimes referred to as iRAM) for
+package uses the 128KB On-Chip RAM (also known as iRAM) for
 [DMA transfers](https://github.com/f-secure-foundry/tamago/blob/master/soc/imx6/internal/mem/dma.go).
 
 The Go runtime is not direcly aware of this memory area, to prevent any GC
