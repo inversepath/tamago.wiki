@@ -1,6 +1,8 @@
 # Go standard library support
 
-The following import test has been generated with `GOOS=tamago` and `GOARCH=arm` using [tamago-go1.16.3](https://github.com/f-secure-foundry/tamago-go/releases/tag/tamago-go1.16.3).
+The following import test has been [generated](https://github.com/f-secure-foundry/tamago/blob/master/_dev/gen_import_report.go)
+with `GOOS=tamago` and `GOARCH=arm` using
+[tamago-go1.16.3](https://github.com/f-secure-foundry/tamago-go/releases/tag/tamago-go1.16.3).
 
 | Package | Status |
 | --- | --- |
