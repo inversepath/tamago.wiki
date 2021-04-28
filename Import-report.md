@@ -1,6 +1,6 @@
 # Go standard library support
 
-The following import test has been performed with `GOOS=tamago` and `GOARCH=arm`.
+The following import test has been generated with `GOOS=tamago` and `GOARCH=arm` using [tamago-go1.16.3](https://github.com/f-secure-foundry/tamago-go/releases/tag/tamago-go1.16.3).
 
 | Package | Status |
 | --- | --- |
@@ -45,6 +45,7 @@ The following import test has been performed with `GOOS=tamago` and `GOARCH=arm`
 | debug/macho |  ok  |
 | debug/pe |  ok  |
 | debug/plan9obj |  ok  |
+| embed |  ok  |
 | encoding |  ok  |
 | encoding/ascii85 |  ok  |
 | encoding/asn1 |  ok  |
@@ -63,6 +64,7 @@ The following import test has been performed with `GOOS=tamago` and `GOARCH=arm`
 | fmt |  ok  |
 | go/ast |  ok  |
 | go/build |  ok  |
+| go/build/constraint |  ok  |
 | go/constant |  ok  |
 | go/doc |  ok  |
 | go/format |  ok  |
@@ -89,6 +91,7 @@ The following import test has been performed with `GOOS=tamago` and `GOARCH=arm`
 | image/png |  ok  |
 | index/suffixarray |  ok  |
 | io |  ok  |
+| io/fs |  ok  |
 | io/ioutil |  ok  |
 | log |  ok  |
 | log/syslog |  ok  |
@@ -128,6 +131,7 @@ The following import test has been performed with `GOOS=tamago` and `GOARCH=arm`
 | runtime |  ok  |
 | runtime/cgo |  failed  (TODO) |
 | runtime/debug |  ok  |
+| runtime/metrics |  ok  |
 | runtime/pprof |  ok  |
 | runtime/race |  ok  |
 | runtime/trace |  ok  |
@@ -138,6 +142,7 @@ The following import test has been performed with `GOOS=tamago` and `GOARCH=arm`
 | sync/atomic |  ok  |
 | syscall |  ok  |
 | testing |  ok  |
+| testing/fstest |  ok  |
 | testing/iotest |  ok  |
 | testing/quick |  ok  |
 | text/scanner |  ok  |
@@ -145,6 +150,7 @@ The following import test has been performed with `GOOS=tamago` and `GOARCH=arm`
 | text/template |  ok  |
 | text/template/parse |  ok  |
 | time |  ok  |
+| time/tzdata | failed (unsupported) |
 | unicode |  ok  |
 | unicode/utf16 |  ok  |
 | unicode/utf8 |  ok  |
