@@ -65,8 +65,9 @@ packages that otherwise would work fine, if this happens please open a GitHub is
 not compile (for instance terminal prompt packages will not be able to access
 `syscall.SYS_IOCTL`).
 
-* There is no thread support and GOMAXPROCS is fixed to 1, this also means that Go >= 1.14 asynchronous preemption for Goroutines is also not supported (just like js/wasm). Therefore remember to
-[avoid starving the scheduler](http://www.sarathlakshman.com/2016/06/15/pitfall-of-golang-scheduler).
+* There is no thread support and GOMAXPROCS is fixed to 1, this also means that
+  Go >= 1.14 asynchronous preemption for Goroutines is not supported (just like
+  js/wasm). Therefore [avoid starving the scheduler](http://www.sarathlakshman.com/2016/06/15/pitfall-of-golang-scheduler).
 
 * Just like Go js/wasm blocking functions which are not executed in a new
   goroutine, while no other goroutine is running, will cause a deadlock
@@ -86,7 +87,7 @@ not compile (for instance terminal prompt packages will not be able to access
   must be self standing and without calls to external functions or system calls.
 
 * Care must be taken with direct or indirect (e.g. dependencies) use of the
-  atomic package due to the last of [these * bugs](https://golang.org/pkg/sync/atomic/#pkg-note-BUG).
+  atomic package due to the last of [these bugs](https://golang.org/pkg/sync/atomic/#pkg-note-BUG).
   This is a generic Go [issue](https://github.com/golang/go/issues/599)
   not specific to TamaGo, but * possible due to TamaGo main targets being 32-bit ones.
 
@@ -168,4 +169,8 @@ operation on it and allow its use for DMA transfers with hardware peripherals.
   +----------------------------------+ mem.dmaStart + mem.dmaSize
 ```
 
-Board packages and applications are free to [override](https://github.com/f-secure-foundry/tamago/blob/master/board/f-secure/usbarmory/mark-two/mem.go) `ramStart` and `ramSize` as well as [re-initialize](https://github.com/f-secure-foundry/tamago/blob/master/soc/imx6/dma.go#L29) DMA buffers if more space is required.
+Board packages and applications are free to
+[override](https://github.com/f-secure-foundry/tamago/blob/master/board/f-secure/usbarmory/mark-two/mem.go)
+`ramStart` and `ramSize` as well as
+[re-initialize](https://github.com/f-secure-foundry/tamago/blob/master/soc/imx6/dma.go#L29)
+DMA buffers if more space is required.
