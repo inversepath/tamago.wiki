@@ -120,6 +120,7 @@ Applications using TamaGo
 ==========================
 
 * [GoKey](https://github.com/f-secure-foundry/GoKey) - the bare metal Go smartcard
+* [GoTEE](https://github.com/f-secure-foundry/GoTEE) - Go Trusted Execution Environment
 * [armory-ums](https://github.com/f-secure-foundry/armory-ums) - USB Mass Storage firmware
 * [armory-boot](https://github.com/f-secure-foundry/armory-boot) - primary bootloader
 * [tamago-example](https://github.com/f-secure-foundry/tamago-example) - TamaGo example application
