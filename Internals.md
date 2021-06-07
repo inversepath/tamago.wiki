@@ -15,7 +15,7 @@
 ### Go distribution changes
 
 * TamaGo modifications to the original Go distribution are
-[minimal](https://github.com/golang/go/compare/go1.16.4...f-secure-foundry:tamago1.16.4)
+[minimal](https://github.com/golang/go/compare/go1.16.5...f-secure-foundry:tamago1.16.5)
 to ease maintainability and potential upstream acceptance.
 
 * TamaGo support is implemented with a clean separation from other OSes, all

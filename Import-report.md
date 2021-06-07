@@ -2,7 +2,7 @@
 
 The following import test has been [generated](https://github.com/f-secure-foundry/tamago/blob/master/_dev/gen_import_report.go)
 with `GOOS=tamago` and `GOARCH=arm` using
-[tamago-go1.16.4](https://github.com/f-secure-foundry/tamago-go/releases/tag/tamago-go1.16.4).
+[tamago-go1.16.5](https://github.com/f-secure-foundry/tamago-go/releases/tag/tamago-go1.16.5).
 
 | Package | Status |
 | --- | --- |
