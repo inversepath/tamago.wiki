@@ -114,7 +114,7 @@ not compile (for instance terminal prompt packages will not be able to access
   |                                  |
   +----------------------------------+ runtime.ramStart + 0xC000 (48 kB)
   |                                  |
-  |        L2 PAGE TABLES (16 kB)    |
+  |       L2 PAGE TABLE (16 kB)      |
   |                                  |
   +----------------------------------+ runtime.ramStart + 0x10000 (64 kB)
   |                                  |
