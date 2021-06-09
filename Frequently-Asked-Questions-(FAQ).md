@@ -33,7 +33,7 @@ guess you can call it TamaGotchi ＼(＾O＾)／.
 
 ## How do I perform I/O from my TamaGo application?
 
-The [imx6 USB driver](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6/usb) supports enumeration and bulk endpoints, example use cases are [Mass Storage](https://github.com/f-secure-foundry/armory-ums), [Ethernet](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6/usb/ethernet) with full [TCP/IP stack integration](https://github.com/f-secure-foundry/tamago-example/blob/master/net.go), [CCID](https://github.com/f-secure-foundry/GoKey/tree/master/internal/ccid), [U2F](https://github.com/f-secure-foundry/GoKey/tree/master/internal/u2f).
+The [imx6 USB driver](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6/usb) supports enumeration and bulk endpoints, example use cases are [Mass Storage](https://github.com/f-secure-foundry/armory-ums), [Ethernet](https://github.com/f-secure-foundry/imx-usbnet) with full [TCP/IP stack integration](https://github.com/f-secure-foundry/tamago-example/blob/master/net.go), [CCID](https://github.com/f-secure-foundry/GoKey/tree/master/internal/ccid), [U2F](https://github.com/f-secure-foundry/GoKey/tree/master/internal/u2f).
 
 The [imx6 UART driver](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6/uart.go) supports serial communication,
 allowing on the [USB armory Mk II](https://github.com/f-secure-foundry/tamago/tree/master/board/f-secure/usbarmory) console or Bluetooth communication.
@@ -56,13 +56,15 @@ is currently capable of perform cryptographic operations leveraging on Go
 crypto library, the RNGB driver for True Random Number Generation and the DCP
 driver for hardware specific key derivation/wrapping.
 
-Additionally USB over Ethernet connectivity is available, integration of a full TCP/IP stack based on Google [gVisor tcpip package](https://github.com/google/gvisor/tree/go/pkg/tcpip) (formerly known as netstack) is included
-in the [example application](https://github.com/f-secure-foundry/tamago-example).
+Additionally USB over Ethernet connectivity is supported through integration of a full TCP/IP stack based on Google [gVisor tcpip package](https://github.com/google/gvisor/tree/go/pkg/tcpip) (formerly known as netstack), it is included
+in the [example application](https://github.com/f-secure-foundry/tamago-example) or separately available in the [imx-usbnet](https://github.com/f-secure-foundry/imx-usbnet) Go package.
 
 Application examples:
-  * [GoKey](https://github.com/f-secure-foundry/GoKey) implements a pure Go OpenPGP smartcard using TamaGo.
-  * [armory-ums](https://github.com/f-secure-foundry/armory-ums) implements USB Mass Storage functionality.
-  * [armory-boot](https://github.com/f-secure-foundry/armory-boot) implements a primary bootloader for Linux kernels.
+  * [GoKey](https://github.com/f-secure-foundry/GoKey) - OpenPGP/U2F smartcard.
+  * [GoTEE](https://github.com/f-secure-foundry/GoTEE) - Trusted Execution Environment w/ TrustZone.
+  * [armory-drive](https://github.com/f-secure-foundry/armory-drive) - USB encrypted drive.
+  * [armory-ums](https://github.com/f-secure-foundry/armory-ums) - USB mass storage interfacing.
+  * [armory-boot](https://github.com/f-secure-foundry/armory-boot) - secure primary boot loader.
 
 ## How does TamaGo differ from past/current similar efforts?
 
