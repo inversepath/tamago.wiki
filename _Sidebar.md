@@ -18,6 +18,12 @@
 ## Applications
 
 * [GoKey](https://github.com/f-secure-foundry/GoKey)
+* [GoTEE](https://github.com/f-secure-foundry/GoTEE)
+* [armory-drive](https://github.com/f-secure-foundry/armory-drive)
 * [armory-ums](https://github.com/f-secure-foundry/armory-ums)
 * [armory-boot](https://github.com/f-secure-foundry/armory-boot)
 * [tamago-example](https://github.com/f-secure-foundry/tamago-example)
+
+## Drivers
+
+* [imx-usbnet](https://github.com/f-secure-foundry/imx-usbnet)
