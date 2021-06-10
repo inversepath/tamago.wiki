@@ -64,11 +64,11 @@ driver integrates a full TCP/IP stack based on Google
 [example application](https://github.com/f-secure-foundry/tamago-example).
 
 Application examples:
-  * [GoKey](https://github.com/f-secure-foundry/GoKey) - OpenPGP/U2F smartcard.
-  * [GoTEE](https://github.com/f-secure-foundry/GoTEE) - Trusted Execution Environment w/ TrustZone.
-  * [armory-drive](https://github.com/f-secure-foundry/armory-drive) - USB encrypted drive.
-  * [armory-ums](https://github.com/f-secure-foundry/armory-ums) - USB mass storage interfacing.
-  * [armory-boot](https://github.com/f-secure-foundry/armory-boot) - secure primary boot loader.
+  * [GoKey](https://github.com/f-secure-foundry/GoKey) - OpenPGP/U2F smartcard
+  * [GoTEE](https://github.com/f-secure-foundry/GoTEE) - Trusted Execution Environment w/ TrustZone
+  * [armory-drive](https://github.com/f-secure-foundry/armory-drive) - USB encrypted drive
+  * [armory-ums](https://github.com/f-secure-foundry/armory-ums) - USB mass storage interfacing
+  * [armory-boot](https://github.com/f-secure-foundry/armory-boot) - secure primary boot loader
 
 ## How does TamaGo differ from past/current similar efforts?
 
