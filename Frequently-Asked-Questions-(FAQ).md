@@ -56,8 +56,12 @@ is currently capable of perform cryptographic operations leveraging on Go
 crypto library, the RNGB driver for True Random Number Generation and the DCP
 driver for hardware specific key derivation/wrapping.
 
-Additionally USB over Ethernet connectivity is supported through integration of a full TCP/IP stack based on Google [gVisor tcpip package](https://github.com/google/gvisor/tree/go/pkg/tcpip) (formerly known as netstack), it is included
-in the [example application](https://github.com/f-secure-foundry/tamago-example) or separately available in the [imx-usbnet](https://github.com/f-secure-foundry/imx-usbnet) Go package.
+Additionally USB over Ethernet connectivity is available, the
+[imx-usbnet](https://github.com/f-secure-foundry/imx-usbnet)
+driver integrates a full TCP/IP stack based on Google
+[gVisor tcpip package](https://github.com/google/gvisor/tree/go/pkg/tcpip)
+(formerly known as netstack) and is used in TamaGo
+[example application](https://github.com/f-secure-foundry/tamago-example).
 
 Application examples:
   * [GoKey](https://github.com/f-secure-foundry/GoKey) - OpenPGP/U2F smartcard.
