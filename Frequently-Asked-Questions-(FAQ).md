@@ -168,9 +168,9 @@ The TinyGo FAQ has an excellent
 
 ## Are there plans to get TamaGo merged upstream?
 
-The TamaGo modifications as clean and isolated as possible to allow easy upstream merging, despite this the Go core team [declined our proposal for official inclusion](https://github.com/golang/go/issues/37503#issuecomment-624778703).
+The TamaGo modifications as clean and isolated as possible to allow easy upstream merging, despite this the Go core team [declined our first proposal for official inclusion](https://github.com/golang/go/issues/37503#issuecomment-624778703). A [second proposal](https://github.com/golang/go/issues/46802) is in progress.
 
-For this reason the TamaGo patches against the standard Go distribution will remain maintained as an out-of-tree port, with our commitment to consistently keep it up to date.
+For now TamaGo patches against the standard Go distribution remain maintained as an out-of-tree port, with our commitment to consistently keep them up to date.
 
 ## How can I debug applications?
 
