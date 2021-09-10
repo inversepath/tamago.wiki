@@ -103,6 +103,10 @@ and a strategy for replacing memory allocation and threading (which is still a T
 The need to add a new `GOARCH`, in addition to the new `GOOS`, as well as its unique memory allocation and threading re-implementation makes it a more invasive (but with reasons!) patch than TamaGo, other than
 currently targeting a different class of hardware.
 
+### eggos
+
+The [eggos](https://github.com/icexin/eggos) project is a quite new effort, which targets x86 platforms. It re-uses the vanilla compiler by wrapping `GOOS=linux` required syscalls back to Go. It represents a cool novel approach to bare metal Go unikernels on x86.
+
 ### Biscuit
 
 The [Biscuit research OS](https://github.com/mit-pdos/biscuit) is a research
