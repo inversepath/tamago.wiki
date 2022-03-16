@@ -9,9 +9,9 @@ Systems.
 
 ## Why?
 
-A lot of our custom [USB armory](https://github.com/f-secure-foundry/usbarmory/wiki)
+A lot of our custom [USB armory](https://github.com/usbarmory/usbarmory/wiki)
 projects entail developing Go applications executed under minimal
-[Buildroot](https://github.com/f-secure-foundry/usbarmory/tree/master/software/buildroot)
+[Buildroot](https://github.com/usbarmory/usbarmory/tree/master/software/buildroot)
 environments, typically we are asked to develop cryptocurrency wallets, HSMs,
 cryptographic provisioning dongles, secure storage, etc.
 
@@ -33,16 +33,16 @@ guess you can call it TamaGotchi ＼(＾O＾)／.
 
 ## How do I perform I/O from my TamaGo application?
 
-The [imx6 USB driver](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6/usb) supports enumeration and bulk endpoints, example use cases are [Mass Storage](https://github.com/f-secure-foundry/armory-ums), [Ethernet](https://github.com/f-secure-foundry/imx-usbnet) with full [TCP/IP stack integration](https://github.com/f-secure-foundry/tamago-example/blob/master/net.go), [CCID](https://github.com/f-secure-foundry/GoKey/tree/master/internal/ccid), [U2F](https://github.com/f-secure-foundry/GoKey/tree/master/internal/u2f).
+The [imx6 USB driver](https://github.com/usbarmory/tamago/tree/master/soc/imx6/usb) supports enumeration and bulk endpoints, example use cases are [Mass Storage](https://github.com/f-secure-foundry/armory-ums), [Ethernet](https://github.com/f-secure-foundry/imx-usbnet) with full [TCP/IP stack integration](https://github.com/f-secure-foundry/tamago-example/blob/master/net.go), [CCID](https://github.com/f-secure-foundry/GoKey/tree/master/internal/ccid), [U2F](https://github.com/f-secure-foundry/GoKey/tree/master/internal/u2f).
 
-The [imx6 UART driver](https://github.com/f-secure-foundry/tamago/tree/master/soc/imx6/uart.go) supports serial communication,
-allowing on the [USB armory Mk II](https://github.com/f-secure-foundry/tamago/tree/master/board/f-secure/usbarmory) console or Bluetooth communication.
+The [imx6 UART driver](https://github.com/usbarmory/tamago/tree/master/soc/imx6/uart.go) supports serial communication,
+allowing on the [USB armory Mk II](https://github.com/usbarmory/tamago/tree/master/board/f-secure/usbarmory) console or Bluetooth communication.
 
 ## What are the current limitations for compiled applications?
 
 There are very few limitations, nearly every standard Go application can be compiled/developed on tamago/arm without limitations.
 
-See [Go application limitations](https://github.com/f-secure-foundry/tamago/wiki/Internals#go-application-limitations) for a few caveats.
+See [Go application limitations](https://github.com/usbarmory/tamago/wiki/Internals#go-application-limitations) for a few caveats.
 
 ## What is the performance compared to Go running under a conventional OS?
 
@@ -51,24 +51,24 @@ no multi-core support in TamaGo).
 
 ## So what can I do with it?
 
-On the [USB armory Mk II](https://github.com/f-secure-foundry/usbarmory/wiki) TamaGo
+On the [USB armory Mk II](https://github.com/usbarmory/usbarmory/wiki) TamaGo
 is currently capable of perform cryptographic operations leveraging on Go
 crypto library, the RNGB driver for True Random Number Generation and the DCP
 driver for hardware specific key derivation/wrapping.
 
 Additionally USB over Ethernet connectivity is available, the
-[imx-usbnet](https://github.com/f-secure-foundry/imx-usbnet)
+[imx-usbnet](https://github.com/usbarmory/imx-usbnet)
 driver integrates a full TCP/IP stack based on Google
 [gVisor tcpip package](https://github.com/google/gvisor/tree/go/pkg/tcpip)
 (formerly known as netstack) and is used in TamaGo
-[example application](https://github.com/f-secure-foundry/tamago-example).
+[example application](https://github.com/usbarmory/tamago-example).
 
 Application examples:
-  * [GoKey](https://github.com/f-secure-foundry/GoKey) - OpenPGP/U2F smartcard
-  * [GoTEE](https://github.com/f-secure-foundry/GoTEE) - Trusted Execution Environment w/ TrustZone
-  * [armory-drive](https://github.com/f-secure-foundry/armory-drive) - USB encrypted drive
-  * [armory-ums](https://github.com/f-secure-foundry/armory-ums) - USB mass storage interfacing
-  * [armory-boot](https://github.com/f-secure-foundry/armory-boot) - secure primary boot loader
+  * [GoKey](https://github.com/usbarmory/GoKey) - OpenPGP/U2F smartcard
+  * [GoTEE](https://github.com/usbarmory/GoTEE) - Trusted Execution Environment w/ TrustZone
+  * [armory-drive](https://github.com/usbarmory/armory-drive) - USB encrypted drive
+  * [armory-ums](https://github.com/usbarmory/armory-ums) - USB mass storage interfacing
+  * [armory-boot](https://github.com/usbarmory/armory-boot) - secure primary boot loader
 
 ## How does TamaGo differ from past/current similar efforts?
 
@@ -90,7 +90,7 @@ required), with a clean separation from other architectures.
 
 The focus on more powerful hardware (SoC vs microcontrollers), with an
 extensive re-use of the original Go runtime and packages, entails that
-[TamaGo standard library support](https://github.com/f-secure-foundry/tamago/wiki/Import-report)
+[TamaGo standard library support](https://github.com/usbarmory/tamago/wiki/Import-report)
 is almost complete, opposed to [TinyGo standard library support](https://tinygo.org/lang-support/stdlib/).
 
 ### Embedded Go
@@ -128,7 +128,7 @@ Additionally TamaGo does not require any C intermediate bootloader or 3rd party
 initial bootloader (such as U-Boot), both needed by Biscuit, as the compiled
 application can be natively executed.
 
-See [Internals](https://github.com/f-secure-foundry/tamago/wiki/Internals) for more
+See [Internals](https://github.com/usbarmory/tamago/wiki/Internals) for more
 information.
 
 ### G.E.R.T.
@@ -154,7 +154,7 @@ G.E.R.T. greatly inspired TamaGo in proving the feasibility of an ARM port of
 Biscuit, however TamaGo provides a much simpler implementation with minimal
 modifications to the Go runtime.
 
-See [Internals](https://github.com/f-secure-foundry/tamago/wiki/Internals) for more
+See [Internals](https://github.com/usbarmory/tamago/wiki/Internals) for more
 information.
 
 ## Why Go and not Rust?
@@ -178,18 +178,18 @@ For now TamaGo patches against the standard Go distribution remain maintained as
 
 ## How can I debug applications?
 
-On real hardware [GDB and JTAG are available](https://github.com/f-secure-foundry/tamago/tree/master/board/f-secure/usbarmory#executing-and-debugging).
+On real hardware [GDB and JTAG are available](https://github.com/usbarmory/tamago/tree/master/board/f-secure/usbarmory#executing-and-debugging).
 
-On emulated hardware, such as QEMU, [GDB can also be used](https://github.com/f-secure-foundry/tamago/tree/master/board/f-secure/usbarmory#qemu).
+On emulated hardware, such as QEMU, [GDB can also be used](https://github.com/usbarmory/tamago/tree/master/board/f-secure/usbarmory#qemu).
 
 Additionally networked applications can use Go [pprof](https://golang.org/pkg/net/http/pprof/) as usual.
 
 ## I want to compile on the USB armory Mk II itself, can I cross compile the TamaGo compiler for it to save time?
 
-We prepare [binary releases](https://github.com/f-secure-foundry/tamago-go/releases/latest) for this purpose, if you want to cross compile your own here's how to do it:
+We prepare [binary releases](https://github.com/usbarmory/tamago-go/releases/latest) for this purpose, if you want to cross compile your own here's how to do it:
 
 ```
-git clone https://github.com/f-secure-foundry/tamago-go && \
+git clone https://github.com/usbarmory/tamago-go && \
 cd tamago-go && git pull && git checkout latest && cd src && \
 GOARCH=arm GOROOT_FINAL=/usr/local/tamago GOARM=7 ./make.bash && \
 cd .. && mv bin/linux_arm/* bin/ && rmdir bin/linux_arm && \
