@@ -2,7 +2,7 @@
 
 The following import test has been [generated](https://github.com/usbarmory/tamago/blob/master/_dev/gen_import_report.go)
 with `GOOS=tamago` and `GOARCH=arm` using
-[tamago-go1.17](https://github.com/usbarmory/tamago-go/releases/tag/tamago-go1.17).
+[tamago-go1.18](https://github.com/usbarmory/tamago-go/releases/tag/tamago-go1.18).
 
 | Package | Status |
 | --- | --- |
@@ -41,6 +41,7 @@ with `GOOS=tamago` and `GOARCH=arm` using
 | crypto/x509/pkix |  ok  |
 | database/sql |  ok  |
 | database/sql/driver |  ok  |
+| debug/buildinfo |  ok  |
 | debug/dwarf |  ok  |
 | debug/elf |  ok  |
 | debug/gosym |  ok  |
@@ -115,6 +116,7 @@ with `GOOS=tamago` and `GOARCH=arm` using
 | net/http/httputil |  ok  |
 | net/http/pprof |  ok  |
 | net/mail |  ok  |
+| net/netip |  ok  |
 | net/rpc |  ok  |
 | net/rpc/jsonrpc |  ok  |
 | net/smtp |  ok  |
@@ -122,7 +124,7 @@ with `GOOS=tamago` and `GOARCH=arm` using
 | net/url |  ok  |
 | os |  ok  |
 | os/exec |  ok  |
-| os/signal |  failed  (no signal support given the lack of an OS) |
+| os/signal |  failed (no signal support given the lack of an OS)  |
 | os/user |  ok  |
 | path |  ok  |
 | path/filepath |  ok  |
@@ -131,7 +133,7 @@ with `GOOS=tamago` and `GOARCH=arm` using
 | regexp |  ok  |
 | regexp/syntax |  ok  |
 | runtime |  ok  |
-| runtime/cgo |  failed  (TODO) |
+| runtime/cgo |  failed (TODO)  |
 | runtime/debug |  ok  |
 | runtime/metrics |  ok  |
 | runtime/pprof |  ok  |
@@ -152,7 +154,7 @@ with `GOOS=tamago` and `GOARCH=arm` using
 | text/template |  ok  |
 | text/template/parse |  ok  |
 | time |  ok  |
-| time/tzdata | failed (unsupported) |
+| time/tzdata |  failed (unsupported)  |
 | unicode |  ok  |
 | unicode/utf16 |  ok  |
 | unicode/utf8 |  ok  |
