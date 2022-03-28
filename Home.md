@@ -3,8 +3,8 @@ TamaGo - bare metal Go for ARM SoCs
 
 tamago | https://github.com/usbarmory/tamago  
 
-Copyright (c) F-Secure Corporation  
-https://foundry.f-secure.com
+Copyright (c) WithSecure Corporation  
+https://foundry.withsecure.com
 
 ![TamaGo gopher](https://github.com/usbarmory/tamago/wiki/images/tamago.svg?sanitize=true)
 
@@ -144,16 +144,16 @@ Maintainers
 ===========
 
 Andrea Barisani  
-andrea.barisani@f-secure.com | andrea@inversepath.com  
+andrea.barisani@withsecure.com | andrea@inversepath.com  
 
 Andrej Rosano  
-andrej.rosano@f-secure.com   | andrej@inversepath.com  
+andrej.rosano@withsecure.com   | andrej@inversepath.com  
 
 License
 =======
 
 tamago | https://github.com/usbarmory/tamago  
-Copyright (c) F-Secure Corporation
+Copyright (c) WithSecure Corporation
 
 This project is distributed under the BSD-style license found in the
 [LICENSE](https://github.com/usbarmory/tamago/blob/master/LICENSE) file.

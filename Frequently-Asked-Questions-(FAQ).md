@@ -205,4 +205,4 @@ Start developing drivers and send pull requests!
 
 Of course!
 
-This is precisely what we do at [F-Secure Foundry](https://foundry.f-secure.com)
+This is precisely what we do at [WithSecure Foundry](https://foundry.withsecure.com)
