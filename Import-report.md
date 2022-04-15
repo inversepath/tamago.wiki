@@ -2,7 +2,7 @@
 
 The following import test has been [generated](https://github.com/usbarmory/tamago/blob/master/_dev/gen_import_report.go)
 with `GOOS=tamago` and `GOARCH=arm` using
-[tamago-go1.18](https://github.com/usbarmory/tamago-go/releases/tag/tamago-go1.18).
+[tamago-go1.18.1](https://github.com/usbarmory/tamago-go/releases/tag/tamago-go1.18.1).
 
 | Package | Status |
 | --- | --- |
