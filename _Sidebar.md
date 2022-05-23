@@ -6,7 +6,7 @@
 
 ## Board support packages
 
-* USB armory: [usbarmory](https://github.com/usbarmory/tamago/tree/master/board/f-secure/usbarmory)
+* USB armory: [usbarmory](https://github.com/usbarmory/tamago/tree/master/board/usbarmory)
 * MCIMX6ULL-EVK: [mx6ullevk](https://github.com/usbarmory/tamago/tree/master/board/nxp/mx6ullevk)
 * Raspberry Pi: [pi](https://github.com/usbarmory/tamago/tree/master/board/raspberrypi)
 

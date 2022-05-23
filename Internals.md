@@ -31,7 +31,7 @@ the supporting board drivers need to define the following functions to support t
   * [printk](https://github.com/usbarmory/tamago/blob/master/board/nxp/mx6ullevk/console.go) to provide standard output (typically on a serial console)
   * [initRNG and getRandomData](https://github.com/usbarmory/tamago/tree/master/soc/imx6/rng.go) to initialize and provide random number generation
   * [nanotime1](https://github.com/usbarmory/tamago/blob/master/soc/imx6/imx6.go)
-  * [ramStart](https://github.com/usbarmory/tamago/blob/master/soc/imx6/imx6ul/mem.go), [ramSize](https://github.com/usbarmory/tamago/blob/master/board/f-secure/usbarmory/mark-two/mem.go) and [ramStackOffset](https://github.com/usbarmory/tamago/blob/master/soc/imx6/imx6ul/imx6ul.go) to provide RAM layout
+  * [ramStart](https://github.com/usbarmory/tamago/blob/master/soc/imx6/imx6ul/mem.go), [ramSize](https://github.com/usbarmory/tamago/blob/master/board/usbarmory/mk2/mem.go) and [ramStackOffset](https://github.com/usbarmory/tamago/blob/master/soc/imx6/imx6ul/imx6ul.go) to provide RAM layout
 
 * The [memory allocation](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/mem_tamago.go)
 is identical to [plan9](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/mem_plan9.go)
@@ -170,7 +170,7 @@ operation on it and allow its use for DMA transfers with hardware peripherals.
 ```
 
 Board packages and applications are free to
-[override](https://github.com/usbarmory/tamago/blob/master/board/f-secure/usbarmory/mark-two/mem.go)
+[override](https://github.com/usbarmory/tamago/blob/master/board/usbarmory/mk2/mem.go)
 `ramStart` and `ramSize` as well as
 [re-initialize](https://github.com/usbarmory/tamago/blob/master/soc/imx6/dma.go#L29)
 DMA buffers if more space is required.
