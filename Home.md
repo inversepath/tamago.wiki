@@ -1,5 +1,5 @@
-TamaGo - bare metal Go for ARM SoCs
-===================================
+TamaGo - bare metal Go for ARM/RISC-V SoCs
+==========================================
 
 tamago | https://github.com/usbarmory/tamago  
 
@@ -12,7 +12,7 @@ Introduction
 ============
 
 TamaGo is a framework that enables compilation and execution of unencumbered Go
-applications on bare metal ARM System-on-Chip (SoC) components.
+applications on bare metal ARM/RISC-V System-on-Chip (SoC) components.
 
 The projects spawns from the desire of reducing the attack surface of embedded
 systems firmware by removing any runtime dependency on C code and Operating
@@ -41,6 +41,7 @@ secure Go firmware development on embedded systems.
 
 Current release level
 =====================
+[![GitHub release](https://img.shields.io/github/v/release/usbarmory/tamago-go)](https://github.com/usbarmory/tamago-go/tree/latest) [![Build Status](https://github.com/usbarmory/tamago-go/workflows/Build%20Go%20compiler/badge.svg)](https://github.com/usbarmory/tamago-go/actions)
 
 The current release for the [TamaGo modified Go distribution](https://github.com/usbarmory/tamago-go) is
 [tamago1.18.3](https://github.com/usbarmory/tamago-go/tree/tamago1.18.3),
@@ -49,10 +50,20 @@ which [adds](https://github.com/golang/go/compare/go1.18.3...usbarmory:tamago1.1
 
 Binary releases for amd64 and armv7l Linux hosts [are available](https://github.com/usbarmory/tamago-go/releases/latest).
 
-Supported hardware
-==================
+Documentation
+=============
 
-The following table summarizes currently supported SoCs and boards.
+The main documentation can be found in this wiki.
+
+The package API documentation can be found on
+[pkg.go.dev](https://pkg.go.dev/github.com/usbarmory/tamago).
+
+
+Supported ARM hardware 
+=======================
+
+The following table summarizes currently supported ARM SoCs and boards
+(`GOOS=tamago GOARCH=arm`).
 
 | SoC          | Board                                                                                                                                                                                | SoC package                                                            | Board package                                                                    |
 |--------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------|----------------------------------------------------------------------------------|
@@ -61,7 +72,17 @@ The following table summarizes currently supported SoCs and boards.
 | BCM2835      | [Raspberry Pi Zero](https://www.raspberrypi.org/products/raspberry-pi-zero)                                                                                                          | [bcm2835](https://github.com/usbarmory/tamago/tree/master/soc/bcm2835) | [pi/pizero](https://github.com/usbarmory/tamago/tree/master/board/raspberrypi)   |
 | BCM2835      | [Raspberry Pi 1 Model A+](https://www.raspberrypi.org/products/raspberry-pi-1-model-a-plus/)                                                                                         | [bcm2835](https://github.com/usbarmory/tamago/tree/master/soc/bcm2835) | [pi/pi1](https://github.com/usbarmory/tamago/tree/master/board/raspberrypi)      |
 | BCM2835      | [Raspberry Pi 1 Model B+](https://www.raspberrypi.org/products/raspberry-pi-1-model-b-plus/)                                                                                         | [bcm2835](https://github.com/usbarmory/tamago/tree/master/soc/bcm2835) | [pi/pi1](https://github.com/usbarmory/tamago/tree/master/board/raspberrypi)      |
-| BCM2836      | [Raspberry Pi 2](https://www.raspberrypi.org/products/raspberry-pi-2-model-b)                                                                                                        | [bcm2835](https://github.com/usbarmory/tamago/tree/master/soc/bcm2835) | [pi/pi2](https://github.com/usbarmory/tamago/tree/master/board/raspberrypi)      |
+| BCM2836      | [Raspberry Pi 2 Model B](https://www.raspberrypi.org/products/raspberry-pi-2-model-b)                                                                                                | [bcm2835](https://github.com/usbarmory/tamago/tree/master/soc/bcm2835) | [pi/pi2](https://github.com/usbarmory/tamago/tree/master/board/raspberrypi)      |
+
+Supported RISC-V hardware 
+==========================
+
+The following table summarizes currently supported RISC-V SoCs and boards
+(`GOOS=tamago GOARCH=riscv64`).
+
+| SoC          | Board                                                                                                                                                                                | SoC package                                                            | Board package                                                                    |
+|--------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------|----------------------------------------------------------------------------------|
+| QEMU RV64GC  | [QEMU virt](https://www.qemu.org/docs/master/system/riscv/virt.html)                                                                                                                 | N/A (work in progress, only compiler support available)                | N/A (work in progress: only compiler support available)                          |
 
 Compiling
 =========
@@ -93,6 +114,10 @@ with the addition of a few flags/variables:
 # Example for USB armory Mk II
 GO_EXTLINK_ENABLED=0 CGO_ENABLED=0 GOOS=tamago GOARM=7 GOARCH=arm \
   ${TAMAGO} build -ldflags "-T 0x80010000 -E _rt0_arm_tamago -R 0x1000"
+
+# Example for QEMU RISC-V virt (RV64GC)
+GO_EXTLINK_ENABLED=0 CGO_ENABLED=0 GOOS=tamago GOARCH=riscv64 \
+  ${TAMAGO} build -ldflags "-T 0x90000000 -E _rt0_riscv64_tamago -R 0x1000"
 ```
 
 See the respective board package README file for compilation information for

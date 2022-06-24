@@ -24,7 +24,7 @@ to ease maintainability and potential upstream acceptance.
 
 ### Go runtime changes
 
-* The core support is implemented in [os_tamago_arm.go](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/os_tamago_arm.go)
+* The core support is implemented in [os_tamago_arm.go](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/os_tamago_arm.go),
 the supporting board drivers need to define the following functions to support the runtime:
 
   * [hwinit](https://github.com/usbarmory/tamago/blob/master/board/nxp/mx6ullevk/mx6ullevk.go) for preliminary hardware initialization
