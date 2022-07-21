@@ -29,7 +29,7 @@ the supporting board drivers need to define the following functions to support t
 
   * [hwinit](https://github.com/usbarmory/tamago/blob/master/board/nxp/mx6ullevk/mx6ullevk.go) for preliminary hardware initialization
   * [printk](https://github.com/usbarmory/tamago/blob/master/board/nxp/mx6ullevk/console.go) to provide standard output (typically on a serial console)
-  * [initRNG](https://github.com/usbarmory/tamago/tree/master/soc/imx6/imx6ul.go) and [getRandomData](https://github.com/usbarmory/tamago/tree/master/internal/rng/rng.go) to initialize and provide random number generation
+  * [initRNG](https://github.com/usbarmory/tamago/tree/master/soc/imx6/imx6ul/rng.go) and [getRandomData](https://github.com/usbarmory/tamago/tree/master/internal/rng/rng.go) to initialize and provide random number generation
   * [nanotime1](https://github.com/usbarmory/tamago/blob/master/soc/imx6/imx6.go)
   * [ramStart](https://github.com/usbarmory/tamago/blob/master/soc/imx6/imx6ul/mem.go), [ramSize](https://github.com/usbarmory/tamago/blob/master/board/usbarmory/mk2/mem.go) and [ramStackOffset](https://github.com/usbarmory/tamago/blob/master/soc/imx6/imx6ul/imx6ul.go) to provide RAM layout
 
@@ -156,7 +156,7 @@ not compile (for instance terminal prompt packages will not be able to access
 
 Additionally the [imx6](https://github.com/usbarmory/tamago/tree/master/soc/imx6)
 package uses the 128KB On-Chip RAM (also known as iRAM) for
-[DMA transfers](https://github.com/usbarmory/tamago/blob/master/soc/imx6/internal/mem/dma.go).
+[DMA transfers](https://github.com/usbarmory/tamago/blob/master/dma/dma.go).
 
 The Go runtime is not direcly aware of this memory area, to prevent any GC
 operation on it and allow its use for DMA transfers with hardware peripherals.
