@@ -1,8 +1,8 @@
 # Go standard library support
 
 The following import test has been [generated](https://github.com/usbarmory/tamago/blob/master/_dev/gen_import_report.go)
-with `GOOS=tamago` and `GOARCH=arm` using
-[tamago-go1.18](https://github.com/usbarmory/tamago-go/releases/tag/tamago-go1.18).
+with `GOOS=tamago`, `GOARCH=arm` and `GOARCH=riscv64` using
+[tamago-go1.19](https://github.com/usbarmory/tamago-go/releases/tag/tamago-go1.19).
 
 | Package | Status |
 | --- | --- |
