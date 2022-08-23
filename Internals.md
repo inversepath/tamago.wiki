@@ -5,7 +5,7 @@
   also written in Go.
 
 * When hardware initialization is provided (like in the
-  [imx6](https://github.com/usbarmory/tamago/tree/master/soc/imx6) package),
+  [imx6ul](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx6ul) package),
   the compiled binaries can be directly executed by the processor, without any
   need for a 3rd party bootloader. This completely eliminates any non-Go dependency.
 
@@ -29,9 +29,9 @@ the supporting board drivers need to define the following functions to support t
 
   * [hwinit](https://github.com/usbarmory/tamago/blob/master/board/nxp/mx6ullevk/mx6ullevk.go) for preliminary hardware initialization
   * [printk](https://github.com/usbarmory/tamago/blob/master/board/nxp/mx6ullevk/console.go) to provide standard output (typically on a serial console)
-  * [initRNG](https://github.com/usbarmory/tamago/tree/master/soc/imx6/imx6ul/rng.go) and [getRandomData](https://github.com/usbarmory/tamago/tree/master/internal/rng/rng.go) to initialize and provide random number generation
-  * [nanotime1](https://github.com/usbarmory/tamago/blob/master/soc/imx6/imx6.go)
-  * [ramStart](https://github.com/usbarmory/tamago/blob/master/soc/imx6/imx6ul/mem.go), [ramSize](https://github.com/usbarmory/tamago/blob/master/board/usbarmory/mk2/mem.go) and [ramStackOffset](https://github.com/usbarmory/tamago/blob/master/soc/imx6/imx6ul/imx6ul.go) to provide RAM layout
+  * [initRNG](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx6ul/rng.go) and [getRandomData](https://github.com/usbarmory/tamago/tree/master/internal/rng/rng.go) to initialize and provide random number generation
+  * [nanotime1](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/timer.go)
+  * [ramStart](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/mem.go), [ramSize](https://github.com/usbarmory/tamago/blob/master/board/usbarmory/mk2/mem.go) and [ramStackOffset](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/init.go) to provide RAM layout
 
 * The [memory allocation](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/mem_tamago.go)
 is identical to [plan9](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/mem_plan9.go)
@@ -45,8 +45,8 @@ to [js/wasm](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/lock
 
 * The [crypto/rand](https://github.com/usbarmory/tamago-go/blob/latest/src/crypto/rand/rand_tamago.go)
 support is delegated to the supporting SoC driver, for example with the
-[imx6](https://github.com/usbarmory/tamago/tree/master/soc/imx6) packages support for the
-[RNGB](https://github.com/usbarmory/tamago/tree/master/soc/imx6/rngb/rngb.go) True Random Number Generator.
+[imx6ul](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx6ul) packages support for the
+[RNGB](https://github.com/usbarmory/tamago/tree/master/soc/nxp/rngb/rngb.go) True Random Number Generator.
 
 * The [file system support](https://github.com/usbarmory/tamago-go/blob/latest/src/syscall/fs_tamago.go)
 is identical to [NaCl](https://github.com/golang/go/blob/go1.13.8/src/syscall/fs_nacl.go) and
@@ -154,7 +154,7 @@ not compile (for instance terminal prompt packages will not be able to access
   +----------------------------------+ FFFF FFFF
 ```
 
-Additionally the [imx6](https://github.com/usbarmory/tamago/tree/master/soc/imx6)
+Additionally the [imx6ul](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx6ul)
 package uses the 128KB On-Chip RAM (also known as iRAM) for
 [DMA transfers](https://github.com/usbarmory/tamago/blob/master/dma/dma.go).
 
@@ -172,5 +172,5 @@ operation on it and allow its use for DMA transfers with hardware peripherals.
 Board packages and applications are free to
 [override](https://github.com/usbarmory/tamago/blob/master/board/usbarmory/mk2/mem.go)
 `ramStart` and `ramSize` as well as
-[re-initialize](https://github.com/usbarmory/tamago/blob/master/soc/imx6/dma.go#L29)
+[re-initialize](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/init.go#L76)
 DMA buffers if more space is required.

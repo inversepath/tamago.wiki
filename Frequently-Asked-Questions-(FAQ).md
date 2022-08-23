@@ -33,9 +33,9 @@ guess you can call it TamaGotchi ＼(＾O＾)／.
 
 ## How do I perform I/O from my TamaGo application?
 
-The [imx6 USB driver](https://github.com/usbarmory/tamago/tree/master/soc/imx6/usb) supports enumeration and bulk endpoints, example use cases are [Mass Storage](https://github.com/usbarmory/armory-ums), [Ethernet](https://github.com/usbarmory/imx-usbnet) with full [TCP/IP stack integration](https://github.com/usbarmory/tamago-example/blob/master/network), [CCID](https://github.com/usbarmory/GoKey/tree/master/internal/ccid), [U2F](https://github.com/usbarmory/GoKey/tree/master/internal/u2f).
+The [imx6 USB driver](https://github.com/usbarmory/tamago/tree/master/soc/nxp/usb) supports enumeration and bulk endpoints, example use cases are [Mass Storage](https://github.com/usbarmory/armory-ums), [Ethernet](https://github.com/usbarmory/imx-usbnet) with full [TCP/IP stack integration](https://github.com/usbarmory/tamago-example/blob/master/network), [CCID](https://github.com/usbarmory/GoKey/tree/master/internal/ccid), [U2F](https://github.com/usbarmory/GoKey/tree/master/internal/u2f).
 
-The [imx6 UART driver](https://github.com/usbarmory/tamago/tree/master/soc/imx6/uart/uart.go) supports serial communication,
+The [imx6 UART driver](https://github.com/usbarmory/tamago/tree/master/soc/nxp/uart/uart.go) supports serial communication,
 allowing on the [USB armory Mk II](https://github.com/usbarmory/tamago/tree/master/board/usbarmory) console or Bluetooth communication.
 
 ## What are the current limitations for compiled applications?

@@ -12,7 +12,7 @@
 
 ## SoC support packages
 
-* NXP i.MX6: [imx6](https://github.com/usbarmory/tamago/tree/master/soc/imx6)
+* NXP i.MX6UL: [imx6ul](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx6ul)
 * BCM2835: [bcm2835](https://github.com/usbarmory/tamago/tree/master/soc/bcm2835)
 
 ## Applications
