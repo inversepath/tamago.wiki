@@ -56,10 +56,10 @@ to support it.
 
 ### Go application limitations
 
-* Almost every standard library package can be imported, with
-[very few exceptions](https://github.com/usbarmory/tamago/wiki/Import-report). It is
-likely that we missed some required stubs or `+build tamago` tags in certain
-packages that otherwise would work fine, if this happens please open a GitHub issue for us to fix.
+* Nearly every standard library package can be imported, with
+[very few exceptions](https://github.com/usbarmory/tamago/wiki/Import-report)
+(in case required stubs and/or `+build tamago` tags are missing in certain
+packages please open a GitHub issue for us to fix).
 
 * Applications which import packages that rely on unsupported system calls will
 not compile (for instance terminal prompt packages will not be able to access
