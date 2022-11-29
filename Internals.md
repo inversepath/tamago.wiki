@@ -88,8 +88,8 @@ not compile (for instance terminal prompt packages will not be able to access
 
 * Care must be taken with direct or indirect (e.g. dependencies) use of the
   atomic package due to the last of [these bugs](https://golang.org/pkg/sync/atomic/#pkg-note-BUG).
-  This is a generic Go [issue](https://github.com/golang/go/issues/599)
-  not specific to TamaGo, but * possible due to TamaGo main targets being 32-bit ones.
+  This is a generic Go [issue](https://github.com/golang/go/issues/599) not
+  specific to TamaGo, but possible due to TamaGo main targets being 32-bit ones.
 
 ### Memory layout
 
