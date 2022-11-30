@@ -24,6 +24,7 @@
 * [armory-boot](https://github.com/usbarmory/armory-boot)
 * [tamago-example](https://github.com/usbarmory/tamago-example)
 
-## Drivers
+## External drivers
 
 * [imx-usbnet](https://github.com/usbarmory/imx-usbnet)
+* [imx-enet](https://github.com/usbarmory/imx-enet)
