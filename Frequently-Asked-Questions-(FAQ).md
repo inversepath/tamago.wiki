@@ -100,11 +100,9 @@ is almost complete, opposed to [TinyGo standard library support](https://tinygo.
 
 The [Embedded Go](https://github.com/embeddedgo) project is a quite new effort, with a very similar approach to TamaGo but which targets the ARMv7-M/Thumb2 architecture by adding new compiler support for it within the Go runtime.
 
-Similarly to TamaGo it adds a specific `GOOS=noos` support, it however targets microcontrollers
-and a strategy for replacing memory allocation and threading (which is still a TODO in TamaGo) which re-uses less existing Go runtime components, opposed to what TamaGo tries to achieve.
+Similarly to TamaGo it adds a specific `GOOS=noos` support but targeting microcontrollers, it supports threading (which is still not supported in TamaGo) and re-uses less existing Go runtime components than TamaGo.
 
-The need to add a new `GOARCH`, in addition to the new `GOOS`, as well as its unique memory allocation and threading re-implementation makes it a more invasive (but with reasons!) patch than TamaGo, other than
-currently targeting a different class of hardware.
+The need to add a new `GOARCH`, in addition to the new `GOOS` and its threading re-implementation, makes it a somewhat more invasive (but with reasons!) patch than TamaGo other than currently targeting a different class of hardware.
 
 ### eggos
 
