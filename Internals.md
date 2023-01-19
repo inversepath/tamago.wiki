@@ -15,7 +15,7 @@
 ### Go distribution changes
 
 * TamaGo modifications to the original Go distribution are
-[minimal](https://github.com/golang/go/compare/go1.19.4...usbarmory:tamago1.19.4)
+[minimal](https://github.com/golang/go/compare/go1.19.5...usbarmory:tamago1.19.5)
 to ease maintainability and potential upstream acceptance.
 
 * TamaGo support is implemented with a clean separation from other OSes, all
