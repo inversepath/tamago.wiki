@@ -102,7 +102,7 @@ not compile (for instance terminal prompt packages will not be able to access
   |                                  |
   +----------------------------------+ runtime.ramStart
   |                                  |
-  |  INTERRUPT VECTOR TABLE (16 kB)  |
+  |  EXCEPTION VECTOR TABLE (16 kB)  |
   |                                  |
   +----------------------------------+ runtime.ramStart + 0x4000 (16 kB)
   |                                  |
