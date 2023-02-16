@@ -2,7 +2,7 @@
 
 The following import test has been [generated](https://github.com/usbarmory/tamago/blob/master/_dev/gen_import_report.go)
 with `GOOS=tamago`, `GOARCH=arm` and `GOARCH=riscv64` using
-[tamago-go1.19](https://github.com/usbarmory/tamago-go/releases/tag/tamago-go1.19).
+[tamago-go1.19](https://github.com/usbarmory/tamago-go/releases/tag/tamago-go1.20).
 
 | Package | Status |
 | --- | --- |
@@ -24,6 +24,7 @@ with `GOOS=tamago`, `GOARCH=arm` and `GOARCH=riscv64` using
 | crypto/cipher |  ok  |
 | crypto/des |  ok  |
 | crypto/dsa |  ok  |
+| crypto/ecdh |  ok  |
 | crypto/ecdsa |  ok  |
 | crypto/ed25519 |  ok  |
 | crypto/elliptic |  ok  |
@@ -70,6 +71,7 @@ with `GOOS=tamago`, `GOARCH=arm` and `GOARCH=riscv64` using
 | go/build/constraint |  ok  |
 | go/constant |  ok  |
 | go/doc |  ok  |
+| go/doc/comment |  ok  |
 | go/format |  ok  |
 | go/importer |  ok  |
 | go/parser |  ok  |
