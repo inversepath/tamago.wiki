@@ -174,3 +174,27 @@ Board packages and applications are free to
 `ramStart` and `ramSize` as well as
 [re-initialize](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/init.go#L76)
 DMA buffers if more space is required.
+
+### Interrupts (ARM)
+
+On the ARM architecture interrupts are supported with the following helpers:
+
+* Package [gic](https://pkg.go.dev/github.com/usbarmory/tamago/arm/gic),
+  which provides a driver for the ARM Generic Interrupt Controller.
+
+* Function [RegisterInterruptHandler](https://pkg.go.dev/github.com/usbarmory/tamago/arm#RegisterInterruptHandler),
+  which allows registration of a gorouting as IRQ handler.
+
+* Function [WaitInterrupt](https://pkg.go.dev/github.com/usbarmory/tamago/arm#WaitInterrupt),
+  which parks the registered goroutine until an IRQ exception is received.
+
+* Peripheral drivers functions to enable specific controller IRQs as needed,
+  such as the [NXP ENET Ethernet driver](https://pkg.go.dev/github.com/usbarmory/tamago/soc/nxp/enet#ENET.EnableInterrupt).
+
+The following projects provide an example use of such helpers:
+
+* Ethernet packet handling in [tamago-example](https://github.com/usbarmory/tamago-example/blob/master/network/imx-enet.go)
+
+* TrustZone Watchdog [enabling](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/tz.go#L146)
+  and [servicing](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/handler.go#L64)
+  in [GoTEE-example](https://github.com/usbarmory/GoTEE-example).
