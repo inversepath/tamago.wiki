@@ -195,6 +195,6 @@ The following projects provide an example use of such helpers:
 
 * Ethernet packet handling in [tamago-example](https://github.com/usbarmory/tamago-example/blob/master/network/imx-enet.go)
 
-* TrustZone Watchdog [enabling](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/tz.go#L146)
-  and [servicing](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/handler.go#L64)
+* TrustZone Watchdog [enabling](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/tz.go#L146-L155),
+  and [servicing](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/handler.go#L64-L77)
   in [GoTEE-example](https://github.com/usbarmory/GoTEE-example).
