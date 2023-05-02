@@ -26,5 +26,6 @@
 
 ## External drivers
 
+* [imx-usbserial](https://github.com/usbarmory/imx-usbserial)
 * [imx-usbnet](https://github.com/usbarmory/imx-usbnet)
 * [imx-enet](https://github.com/usbarmory/imx-enet)
