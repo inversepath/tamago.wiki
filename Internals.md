@@ -193,9 +193,9 @@ On the ARM architecture interrupts are supported with the following helpers:
 
 The following projects provide an example use of such helpers:
 
-* [Ethernet](https://github.com/usbarmory/tamago-example/blob/master/network/imx-enet.go#L83) and
-  [USB](https://github.com/usbarmory/tamago-example/blob/master/network/imx-usbnet.go#L77) interrupt
-  [handling](https://github.com/usbarmory/tamago-example/blob/master/network/irq.go) in
+* [Ethernet](https://github.com/usbarmory/tamago-example/blob/master/network/imx-enet.go#L83-L87) and
+  [USB](https://github.com/usbarmory/tamago-example/blob/master/network/imx-usbnet.go#L77-L82) interrupt
+  [handling](https://github.com/usbarmory/tamago-example/blob/master/network/irq.go#L23) in
   [tamago-example](https://github.com/usbarmory/tamago-example).
 
 * TrustZone Watchdog [enabling](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/tz.go#L146-L155),
