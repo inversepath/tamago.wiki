@@ -189,7 +189,7 @@ On the ARM architecture interrupts are supported with the following helpers:
   which parks the registered goroutine until an IRQ exception is received.
 
 * Peripheral drivers functions to enable specific controller IRQs as needed,
-  such as the [NXP ENET Ethernet driver](https://pkg.go.dev/github.com/usbarmory/tamago/soc/nxp/enet#ENET.EnableInterrupt).
+  such as NXP [ENET](https://pkg.go.dev/github.com/usbarmory/tamago/soc/nxp/enet#ENET.EnableInterrupt) Ethernet driver.
 
 The following projects provide an example use of such helpers:
 
