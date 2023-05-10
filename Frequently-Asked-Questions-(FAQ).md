@@ -47,6 +47,10 @@ There are very few limitations, nearly every standard Go application can be comp
 
 See [Go application limitations](https://github.com/usbarmory/tamago/wiki/Internals#go-application-limitations) for a few caveats.
 
+## Are interrupts supported?
+
+Yes, there is currently support for [interrupts on ARM](https://github.com/usbarmory/tamago/wiki/Internals#interrupts-arm).
+
 ## What is the performance compared to Go running under a conventional OS?
 
 As expected, performance is identical if not superior on a single core (for now there is
