@@ -59,18 +59,11 @@ no multi-core support in TamaGo).
 ## So what can I do with it?
 
 On the [USB armory Mk II](https://github.com/usbarmory/usbarmory/wiki) TamaGo
-is currently capable of perform cryptographic operations leveraging on Go
-crypto library, the RNGB driver for True Random Number Generation and the DCP
-driver for hardware specific key derivation/wrapping.
+is currently capable of perform cryptographic operations leveraging, other than
+Go own libraries, on the NXP DCP/CAAM hardware cryptographic accelerators.
 
-Additionally USB over Ethernet connectivity is available, the
-[imx-usbnet](https://github.com/usbarmory/imx-usbnet)
-driver integrates a full TCP/IP stack based on Google
-[gVisor tcpip package](https://github.com/google/gvisor/tree/go/pkg/tcpip)
-(formerly known as netstack) and is used in TamaGo
-[example application](https://github.com/usbarmory/tamago-example).
+The following applications provide some examples:
 
-Application examples:
   * [GoKey](https://github.com/usbarmory/GoKey) - OpenPGP/U2F smartcard
   * [GoTEE](https://github.com/usbarmory/GoTEE) - Trusted Execution Environment w/ TrustZone
   * [armory-drive](https://github.com/usbarmory/armory-drive) - USB encrypted drive
