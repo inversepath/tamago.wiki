@@ -54,6 +54,10 @@ provides a volatile in-memory emulated disk, the [file descriptor support](https
 is therefore also identical to [NaCl](https://github.com/golang/go/blob/go1.13.8/src/syscall/fd_nacl.go)
 to support it.
 
+* Network I/O through Go own net package requires the application to set an external
+[Socket function](https://github.com/usbarmory/tamago-go/blob/latest/src/net/net_tamago.go),
+see [imx-enet](https://github.com/usbarmory/imx-enet) or [imx-usbnet](https://github.com/usbarmory/imx-usbnet)) for examples.
+
 ### Go application limitations
 
 * Nearly every standard library package can be imported, with
