@@ -55,7 +55,7 @@ is therefore also identical to [NaCl](https://github.com/golang/go/blob/go1.13.8
 to support it.
 
 * Network I/O through Go own net package requires the application to set an external
-[Socket function](https://github.com/usbarmory/tamago-go/blob/tamago1.20.5/src/net/net_tamago.go),
+[Socket function](https://github.com/usbarmory/tamago-go/blob/tamago1.20.6/src/net/net_tamago.go),
 see [imx-enet](https://github.com/usbarmory/imx-enet) or [imx-usbnet](https://github.com/usbarmory/imx-usbnet)) for examples.
 
 ### Go application limitations
