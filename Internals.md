@@ -15,7 +15,7 @@
 ### Go distribution changes
 
 * TamaGo modifications to the original Go distribution are
-[minimal](https://github.com/golang/go/compare/go1.20...usbarmory:tamago1.20)
+[minimal](https://github.com/golang/go/compare/go1.21...usbarmory:tamago1.21)
 to ease maintainability and potential upstream acceptance.
 
 * TamaGo support is implemented with a clean separation from other OSes, all
@@ -55,7 +55,7 @@ is therefore also identical to [NaCl](https://github.com/golang/go/blob/go1.13.8
 to support it.
 
 * Network I/O through Go own net package requires the application to set an external
-[Socket function](https://github.com/usbarmory/tamago-go/blob/tamago1.20.6/src/net/net_tamago.go),
+[Socket function](https://github.com/usbarmory/tamago-go/blob/latest/src/net/net_tamago.go),
 see [imx-enet](https://github.com/usbarmory/imx-enet) or [imx-usbnet](https://github.com/usbarmory/imx-usbnet)) for examples.
 
 ### Go application limitations

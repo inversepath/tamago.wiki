@@ -2,7 +2,7 @@
 
 The following import test has been [generated](https://github.com/usbarmory/tamago/blob/master/_dev/gen_import_report.go)
 with `GOOS=tamago`, `GOARCH=arm` and `GOARCH=riscv64` using
-[tamago-go1.19](https://github.com/usbarmory/tamago-go/releases/tag/tamago-go1.20).
+[tamago-go1.19](https://github.com/usbarmory/tamago-go/releases/tag/tamago-go1.21).
 
 | Package | Status |
 | --- | --- |
@@ -10,6 +10,7 @@ with `GOOS=tamago`, `GOARCH=arm` and `GOARCH=riscv64` using
 | archive/zip |  ok  |
 | bufio |  ok  |
 | bytes |  ok  |
+| cmp |  ok  |
 | compress/bzip2 |  ok  |
 | compress/flate |  ok  |
 | compress/gzip |  ok  |
@@ -99,7 +100,9 @@ with `GOOS=tamago`, `GOARCH=arm` and `GOARCH=riscv64` using
 | io/fs |  ok  |
 | io/ioutil |  ok  |
 | log |  ok  |
+| log/slog |  ok  |
 | log/syslog |  ok  |
+| maps |  ok  |
 | math |  ok  |
 | math/big |  ok  |
 | math/bits |  ok  |
@@ -135,12 +138,14 @@ with `GOOS=tamago`, `GOARCH=arm` and `GOARCH=riscv64` using
 | regexp |  ok  |
 | regexp/syntax |  ok  |
 | runtime |  ok  |
-| runtime/cgo |  failed (TODO)  |
+| runtime/cgo |  failed (unsupported)  |
+| runtime/coverage |  ok  |
 | runtime/debug |  ok  |
 | runtime/metrics |  ok  |
 | runtime/pprof |  ok  |
 | runtime/race |  ok  |
 | runtime/trace |  ok  |
+| slices |  ok  |
 | sort |  ok  |
 | strconv |  ok  |
 | strings |  ok  |
@@ -151,6 +156,7 @@ with `GOOS=tamago`, `GOARCH=arm` and `GOARCH=riscv64` using
 | testing/fstest |  ok  |
 | testing/iotest |  ok  |
 | testing/quick |  ok  |
+| testing/slogtest |  ok  |
 | text/scanner |  ok  |
 | text/tabwriter |  ok  |
 | text/template |  ok  |
