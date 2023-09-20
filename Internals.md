@@ -9,9 +9,6 @@
   the compiled binaries can be directly executed by the processor, without any
   need for a 3rd party bootloader. This completely eliminates any non-Go dependency.
 
-  Alternatively compiled ELF images can be executed directly by a bootloader
-  such as U-Boot, responsible for the initial hardware configuration.
-
 ### Go distribution changes
 
 * TamaGo modifications to the original Go distribution are
