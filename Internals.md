@@ -92,7 +92,7 @@ not compile (for instance terminal prompt packages will not be able to access
   This is a generic Go [issue](https://github.com/golang/go/issues/599) not
   specific to TamaGo, but possible due to TamaGo main targets being 32-bit ones.
 
-### Memory layout
+### Default memory layout
 
 ```
   +----------------------------------+ 0000 0000
@@ -101,7 +101,7 @@ not compile (for instance terminal prompt packages will not be able to access
   |                                  |
   |                                  |
   |                                  |
-  +----------------------------------+ runtime.ramStart
+  +----------------------------------+ runtime.ramStart (default for runtime.vecTableStart)
   |                                  |
   |  EXCEPTION VECTOR TABLE (16 kB)  |
   |                                  |
