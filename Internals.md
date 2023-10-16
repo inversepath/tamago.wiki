@@ -12,7 +12,7 @@
 ### Go distribution changes
 
 * TamaGo modifications to the original Go distribution are
-[minimal](https://github.com/golang/go/compare/go1.21.2...usbarmory:tamago1.21.2)
+[minimal](https://github.com/golang/go/compare/go1.21.3...usbarmory:tamago1.21.3)
 to ease maintainability and potential upstream acceptance.
 
 * TamaGo support is implemented with a clean separation from other OSes, all
