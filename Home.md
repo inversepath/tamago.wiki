@@ -167,6 +167,7 @@ Additional resources
 * [Go stdlib support](https://github.com/usbarmory/tamago/wiki/Import-report)
 * [FAQ](https://github.com/usbarmory/tamago/wiki/Frequently-Asked-Questions-(FAQ))
 * [TamaGo presentation](https://github.com/abarisani/abarisani.github.io/tree/master/research/tamago)
+* [ArmoredWitness presentation](https://github.com/abarisani/abarisani.github.io/tree/master/research/witness)
 
 Maintainers
 ===========
