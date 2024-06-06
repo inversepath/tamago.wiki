@@ -19,6 +19,7 @@
 
 * [GoKey](https://github.com/usbarmory/GoKey)
 * [GoTEE](https://github.com/usbarmory/GoTEE)
+* [ArmoredWitness](https://github.com/transparency-dev/armored-witness)
 * [armory-drive](https://github.com/usbarmory/armory-drive)
 * [armory-ums](https://github.com/usbarmory/armory-ums)
 * [armory-boot](https://github.com/usbarmory/armory-boot)

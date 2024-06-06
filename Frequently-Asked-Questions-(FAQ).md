@@ -66,6 +66,7 @@ The following applications provide some examples:
 
   * [GoKey](https://github.com/usbarmory/GoKey) - OpenPGP/U2F smartcard
   * [GoTEE](https://github.com/usbarmory/GoTEE) - Trusted Execution Environment w/ TrustZone
+  * [ArmoredWitness](https://github.com/transparency-dev/armored-witness) - cross-ecosystem witness network
   * [armory-drive](https://github.com/usbarmory/armory-drive) - USB encrypted drive
   * [armory-ums](https://github.com/usbarmory/armory-ums) - USB mass storage interfacing
   * [armory-boot](https://github.com/usbarmory/armory-boot) - secure primary boot loader
