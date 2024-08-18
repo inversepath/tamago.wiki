@@ -57,7 +57,7 @@ see [imx-enet](https://github.com/usbarmory/imx-enet) or [imx-usbnet](https://gi
 
 ### Go application limitations
 
-* Nearly every standard library package can be imported, only
+* Nearly every standard library package can be imported, there are only
   [very few exceptions](https://github.com/usbarmory/tamago/wiki/Import-report).
 
 * Applications which import packages that rely on unsupported system calls will
