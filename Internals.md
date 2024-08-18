@@ -12,7 +12,7 @@
 ### Go distribution changes
 
 * TamaGo modifications to the original Go distribution are
-[minimal](https://github.com/golang/go/compare/go1.22.0..usbarmory:tamago1.22.0)
+[minimal](https://github.com/golang/go/compare/go1.23.0..usbarmory:tamago1.23.0)
 to ease maintainability and potential upstream acceptance.
 
 * TamaGo support is implemented with a clean separation from other OSes, all
@@ -53,18 +53,16 @@ to support it.
 
 * Network I/O through Go own net package requires the application to set an external
 [Socket function](https://github.com/usbarmory/tamago-go/blob/latest/src/net/net_tamago.go),
-see [imx-enet](https://github.com/usbarmory/imx-enet) or [imx-usbnet](https://github.com/usbarmory/imx-usbnet)) for examples.
+see [imx-enet](https://github.com/usbarmory/imx-enet) or [imx-usbnet](https://github.com/usbarmory/imx-usbnet) for examples.
 
 ### Go application limitations
 
-* Nearly every standard library package can be imported, with
-[very few exceptions](https://github.com/usbarmory/tamago/wiki/Import-report)
-(in case required stubs and/or `+build tamago` tags are missing in certain
-packages please open a GitHub issue for us to fix).
+* Nearly every standard library package can be imported, only
+  [very few exceptions](https://github.com/usbarmory/tamago/wiki/Import-report).
 
 * Applications which import packages that rely on unsupported system calls will
-not compile (for instance terminal prompt packages will not be able to access
-`syscall.SYS_IOCTL`).
+  not compile (for instance terminal prompt packages will not be able to access
+  `syscall.SYS_IOCTL`).
 
 * There is no thread support and GOMAXPROCS is fixed to 1, this also means that
   Go >= 1.14 asynchronous preemption for Goroutines is not supported (just like
