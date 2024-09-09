@@ -1,7 +1,7 @@
 * [Home](https://github.com/usbarmory/tamago/wiki)
 * [Package API](https://pkg.go.dev/github.com/usbarmory/tamago)
 * [Internals](https://github.com/usbarmory/tamago/wiki/Internals)
-* [Go stdlib support](https://github.com/usbarmory/tamago/wiki/Compliance)
+* [Go stdlib support](https://github.com/usbarmory/tamago/wiki/Compatibility)
 * [FAQ](https://github.com/usbarmory/tamago/wiki/Frequently-Asked-Questions-(FAQ))
 
 ## Board support packages
