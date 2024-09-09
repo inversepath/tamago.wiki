@@ -21,8 +21,7 @@ to ease maintainability and potential upstream acceptance.
 
 ### Go runtime changes
 
-* The core support is implemented in [os_tamago_arm.go](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/os_tamago_arm.go),
-the supporting board drivers need to define the following functions to support the runtime:
+* Board support packages are required to define the following functions to support the runtime:
 
   * [hwinit](https://github.com/usbarmory/tamago/blob/master/board/nxp/mx6ullevk/mx6ullevk.go) for preliminary hardware initialization
   * [printk](https://github.com/usbarmory/tamago/blob/master/board/nxp/mx6ullevk/console.go) to provide standard output (typically on a serial console)
@@ -56,9 +55,6 @@ to support it.
 see [imx-enet](https://github.com/usbarmory/imx-enet) or [imx-usbnet](https://github.com/usbarmory/imx-usbnet) for examples.
 
 ### Go application limitations
-
-* Nearly every standard library package can be imported, there are only
-  [very few exceptions](https://github.com/usbarmory/tamago/wiki/Import-report).
 
 * Applications which import packages that rely on unsupported system calls will
   not compile (for instance terminal prompt packages will not be able to access

@@ -28,15 +28,17 @@ The TamaGo framework consists of the following components:
 
  - Go packages for board support.
 
-The modifications are meant to be minimal for both the Go distribution (< ~4000
-LOC changed) and the target application (one import required), with a clean
-separation from other architectures.
+The modifications are minimal against the original Go compiler, runtime and the
+target application (one import required), with a clean separation from other
+architectures.
 
 Strong emphasis is placed on code re-use from existing architectures already
 included within the standard Go runtime, see
 [Internals](https://github.com/usbarmory/tamago/wiki/Internals).
 
-Both aspects are motivated by the desire of providing a framework that allows
+The modifications maintain [complete standard library support](https://github.com/usbarmory/tamago/wiki/Compatibility).
+
+Such aspects are motivated by the desire of providing a framework that allows
 secure Go firmware development on embedded systems.
 
 Current release level
@@ -44,9 +46,9 @@ Current release level
 [![GitHub release](https://img.shields.io/github/v/release/usbarmory/tamago-go)](https://github.com/usbarmory/tamago-go/tree/latest) [![Build Status](https://github.com/usbarmory/tamago-go/workflows/Build%20Go%20compiler/badge.svg)](https://github.com/usbarmory/tamago-go/actions)
 
 The current release for the [TamaGo modified Go distribution](https://github.com/usbarmory/tamago-go) is
-[tamago1.22.5](https://github.com/usbarmory/tamago-go/tree/tamago1.22.5),
-which [adds](https://github.com/golang/go/compare/go1.22.5...usbarmory:tamago1.22.5)
-`GOOS=tamago` support to go1.22.5.
+[tamago1.23.1](https://github.com/usbarmory/tamago-go/tree/tamago1.23.1),
+which [adds](https://github.com/golang/go/compare/go1.23.1...usbarmory:tamago1.23.1)
+`GOOS=tamago` support to go1.23.1.
 
 Binary releases for amd64 and armv7l Linux hosts [are available](https://github.com/usbarmory/tamago-go/releases/latest).
 
@@ -164,7 +166,7 @@ Additional resources
 
 * [Package API](https://pkg.go.dev/github.com/usbarmory/tamago)
 * [Internals](https://github.com/usbarmory/tamago/wiki/Internals)
-* [Go stdlib support](https://github.com/usbarmory/tamago/wiki/Import-report)
+* [Go stdlib support](https://github.com/usbarmory/tamago/wiki/Compatibility)
 * [FAQ](https://github.com/usbarmory/tamago/wiki/Frequently-Asked-Questions-(FAQ))
 * [TamaGo presentation](https://github.com/abarisani/abarisani.github.io/tree/master/research/tamago)
 * [ArmoredWitness presentation](https://github.com/abarisani/abarisani.github.io/tree/master/research/witness)

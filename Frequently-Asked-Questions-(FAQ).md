@@ -85,14 +85,13 @@ specific behaviors are implemented in a
 [different way](https://tinygo.org/compiler-internals/differences-from-go/)
 and that the resulting [language support differs from standard Go](https://tinygo.org/lang-support/).
 
-The TamaGo modifications are however minimal on both the Go distribution (<
-~4000 LOC changed) as well as the target application (only one import
-required), with a clean separation from other architectures.
+TamaGo modifications are minimal against the original Go compiler, runtime and
+the target application (only one import required), with a clean separation from
+other architectures.
 
 The focus on more powerful hardware (SoC vs microcontrollers), with an
 extensive re-use of the original Go runtime and packages, entails that
-[TamaGo standard library support](https://github.com/usbarmory/tamago/wiki/Import-report)
-is almost complete, opposed to [TinyGo standard library support](https://tinygo.org/lang-support/stdlib/).
+[complete standard library support](https://github.com/usbarmory/tamago/wiki/Compatibility).
 
 ### Embedded Go
 
