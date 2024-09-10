@@ -1,4 +1,4 @@
-# Go standard library support
+## Go standard library support
 
 All Go standard library packages are supported and tested using original Go
 distribution tests.
@@ -54,3 +54,38 @@ ok      crypto/tls      11.312s
 ```
 
 > :warning: runtime flags (e.g. `-run`) are ignored due to lack of `os.Args` support
+
+## Go application limitations
+
+The overwhelming majority of applications and libraries are not limited under
+`GOOS=tamago`, limitations are common with single-threaded Go platforms:
+
+* There is no thread support and GOMAXPROCS is fixed to 1, this also means that
+  Go >= 1.14 asynchronous preemption for Goroutines is not supported (just like
+  js/wasm). Therefore [avoid starving the scheduler](http://www.sarathlakshman.com/2016/06/15/pitfall-of-golang-scheduler).
+
+* Just like Go js/wasm blocking functions which are not executed in a new
+  goroutine, while no other goroutine is running, will cause a deadlock
+  (similar to [this](https://github.com/golang/go/issues/34478) and
+  [this](https://github.com/golang/go/issues/32764)). As long as you never
+  sleep in your main function without anything else going on this is quite
+  natural to avoid.
+
+* Due to the intrinsic nature of a bare metal application: there is no OS,
+  there are no users, there are no signals, there are no environment variables.
+  This can be seen as a feature, rather than a limitation.
+
+* Applications which import packages that rely on unsupported system calls may
+  not compile or work as expected (for instance terminal prompt packages will
+  not be able to access `syscall.SYS_IOCTL`).
+
+* Importing libraries that require cgo triggers external linking, which is not
+  supported. Internal linking is forced with `GO_EXTLINK_ENABLED=0`, however this
+  entails that external functions (e.g. `malloc()`) will be referenced but not
+  found. Therefore compiling C code with cgo is possible, however the C code
+  must be self standing and without calls to external functions or system calls.
+
+* Care must be taken with direct or indirect (e.g. dependencies) use of the
+  atomic package due to the last of [these bugs](https://golang.org/pkg/sync/atomic/#pkg-note-BUG).
+  This is a generic Go [issue](https://github.com/golang/go/issues/599) not
+  specific to TamaGo, but possible due to TamaGo main targets being 32-bit ones.

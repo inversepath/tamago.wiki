@@ -43,13 +43,13 @@ allowing on the [USB armory Mk II](https://github.com/usbarmory/tamago/tree/mast
 
 ## What are the current limitations for compiled applications?
 
-There are very few limitations, nearly every standard Go application can be compiled/developed on tamago/arm without limitations.
-
-See [Go application limitations](https://github.com/usbarmory/tamago/wiki/Internals#go-application-limitations) for a few caveats.
+Nearly every standard Go application can be compiled/developed without
+limitations, see [Compatibility](https://github.com/usbarmory/tamago/wiki/Compatibility)
+for a few caveats.
 
 ## Are interrupts supported?
 
-Yes, there is currently support for [interrupts on ARM](https://github.com/usbarmory/tamago/wiki/Internals#interrupts-arm).
+Yes, there is support for [interrupts on ARM](https://github.com/usbarmory/tamago/wiki/Internals#interrupts-arm).
 
 ## What is the performance compared to Go running under a conventional OS?
 
