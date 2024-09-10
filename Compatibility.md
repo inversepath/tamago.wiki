@@ -14,8 +14,9 @@ runs under Linux, either under native ARM or using
 The following test runs can be executed within a built [TamaGo
 compiler](https://github.com/usbarmory/tamago-go).
 
+Standard distribution tests:
+
 ```
-# standard distribution tests
 GO_BUILDER_NAME="tamago" GOOS=tamago GOARCH=arm bin/go tool dist test
 
 ##### Testing packages.
@@ -23,8 +24,11 @@ ok      archive/tar     1.391s
 ok      archive/zip     0.828s
 ...
 ALL TESTS PASSED
+```
 
-# individual package(s)
+Individual package(s):
+
+```
 GOOS=tamago GOARCH=arm bin/go test -tags fakenet runtime net crypto/tls
 ok      runtime         9.766s
 ok      net             1.229s
