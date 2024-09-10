@@ -9,7 +9,8 @@ runs under Linux, either under native ARM or using
 [binfmt_misc](https://docs.kernel.org/admin-guide/binfmt-misc.html)
 , bridging required external functions with Linux system calls.
 
-> :note: `GOARCH=riscv64` support is also planned for the test environment
+> [!NOTE]
+> `GOARCH=riscv64` support is also planned for the test environment
 
 The following test runs can be executed within a built [TamaGo
 compiler](https://github.com/usbarmory/tamago-go).
@@ -35,7 +36,8 @@ ok      net             1.229s
 ok      crypto/tls      11.312s
 ```
 
-> :warning: runtime flags (e.g. `-run`) are ignored due to lack of `os.Args` support
+> [!WARNING]
+> runtime flags (e.g. `-run`) are ignored due to lack of `os.Args` support under bare metal
 
 ## Go application limitations
 
