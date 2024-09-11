@@ -37,7 +37,8 @@ ok      crypto/tls      11.312s
 ```
 
 > [!WARNING]
-> runtime flags (e.g. `-run`) are ignored due to lack of `os.Args` support under bare metal
+> runtime flags (e.g. `-run`) are ignored due to lack of `os.Args` support
+> under bare metal, for this reason `-test.short` is always assumed
 
 ## Go application limitations
 
