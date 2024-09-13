@@ -1,7 +1,6 @@
 ## Go standard library support
 
-All Go standard library packages are supported and tested using original Go
-distribution tests.
+All Go standard library packages are supported and tested using original distribution tests.
 
 The distribution tests are executed by mocking the required runtime support,
 implemented with bare metal drivers under `GOOS=tamago,` with a bridge to
