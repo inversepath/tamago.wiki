@@ -25,7 +25,10 @@ GO_BUILDER_NAME="tamago" GOOS=tamago GOARCH=arm bin/go tool dist test
 ##### Testing packages.
 ok      archive/tar     1.391s
 ok      archive/zip     0.828s
+ok  	bufio	        0.805s
 ...
+ok  	crypto/x509	12.732s
+
 ALL TESTS PASSED
 ```
 
@@ -37,6 +40,9 @@ ok      runtime         9.766s
 ok      net             1.229s
 ok      crypto/tls      11.312s
 ```
+
+> [!NOTE]
+> the `fakenet` tag is required for testing individual packages making network API calls
 
 > [!WARNING]
 > runtime flags (e.g. `-run`) are ignored due to lack of `os.Args` support
