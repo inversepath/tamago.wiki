@@ -133,10 +133,7 @@ information for each specific target (real or emulated).
 
 The [example application](https://github.com/usbarmory/tamago-example)
 provides sample driver usage and instructions for native as well as emulated
-execution.
-
-An emulated run of the [example application](https://github.com/usbarmory/tamago-example)
-can be launched as follows:
+execution. An emulated run can be launched as follows:
 
 ```
 git clone https://github.com/usbarmory/tamago-example
