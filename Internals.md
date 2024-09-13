@@ -54,9 +54,13 @@ to support it.
 [Socket function](https://github.com/usbarmory/tamago-go/blob/latest/src/net/net_tamago.go),
 see [imx-enet](https://github.com/usbarmory/imx-enet) or [imx-usbnet](https://github.com/usbarmory/imx-usbnet) for examples.
 
-* The standard distribution tests are supported, the [testing environment](https://github.com/usbarmory/tamago-go/blob/tamago1.23.0/src/testing/testing_tamago.go)
-  runs under Linux, either under native ARM or using [qemu-system-arm](https://www.qemu.org/docs/master/system/target-arm.html) via
-  [binfmt_misc](https://docs.kernel.org/admin-guide/binfmt-misc.html), bridging required external functions with Linux system calls.
+* The [testing environment](https://github.com/usbarmory/tamago-go/blob/tamago1.23.1/src/testing/testing_tamago.go) for
+[ARM](https://github.com/usbarmory/tamago-go/blob/tamago1.23.1/src/testing/testing_tamago_arm.s) and
+[RISCV64](https://github.com/usbarmory/tamago-go/blob/tamago1.23.1/src/testing/testing_tamago_riscv64.s)
+architectures runs under Linux natively or using
+[qemu-system-arm](https://www.qemu.org/docs/master/system/target-arm.html) and
+[qemu-system-riscv64](https://www.qemu.org/docs/master/system/target-riscv.html) via
+[binfmt_misc](https://docs.kernel.org/admin-guide/binfmt-misc.html) respectively.
 
 ### Go application limitations
 

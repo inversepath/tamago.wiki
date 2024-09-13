@@ -6,10 +6,13 @@ The distribution tests are executed by mocking the required runtime support,
 implemented with bare metal drivers under `GOOS=tamago,` with a bridge to
 standard Linux system calls.
 
-The testing environment for [ARM](https://github.com/usbarmory/tamago-go/blob/tamago1.23.1/src/testing/testing_tamago_arm.go)
-and [RISCV64](https://github.com/usbarmory/tamago-go/blob/tamago1.23.1/src/testing/testing_tamago_riscv64.go)
-architectures runs under Linux natively or using [qemu-system-arm](https://www.qemu.org/docs/master/system/target-arm.html) and [qemu-system-riscv64](https://www.qemu.org/docs/master/system/target-riscv.html) 
-via [binfmt_misc](https://docs.kernel.org/admin-guide/binfmt-misc.html) respectively.
+The [testing environment](https://github.com/usbarmory/tamago-go/blob/tamago1.23.1/src/testing/testing_tamago.go) for
+[ARM](https://github.com/usbarmory/tamago-go/blob/tamago1.23.1/src/testing/testing_tamago_arm.s) and
+[RISCV64](https://github.com/usbarmory/tamago-go/blob/tamago1.23.1/src/testing/testing_tamago_riscv64.s)
+architectures runs under Linux natively or using
+[qemu-system-arm](https://www.qemu.org/docs/master/system/target-arm.html) and
+[qemu-system-riscv64](https://www.qemu.org/docs/master/system/target-riscv.html) via
+[binfmt_misc](https://docs.kernel.org/admin-guide/binfmt-misc.html) respectively.
 
 The following test runs can be executed within a built [TamaGo
 compiler](https://github.com/usbarmory/tamago-go).
