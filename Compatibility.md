@@ -35,10 +35,10 @@ ALL TESTS PASSED
 Individual package(s):
 
 ```
-GOOS=tamago GOARCH=arm bin/go test -tags fakenet runtime net crypto/tls
-ok      runtime         9.766s
-ok      net             1.229s
-ok      crypto/tls      11.312s
+GOOS=tamago GOARCH=riscv64 bin/go test -tags fakenet runtime net crypto/tls
+ok      runtime         6.388s
+ok      net             1.158s
+ok      crypto/tls      1.674s
 ```
 
 > [!NOTE]
