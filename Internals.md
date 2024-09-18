@@ -160,11 +160,8 @@ On the ARM architecture interrupts are supported with the following helpers:
 * Package [gic](https://pkg.go.dev/github.com/usbarmory/tamago/arm/gic),
   which provides a driver for the ARM Generic Interrupt Controller.
 
-* Function [RegisterInterruptHandler](https://pkg.go.dev/github.com/usbarmory/tamago/arm#RegisterInterruptHandler),
+* Function [ServiceInterrupts](https://pkg.go.dev/github.com/usbarmory/tamago/arm#ServiceInterrupts),
   which allows registration of a gorouting as IRQ handler.
-
-* Function [WaitInterrupt](https://pkg.go.dev/github.com/usbarmory/tamago/arm#WaitInterrupt),
-  which parks the registered goroutine until an IRQ exception is received.
 
 * Peripheral drivers functions to enable specific controller IRQs as needed,
   such as NXP [ENET](https://pkg.go.dev/github.com/usbarmory/tamago/soc/nxp/enet#ENET.EnableInterrupt) Ethernet driver.
