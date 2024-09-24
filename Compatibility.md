@@ -1,8 +1,12 @@
 ## Go standard library support
 
-All Go standard library packages are supported and tested using original distribution tests.
+All Go standard library packages are supported and tested using original
+distribution tests, status is tracked through a
+[tamago-go GitHub workflow](https://github.com/usbarmory/tamago-go/blob/latest/.github/workflows/build.yml):
 
-The distribution tests are executed by mocking the required runtime support,
+[![GitHub release](https://img.shields.io/github/v/release/usbarmory/tamago-go)](https://github.com/usbarmory/tamago-go/tree/latest) [![Build Status](https://github.com/usbarmory/tamago-go/workflows/Build%20Go%20compiler/badge.svg)](https://github.com/usbarmory/tamago-go/actions)
+
+Distribution tests are executed by mocking the required runtime support,
 implemented with bare metal drivers under `GOOS=tamago,` with a bridge to
 standard Linux system calls.
 
