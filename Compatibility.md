@@ -24,7 +24,7 @@ compiler](https://github.com/usbarmory/tamago-go).
 Standard distribution tests:
 
 ```
-GO_BUILDER_NAME="tamago" GOOS=tamago GOARCH=arm bin/go tool dist test
+GO_BUILDER_NAME=tamago GOOS=tamago GOARCH=arm bin/go tool dist test
 
 ##### Testing packages.
 ok      archive/tar     1.391s
