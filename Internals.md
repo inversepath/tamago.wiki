@@ -12,7 +12,7 @@
 ### Go distribution changes
 
 * TamaGo modifications to the original Go distribution are
-[minimal](https://github.com/golang/go/compare/go1.23.2..usbarmory:tamago1.23.2)
+[minimal](https://github.com/golang/go/compare/go1.23.3..usbarmory:tamago1.23.3)
 to ease maintainability and potential upstream acceptance.
 
 * TamaGo support is implemented with a clean separation from other OSes, all
@@ -54,9 +54,9 @@ to support it.
 [Socket function](https://github.com/usbarmory/tamago-go/blob/latest/src/net/net_tamago.go),
 see [imx-enet](https://github.com/usbarmory/imx-enet) or [imx-usbnet](https://github.com/usbarmory/imx-usbnet) for examples.
 
-* The [testing environment](https://github.com/usbarmory/tamago-go/blob/tamago1.23.2/src/testing/testing_tamago.go) for
-[ARM](https://github.com/usbarmory/tamago-go/blob/tamago1.23.2/src/testing/testing_tamago_arm.s) and
-[RISCV64](https://github.com/usbarmory/tamago-go/blob/tamago1.23.2/src/testing/testing_tamago_riscv64.s)
+* The [testing environment](https://github.com/usbarmory/tamago-go/blob/tamago1.23.3/src/testing/testing_tamago.go) for
+[ARM](https://github.com/usbarmory/tamago-go/blob/tamago1.23.3/src/testing/testing_tamago_arm.s) and
+[RISCV64](https://github.com/usbarmory/tamago-go/blob/tamago1.23.3/src/testing/testing_tamago_riscv64.s)
 architectures runs under Linux natively or using
 [qemu-system-arm](https://www.qemu.org/docs/master/system/target-arm.html) and
 [qemu-system-riscv64](https://www.qemu.org/docs/master/system/target-riscv.html) via

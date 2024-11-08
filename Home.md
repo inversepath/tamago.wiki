@@ -45,9 +45,9 @@ Current release level
 =====================
 
 The current release for the [TamaGo modified Go distribution](https://github.com/usbarmory/tamago-go) is
-[tamago1.23.2](https://github.com/usbarmory/tamago-go/tree/tamago1.23.2),
-which [adds](https://github.com/golang/go/compare/go1.23.2...usbarmory:tamago1.23.2)
-`GOOS=tamago` support to go1.23.2.
+[tamago1.23.3](https://github.com/usbarmory/tamago-go/tree/tamago1.23.3),
+which [adds](https://github.com/golang/go/compare/go1.23.3...usbarmory:tamago1.23.3)
+`GOOS=tamago` support to go1.23.3.
 
 [![GitHub release](https://img.shields.io/github/v/release/usbarmory/tamago-go)](https://github.com/usbarmory/tamago-go/tree/latest) [![Build Status](https://github.com/usbarmory/tamago-go/workflows/Build%20Go%20compiler/badge.svg)](https://github.com/usbarmory/tamago-go/actions)
 
