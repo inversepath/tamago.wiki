@@ -10,10 +10,12 @@ Distribution tests are executed by mocking the required runtime support,
 implemented with bare metal drivers under `GOOS=tamago,` with a bridge to
 standard Linux system calls.
 
-The [testing environment](https://github.com/usbarmory/tamago-go/blob/tamago1.23.3/src/testing/testing_tamago.go) for
-[ARM](https://github.com/usbarmory/tamago-go/blob/tamago1.23.3/src/testing/testing_tamago_arm.s) and
-[RISCV64](https://github.com/usbarmory/tamago-go/blob/tamago1.23.3/src/testing/testing_tamago_riscv64.s)
+The [testing environment](https://github.com/usbarmory/tamago-go/blob/tamago1.23.4/src/testing/testing_tamago.go) for
+[AMD64](https://github.com/usbarmory/tamago-go/blob/tamago1.23.4/src/testing/testing_tamago_amd64.s),
+[ARM](https://github.com/usbarmory/tamago-go/blob/tamago1.23.4/src/testing/testing_tamago_arm.s) and
+[RISCV64](https://github.com/usbarmory/tamago-go/blob/tamago1.23.4/src/testing/testing_tamago_riscv64.s)
 architectures runs under Linux natively or using
+[qemu-system-x86_64](https://www.qemu.org/docs/master/system/target-i386.html),
 [qemu-system-arm](https://www.qemu.org/docs/master/system/target-arm.html) and
 [qemu-system-riscv64](https://www.qemu.org/docs/master/system/target-riscv.html) via
 [binfmt_misc](https://docs.kernel.org/admin-guide/binfmt-misc.html) respectively.
@@ -24,14 +26,14 @@ compiler](https://github.com/usbarmory/tamago-go).
 Standard distribution tests:
 
 ```
-GO_BUILDER_NAME=tamago GOOS=tamago GOARCH=arm bin/go tool dist test
+GO_BUILDER_NAME=tamago GOOS=tamago bin/go tool dist test
 
 ##### Testing packages.
-ok      archive/tar     1.391s
-ok      archive/zip     0.828s
-ok  	bufio	        0.805s
+ok      archive/tar     0.098s
+ok      archive/zip     0.054s
+ok      bufio   0.033s
 ...
-ok  	crypto/x509	12.732s
+ok      crypto/x509     0.226s
 
 ALL TESTS PASSED
 ```
@@ -39,10 +41,10 @@ ALL TESTS PASSED
 Individual package(s):
 
 ```
-GOOS=tamago GOARCH=riscv64 bin/go test -tags fakenet runtime net crypto/tls
-ok      runtime         6.388s
-ok      net             1.158s
-ok      crypto/tls      1.674s
+GOOS=tamago bin/go test -tags fakenet runtime net crypto/tls
+ok      runtime 2.504s
+ok      net     0.862s
+ok      crypto/tls      0.218s
 ```
 
 > [!NOTE]

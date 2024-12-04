@@ -12,7 +12,7 @@
 ### Go distribution changes
 
 * TamaGo modifications to the original Go distribution are
-[minimal](https://github.com/golang/go/compare/go1.23.3..usbarmory:tamago1.23.3)
+[minimal](https://github.com/golang/go/compare/go1.23.4..usbarmory:tamago1.23.4)
 to ease maintainability and potential upstream acceptance.
 
 * TamaGo support is implemented with a clean separation from other OSes, all
@@ -23,11 +23,12 @@ to ease maintainability and potential upstream acceptance.
 
 * Board support packages are required to define the following functions to support the runtime:
 
-  * [hwinit](https://github.com/usbarmory/tamago/blob/master/board/nxp/mx6ullevk/mx6ullevk.go) for preliminary hardware initialization
-  * [printk](https://github.com/usbarmory/tamago/blob/master/board/nxp/mx6ullevk/console.go) to provide standard output (typically on a serial console)
-  * [initRNG](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx6ul/rng.go) and [getRandomData](https://github.com/usbarmory/tamago/tree/master/internal/rng/rng.go) to initialize and provide random number generation
-  * [nanotime1](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/timer.go)
-  * [ramStart](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/mem.go), [ramSize](https://github.com/usbarmory/tamago/blob/master/board/usbarmory/mk2/mem.go) and [ramStackOffset](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/init.go) to provide RAM layout
+  * [cpuinit](https://github.com/usbarmory/tamago/blob/master/arm/init.s.go) for pre-runtime CPU initialization
+  * [runtime.hwinit](https://github.com/usbarmory/tamago/blob/master/board/nxp/mx6ullevk/mx6ullevk.go) for runtime hardware initialization
+  * [runtime.printk](https://github.com/usbarmory/tamago/blob/master/board/nxp/mx6ullevk/console.go) to provide standard output (typically on a serial console)
+  * [runtime.initRNG](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx6ul/rng.go) and [getRandomData](https://github.com/usbarmory/tamago/tree/master/internal/rng/rng.go) to initialize and provide random number generation
+  * [runtime.nanotime1](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/timer.go)
+  * [runtime.ramStart](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/mem.go), [runtime.ramSize](https://github.com/usbarmory/tamago/blob/master/board/usbarmory/mk2/mem.go) and [runtime.ramStackOffset](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/init.go) to provide RAM layout
 
 * The [memory allocation](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/mem_tamago.go)
 is identical to [plan9](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/mem_plan9.go)
@@ -54,10 +55,12 @@ to support it.
 [Socket function](https://github.com/usbarmory/tamago-go/blob/latest/src/net/net_tamago.go),
 see [imx-enet](https://github.com/usbarmory/imx-enet) or [imx-usbnet](https://github.com/usbarmory/imx-usbnet) for examples.
 
-* The [testing environment](https://github.com/usbarmory/tamago-go/blob/tamago1.23.3/src/testing/testing_tamago.go) for
-[ARM](https://github.com/usbarmory/tamago-go/blob/tamago1.23.3/src/testing/testing_tamago_arm.s) and
-[RISCV64](https://github.com/usbarmory/tamago-go/blob/tamago1.23.3/src/testing/testing_tamago_riscv64.s)
+* The [testing environment](https://github.com/usbarmory/tamago-go/blob/tamago1.23.4/src/testing/testing_tamago.go) for
+[AMD64](https://github.com/usbarmory/tamago-go/blob/tamago1.23.4/src/testing/testing_tamago_amd64.s),
+[ARM](https://github.com/usbarmory/tamago-go/blob/tamago1.23.4/src/testing/testing_tamago_arm.s) and
+[RISCV64](https://github.com/usbarmory/tamago-go/blob/tamago1.23.4/src/testing/testing_tamago_riscv64.s)
 architectures runs under Linux natively or using
+[qemu-system-x86_64](https://www.qemu.org/docs/master/system/target-i386.html),
 [qemu-system-arm](https://www.qemu.org/docs/master/system/target-arm.html) and
 [qemu-system-riscv64](https://www.qemu.org/docs/master/system/target-riscv.html) via
 [binfmt_misc](https://docs.kernel.org/admin-guide/binfmt-misc.html) respectively.
@@ -69,7 +72,7 @@ see the following page for all compatibility notes:
 
 * [Compatibility](https://github.com/usbarmory/tamago/wiki/Compatibility)
 
-### Default memory layout
+### Default memory layout (ARM)
 
 ```
   +----------------------------------+ 0000 0000

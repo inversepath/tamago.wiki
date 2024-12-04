@@ -1,7 +1,7 @@
 ## What is TamaGo?
 
 TamaGo is a framework that enables compilation and execution of unencumbered Go
-applications on bare metal ARM/RISC-V System-on-Chip (SoC) components.
+applications on bare metal AMD64/ARM/RISC-V processors.
 
 The project spawns from the desire of reducing the attack surface of embedded
 systems firmware by removing any runtime dependency on C code and Operating
@@ -64,7 +64,7 @@ Go own libraries, on the NXP DCP/CAAM hardware cryptographic accelerators.
 
 The following applications provide some examples:
 
-  * [GoKey](https://github.com/usbarmory/GoKey) - OpenPGP/U2F smartcard
+  * [GoKey](https://github.com/usbarmory/GoKey) - OpenPGP/U2F/age smartcard
   * [GoTEE](https://github.com/usbarmory/GoTEE) - Trusted Execution Environment w/ TrustZone
   * [ArmoredWitness](https://github.com/transparency-dev/armored-witness) - cross-ecosystem witness network
   * [armory-drive](https://github.com/usbarmory/armory-drive) - USB encrypted drive
