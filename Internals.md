@@ -23,12 +23,12 @@ to ease maintainability and potential upstream acceptance.
 
 * Board support packages are required to define the following functions to support the runtime:
 
-  * [cpuinit](https://github.com/usbarmory/tamago/blob/master/arm/init.s.go) for pre-runtime CPU initialization
-  * [runtime.hwinit](https://github.com/usbarmory/tamago/blob/master/board/nxp/mx6ullevk/mx6ullevk.go) for early runtime hardware initialization
-  * [runtime.printk](https://github.com/usbarmory/tamago/blob/master/board/nxp/mx6ullevk/console.go) to provide standard output (typically on a serial console)
-  * [runtime.initRNG](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx6ul/rng.go) and [runtime.getRandomData](https://github.com/usbarmory/tamago/tree/master/internal/rng/rng.go) to initialize and provide random number generation
-  * [runtime.nanotime1](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/timer.go)
-  * [runtime.ramStart](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/mem.go), [runtime.ramSize](https://github.com/usbarmory/tamago/blob/master/board/usbarmory/mk2/mem.go) and [runtime.ramStackOffset](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/init.go) to provide RAM layout
+  * [cpuinit](https://github.com/usbarmory/tamago/blob/master/arm/init.s.go): pre-runtime CPU initialization
+  * [runtime.hwinit](https://github.com/usbarmory/tamago/blob/master/board/nxp/mx6ullevk/mx6ullevk.go): early runtime hardware initialization
+  * [runtime.printk](https://github.com/usbarmory/tamago/blob/master/board/nxp/mx6ullevk/console.go): standard output (e.g. serial console)
+  * [runtime.initRNG](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx6ul/rng.go) and [runtime.getRandomData](https://github.com/usbarmory/tamago/tree/master/internal/rng/rng.go): random number generation initialization and retrieval
+  * [runtime.nanotime1](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/timer.go): system time in nanoseconds
+  * [runtime.ramStart](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/mem.go), [runtime.ramSize](https://github.com/usbarmory/tamago/blob/master/board/usbarmory/mk2/mem.go) and [runtime.ramStackOffset](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/init.go): RAM layout
 
 * The [memory allocation](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/mem_tamago.go)
 is identical to [plan9](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/mem_plan9.go)
