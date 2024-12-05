@@ -9,6 +9,13 @@
   the compiled binaries can be directly executed by the processor, without any
   need for a 3rd party bootloader. This completely eliminates any non-Go dependency.
 
+### Go language and library support
+
+The `GOOS=tamago` target maintains full language and standard library support,
+see the following page for all compatibility notes:
+
+* [Compatibility](https://github.com/usbarmory/tamago/wiki/Compatibility)
+
 ### Go distribution changes
 
 * TamaGo modifications to the original Go distribution are
@@ -64,13 +71,6 @@ architectures runs under Linux natively or using
 [qemu-system-arm](https://www.qemu.org/docs/master/system/target-arm.html) and
 [qemu-system-riscv64](https://www.qemu.org/docs/master/system/target-riscv.html) via
 [binfmt_misc](https://docs.kernel.org/admin-guide/binfmt-misc.html) respectively.
-
-### Go application limitations
-
-The `GOOS=tamago` target maintains full language and standard library support,
-see the following page for all compatibility notes:
-
-* [Compatibility](https://github.com/usbarmory/tamago/wiki/Compatibility)
 
 ### Default memory layout (ARM)
 

@@ -1,7 +1,7 @@
 ## Go standard library support
 
-All Go standard library packages are supported and tested using original
-distribution tests, status is tracked through a
+The `GOOS=tamago` target maintains full language and standard library support,
+stdlib is tested using original distribution tests, status is tracked through a
 [tamago-go GitHub workflow](https://github.com/usbarmory/tamago-go/blob/latest/.github/workflows/build.yml):
 
 [![GitHub release](https://img.shields.io/github/v/release/usbarmory/tamago-go)](https://github.com/usbarmory/tamago-go/tree/latest) [![Build Status](https://github.com/usbarmory/tamago-go/workflows/Build%20Go%20compiler/badge.svg)](https://github.com/usbarmory/tamago-go/actions)
@@ -56,8 +56,8 @@ ok      crypto/tls      0.218s
 
 ## Go application limitations
 
-The overwhelming majority of applications and libraries are not limited under
-`GOOS=tamago`, limitations are common with single-threaded Go platforms:
+Most applications and libraries are not limited under `GOOS=tamago`, caveats
+are common with existing single-threaded Go behavior:
 
 * There is no thread support and GOMAXPROCS is fixed to 1, this also means that
   Go >= 1.14 asynchronous preemption for Goroutines is not supported (just like

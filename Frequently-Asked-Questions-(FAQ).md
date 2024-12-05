@@ -43,8 +43,9 @@ allowing on the [USB armory Mk II](https://github.com/usbarmory/tamago/tree/mast
 
 ## What are the current limitations for compiled applications?
 
-Nearly every standard Go application can be compiled/developed without
-limitations, see [Compatibility](https://github.com/usbarmory/tamago/wiki/Compatibility)
+Most applications and libraries are not limited under `GOOS=tamago` and can be
+compiled/developed as expected, see
+[Compatibility](https://github.com/usbarmory/tamago/wiki/Compatibility)
 for a few caveats.
 
 ## Are interrupts supported?
