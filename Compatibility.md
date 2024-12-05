@@ -21,7 +21,7 @@ architectures runs under Linux natively or using
 [binfmt_misc](https://docs.kernel.org/admin-guide/binfmt-misc.html) respectively.
 
 The following test runs can be executed within a built [TamaGo
-compiler](https://github.com/usbarmory/tamago-go).
+compiler](https://github.com/usbarmory/tamago-go) on a natively supported architecture or cross-compiling with the relevant `GOARCH` override.
 
 Standard distribution tests:
 
