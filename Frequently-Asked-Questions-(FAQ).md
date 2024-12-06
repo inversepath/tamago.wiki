@@ -72,6 +72,8 @@ The following applications provide some examples:
   * [armory-ums](https://github.com/usbarmory/armory-ums) - USB mass storage interfacing
   * [armory-boot](https://github.com/usbarmory/armory-boot) - secure primary boot loader
 
+Finally, the TamaGo modifications also find applications in [user space](https://github.com/usbarmory/tamago/wiki#userspace-targets).
+
 ## How does TamaGo differ from past/current similar efforts?
 
 ### TinyGo

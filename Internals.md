@@ -9,6 +9,8 @@
   the compiled binaries can be directly executed by the processor, without any
   need for a 3rd party bootloader. This completely eliminates any non-Go dependency.
 
+* Due to its design TamaGo also allows [user space execution](https://github.com/usbarmory/tamago/wiki#userspace-targets).
+
 ### Go language and library support
 
 The `GOOS=tamago` target maintains full language and standard library support,
