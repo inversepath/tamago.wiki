@@ -78,11 +78,7 @@ are common with existing single-threaded Go behavior:
   not compile or work as expected (for instance terminal prompt packages will
   not be able to access `syscall.SYS_IOCTL`).
 
-* Importing libraries that require cgo triggers external linking, which is not
-  supported. Internal linking is forced with `GO_EXTLINK_ENABLED=0`, however this
-  entails that external functions (e.g. `malloc()`) will be referenced but not
-  found. Therefore compiling C code with cgo is possible, however the C code
-  must be self standing and without calls to external functions or system calls.
+* Cgo is not supported.
 
 * Care must be taken with direct or indirect (e.g. dependencies) use of the
   atomic package due to the last of [these bugs](https://golang.org/pkg/sync/atomic/#pkg-note-BUG).
