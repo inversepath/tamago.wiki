@@ -91,7 +91,7 @@ Supported AMD64 targets
 
 | CPU              | Board                                                                | CPU package                                                    | Board package                                                                      |
 |------------------|----------------------------------------------------------------------|----------------------------------------------------------------|------------------------------------------------------------------------------------|
-| AMD/Intel 64-bit | [microvm](https://www.qemu.org/docs/master/system/i386/microvm.html) | [amd64](https://github.com/abarisani/tamago/tree/microvm/amd64) | [qemu/microvm](https://github.com/abarisani/tamago/tree/microvm/board/qemu/microvm) |
+| AMD/Intel 64-bit | [microvm](https://www.qemu.org/docs/master/system/i386/microvm.html) | [amd64](https://github.com/usbarmory/tamago/tree/master/amd64) | [qemu/microvm](https://github.com/usbarmory/tamago/tree/master/board/qemu/microvm) |
 
 Userspace targets
 =================
@@ -152,7 +152,7 @@ GOOS=tamago GOARM=7 GOARCH=arm ${TAMAGO} build -ldflags "-T 0x80010000 -R 0x1000
 # Example for QEMU RISC-V sifive_u
 GOOS=tamago GOARCH=riscv64 ${TAMAGO} build -ldflags "-T 0x80010000 -R 0x1000" main.go
 
-# Example for QEMU AMD64 sifive_u
+# Example for QEMU AMD64 microvm
 GOOS=tamago GOARCH=amd64 ${TAMAGO} build -ldflags "-T 0x10010000 -R 0x1000" main.go
 
 # Example for Linux userspace
@@ -197,6 +197,7 @@ External drivers using TamaGo
 * [imx-usbserial](https://github.com/usbarmory/imx-usbserial) - i.MX Serial over USB driver
 * [imx-usbnet](https://github.com/usbarmory/imx-usbnet) - i.MX Ethernet over USB driver
 * [imx-enet](https://github.com/usbarmory/imx-enet) - i.MX Ethernet driver
+* [virtio-net](https://github.com/usbarmory/virtio-net) - VirtIO Network driver
 
 Additional resources
 ====================

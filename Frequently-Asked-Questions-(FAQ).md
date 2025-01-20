@@ -38,6 +38,9 @@ The [imx6 USB driver](https://github.com/usbarmory/tamago/tree/master/soc/nxp/us
 The [imx6 Ethernet driver](https://github.com/usbarmory/imx-enet) supports
 physical Ethernet devices.
 
+The [VirtIO network driver](https://github.com/usbarmory/virtio-net) supports
+networking as I/O virtualization in KVM.
+
 The [imx6 UART driver](https://github.com/usbarmory/tamago/tree/master/soc/nxp/uart/uart.go) supports serial communication,
 allowing on the [USB armory Mk II](https://github.com/usbarmory/tamago/tree/master/board/usbarmory) console or Bluetooth communication.
 
@@ -71,6 +74,9 @@ The following applications provide some examples:
   * [armory-drive](https://github.com/usbarmory/armory-drive) - USB encrypted drive
   * [armory-ums](https://github.com/usbarmory/armory-ums) - USB mass storage interfacing
   * [armory-boot](https://github.com/usbarmory/armory-boot) - secure primary boot loader
+
+On AMD64 TamaGo can run bare metal Go code under a [KVM](https://en.wikipedia.org/wiki/Kernel-based_Virtual_Machine)
+such as [QEMU microvm](https://www.qemu.org/docs/master/system/i386/microvm.html).
 
 Finally, the TamaGo modifications also find applications in [user space](https://github.com/usbarmory/tamago/wiki#userspace-targets).
 

@@ -52,7 +52,9 @@ to [js/wasm](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/lock
 * The [crypto/rand](https://github.com/usbarmory/tamago-go/blob/latest/src/crypto/rand/rand_tamago.go)
 support is delegated to the supporting SoC driver, for example with the
 [imx6ul](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx6ul) packages support for the
-[RNGB](https://github.com/usbarmory/tamago/tree/master/soc/nxp/rngb/rngb.go) True Random Number Generator.
+[RNGB](https://github.com/usbarmory/tamago/tree/master/soc/nxp/rngb/rngb.go) True Random Number Generator
+or [amd64](https://github.com/usbarmory/tamago/tree/master/amd64) use of
+[RDRAND](https://github.com/usbarmory/tamago/blob/master/amd64/rng.s).
 
 * The [file system support](https://github.com/usbarmory/tamago-go/blob/latest/src/syscall/fs_tamago.go)
 is identical to [NaCl](https://github.com/golang/go/blob/go1.13.8/src/syscall/fs_nacl.go) and
@@ -62,7 +64,7 @@ to support it.
 
 * Network I/O through Go own net package requires the application to set an external
 [Socket function](https://github.com/usbarmory/tamago-go/blob/latest/src/net/net_tamago.go),
-see [imx-enet](https://github.com/usbarmory/imx-enet) or [imx-usbnet](https://github.com/usbarmory/imx-usbnet) for examples.
+see [imx-enet](https://github.com/usbarmory/imx-enet) or [virtio-net](https://github.com/usbarmory/virtio-net) for examples.
 
 * The [testing environment](https://github.com/usbarmory/tamago-go/blob/latest/src/testing/testing_tamago.go) for
 [AMD64](https://github.com/usbarmory/tamago-go/blob/latest/src/testing/testing_tamago_amd64.s),

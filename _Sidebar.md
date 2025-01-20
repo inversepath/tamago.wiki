@@ -10,12 +10,14 @@
 * MCIMX6ULL-EVK: [mx6ullevk](https://github.com/usbarmory/tamago/tree/master/board/nxp/mx6ullevk)
 * Raspberry Pi: [pi](https://github.com/usbarmory/tamago/tree/master/board/raspberrypi)
 * SiFive Unleashed: [sifive_u](https://github.com/usbarmory/tamago/tree/master/board/qemu/sifive_u)
+* microVM: [microvm](https://github.com/usbarmory/tamago/tree/master/board/qemu/microvm)
 
-## SoC support packages
+## Processor support packages
 
 * NXP i.MX6UL: [imx6ul](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx6ul)
 * BCM2835: [bcm2835](https://github.com/usbarmory/tamago/tree/master/soc/bcm2835)
 * SiFive FU540: [fu540](https://github.com/usbarmory/tamago/tree/master/soc/sifive/fu540)
+* AMD/Intel 64-bit: [amd64](https://github.com/usbarmory/tamago/tree/master/amd64)
 
 ## Applications
 
@@ -32,3 +34,4 @@
 * [imx-usbserial](https://github.com/usbarmory/imx-usbserial)
 * [imx-usbnet](https://github.com/usbarmory/imx-usbnet)
 * [imx-enet](https://github.com/usbarmory/imx-enet)
+* [virtio-net](https://github.com/usbarmory/virtio-net)
