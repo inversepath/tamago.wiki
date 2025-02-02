@@ -10,7 +10,8 @@
 * MCIMX6ULL-EVK: [mx6ullevk](https://github.com/usbarmory/tamago/tree/master/board/nxp/mx6ullevk)
 * Raspberry Pi: [pi](https://github.com/usbarmory/tamago/tree/master/board/raspberrypi)
 * SiFive Unleashed: [sifive_u](https://github.com/usbarmory/tamago/tree/master/board/qemu/sifive_u)
-* microVM: [microvm](https://github.com/usbarmory/tamago/tree/master/board/qemu/microvm)
+* QEMU microvm: [qemu/microvm](https://github.com/usbarmory/tamago/tree/master/board/qemu/microvm)
+* Firecracker microvm: [firecracker/microvm](https://github.com/usbarmory/tamago/tree/master/board/firecracker/microvm)
 
 ## Processor support packages
 

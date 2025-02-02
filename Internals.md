@@ -157,29 +157,45 @@ operation on it and allow its use for DMA transfers with hardware peripherals.
 Board packages and applications are free to
 [override](https://github.com/usbarmory/tamago/blob/master/board/usbarmory/mk2/mem.go)
 `ramStart` and `ramSize` as well as
-[re-initialize](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/init.go#L76)
+[re-initialize](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/init.go#L86)
 DMA buffers if more space is required.
+
+### Interrupts (AMD64)
+
+On AMD/Intel 64-bit architecture interrupts are supported with the following helpers:
+
+* Package [apic](https://pkg.go.dev/github.com/usbarmory/tamago/soc/intel/apic),
+  provides a driver for Intel Local (LAPIC) and I/O (IOAPIC) Advanced Programmable Interrupt Controllers.
+
+* Function [ServiceInterrupts](https://pkg.go.dev/github.com/usbarmory/tamago/amd64#ServiceInterrupts),
+  which allows registration of a goroutine as IRQ handler.
+
+The following projects provide an example use of such helpers:
+
+* VirtIO networking interrupt
+  [handling](https://github.com/usbarmory/tamago-example/blob/master/network/virtio.go) in
+  [tamago-example](https://github.com/usbarmory/tamago-example).
 
 ### Interrupts (ARM)
 
 On the ARM architecture interrupts are supported with the following helpers:
 
 * Package [gic](https://pkg.go.dev/github.com/usbarmory/tamago/arm/gic),
-  which provides a driver for the ARM Generic Interrupt Controller.
+  provides a driver for the ARM Generic Interrupt Controller.
 
 * Function [ServiceInterrupts](https://pkg.go.dev/github.com/usbarmory/tamago/arm#ServiceInterrupts),
-  which allows registration of a gorouting as IRQ handler.
+  allows registration of a goroutine as IRQ handler.
 
 * Peripheral drivers functions to enable specific controller IRQs as needed,
   such as NXP [ENET](https://pkg.go.dev/github.com/usbarmory/tamago/soc/nxp/enet#ENET.EnableInterrupt) Ethernet driver.
 
 The following projects provide an example use of such helpers:
 
-* [Ethernet](https://github.com/usbarmory/tamago-example/blob/master/network/imx-enet.go#L83-L87) and
-  [USB](https://github.com/usbarmory/tamago-example/blob/master/network/imx-usbnet.go#L77-L82) interrupt
-  [handling](https://github.com/usbarmory/tamago-example/blob/master/network/irq.go#L23) in
+* [Ethernet](https://github.com/usbarmory/tamago-example/blob/master/network/imx-enet.go) and
+  [USB](https://github.com/usbarmory/tamago-example/blob/master/network/imx-usbnet.go) interrupt
+  [handling](https://github.com/usbarmory/tamago-example/blob/master/network/imx.go) in
   [tamago-example](https://github.com/usbarmory/tamago-example).
 
-* TrustZone Watchdog [enabling](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/tz.go#L146-L155),
-  and [servicing](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/handler.go#L64-L77)
+* TrustZone Watchdog [enabling](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/tz.go),
+  and [servicing](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/handler.go)
   in [GoTEE-example](https://github.com/usbarmory/GoTEE-example).
