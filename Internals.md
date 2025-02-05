@@ -162,7 +162,7 @@ DMA buffers if more space is required.
 
 ## Interrupts
 
-The handling of[interrupts](https://en.wikipedia.org/wiki/Interrupt) is
+The handling of [interrupts](https://en.wikipedia.org/wiki/Interrupt) is
 achieved by `GOOS=tamago` specific `runtime.WakeG` which implements a pure Go
 assembly procedure to wake a sleeping goroutine.
 
@@ -173,7 +173,7 @@ routine (ISR) vector.
 
 This enables the following pattern to implement ISRs:
 
-```
+```go
 func ServiceInterrupts(isr func(id int)) {
 	irqHandlerG, _ = runtime.GetG()
 
