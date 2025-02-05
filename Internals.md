@@ -160,6 +160,39 @@ Board packages and applications are free to
 [re-initialize](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/init.go#L86)
 DMA buffers if more space is required.
 
+## Interrupts
+
+The handling of[interrupts](https://en.wikipedia.org/wiki/Interrupt) is
+achieved by `GOOS=tamago` specific `runtime.WakeG` which implements a pure Go
+assembly procedure to wake a sleeping goroutine.
+
+In combination with `runtime.GetG`, which obtains the current goroutine
+pointer, this allows to park an arbitrary goroutine and asynchronously wake it
+from an execution context outside the Go runtime, such as an interrupt service
+routine (ISR) vector.
+
+This enables the following pattern to implement ISRs:
+
+```
+func ServiceInterrupts(isr func(id int)) {
+	irqHandlerG, _ = runtime.GetG()
+
+	// irqHandlerG gets registered to be woken up by runtime.WakeG with
+	// architecture specific code, see tamago/{amd64|arm}/irq.{go|s}
+
+	for {
+		// re-enable interrupts after we get parked
+		go irq_enable()
+
+		// sleep indefinitely until woken up by runtime.WakeG
+		time.Sleep(math.MaxInt64)
+
+		// handle interrupts
+		isr(id)
+	}
+}
+```
+
 ### Interrupts (AMD64)
 
 On AMD/Intel 64-bit architecture interrupts are supported with the following helpers:
