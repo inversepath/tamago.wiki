@@ -76,13 +76,59 @@ architectures runs under Linux natively or using
 [qemu-system-riscv64](https://www.qemu.org/docs/master/system/target-riscv.html) via
 [binfmt_misc](https://docs.kernel.org/admin-guide/binfmt-misc.html) respectively.
 
+### Default memory layout (AMD64)
+
+```
+  +----------------------------------+ 0x00000000
+  |                                  |
+  |                                  |
+  +----------------------------------+ 0x00009000
+  |                                  |
+  |        PAGE TABLES (16 kB)       |
+  |                                  |
+  +----------------------------------+ 0x0000d000
+  |                                  |
+  |             UNUSED               |
+  |                                  |
+  +----------------------------------+ runtime.ramStart + 0x10000 (64 kB)
+  |                                  |
+  | .text                            |
+  |                                  |
+  | .noptrdata                       |
+  |                Go application    |
+  | .data                            |
+  |                                  |
+  | .bss                             |
+  |                                  |
+  | .noptrbss                        |
+  |                                  |
+  +----------------------------------+
+  |                                  |
+  |              HEAP                |
+  |                                  |
+  +----------------------------------+ runtime.g0.stack.lo (runtime.go.stack.hi - 0x10000)
+  |                                  |
+  |             STACK                |
+  |                                  |
+  +----------------------------------+ runtime.go.stack.hi (runtime.ramStart + runtime.ramSize - runtime.ramStackOffset)
+  |                                  |
+  |             UNUSED               |
+  |                                  |
+  +----------------------------------+ runtime.ramStart + runtime.ramSize
+  |                                  |
+  |             UNUSED               |
+  |                                  |
+  +----------------------------------+ 0xc0000000
+  |                                  |
+  |           UNCACHEABLE            |
+  |                                  |
+  +----------------------------------+ 0xffffffff
+```
+
 ### Default memory layout (ARM)
 
 ```
-  +----------------------------------+ 0000 0000
-  |                                  |
-  |                                  |
-  |                                  |
+  +----------------------------------+ 0x00000000
   |                                  |
   |                                  |
   +----------------------------------+ runtime.ramStart (default for runtime.vecTableStart)
@@ -115,19 +161,11 @@ architectures runs under Linux natively or using
   |                                  |
   +----------------------------------+
   |                                  |
-  |                                  |
-  |                                  |
-  |                                  |
   |              HEAP                |
-  |                                  |
-  |                                  |
-  |                                  |
   |                                  |
   +----------------------------------+ runtime.g0.stack.lo (runtime.go.stack.hi - 0x10000)
   |                                  |
-  |                                  |
-  |           STACK (64 kB)          |
-  |                                  |
+  |             STACK                |
   |                                  |
   +----------------------------------+ runtime.go.stack.hi (runtime.ramStart + runtime.ramSize - runtime.ramStackOffset)
   |                                  |
@@ -136,15 +174,16 @@ architectures runs under Linux natively or using
   +----------------------------------+ runtime.ramStart + runtime.ramSize
   |                                  |
   |                                  |
-  +----------------------------------+ FFFF FFFF
+  +----------------------------------+ 0xffffffff
 ```
 
-Additionally the [imx6ul](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx6ul)
-package uses the 128KB On-Chip RAM (also known as iRAM) for
-[DMA transfers](https://github.com/usbarmory/tamago/blob/master/dma/dma.go).
+### Direct memory access (DMA)
 
-The Go runtime is not direcly aware of this memory area, to prevent any GC
-operation on it and allow its use for DMA transfers with hardware peripherals.
+The [dma](https://pkg.go.dev/github.com/usbarmory/tamago/dma) provides
+primitives for direct memory allocation.
+
+Such DMA areas can be defined outside Go runtime, to prevent any GC operation
+on it and allow its use for transfers with hardware peripherals.
 
 ```
   +----------------------------------+ mem.dmaStart
@@ -153,6 +192,10 @@ operation on it and allow its use for DMA transfers with hardware peripherals.
   |                                  |
   +----------------------------------+ mem.dmaStart + mem.dmaSize
 ```
+
+As an example the [imx6ul](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx6ul)
+package uses the 128KB On-Chip RAM (also known as iRAM) for
+[DMA transfers](https://github.com/usbarmory/tamago/blob/master/dma/dma.go).
 
 Board packages and applications are free to
 [override](https://github.com/usbarmory/tamago/blob/master/board/usbarmory/mk2/mem.go)
