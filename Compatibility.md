@@ -10,10 +10,10 @@ Distribution tests are executed by mocking the required runtime support,
 implemented with bare metal drivers under `GOOS=tamago,` with a bridge to
 standard Linux system calls.
 
-The [testing environment](https://github.com/usbarmory/tamago-go/blob/tamago1.23.4/src/testing/testing_tamago.go) for
-[AMD64](https://github.com/usbarmory/tamago-go/blob/tamago1.23.4/src/testing/testing_tamago_amd64.s),
-[ARM](https://github.com/usbarmory/tamago-go/blob/tamago1.23.4/src/testing/testing_tamago_arm.s) and
-[RISCV64](https://github.com/usbarmory/tamago-go/blob/tamago1.23.4/src/testing/testing_tamago_riscv64.s)
+The [testing environment](https://github.com/usbarmory/tamago-go/blob/tamago1.24.0/src/testing/testing_tamago.go) for
+[AMD64](https://github.com/usbarmory/tamago-go/blob/tamago1.24.0/src/testing/testing_tamago_amd64.s),
+[ARM](https://github.com/usbarmory/tamago-go/blob/tamago1.24.0/src/testing/testing_tamago_arm.s) and
+[RISCV64](https://github.com/usbarmory/tamago-go/blob/tamago1.24.0/src/testing/testing_tamago_riscv64.s)
 architectures runs under Linux natively or using
 [qemu-system-x86_64](https://www.qemu.org/docs/master/system/target-i386.html),
 [qemu-system-arm](https://www.qemu.org/docs/master/system/target-arm.html) and
