@@ -30,7 +30,7 @@ to ease maintainability and potential upstream acceptance.
 
 ### Go runtime changes
 
-* Board support packages are required to define the following functions to support the runtime:
+* Board support packages (or [applications](https://github.com/usbarmory/tamago?tab=readme-ov-file#build-tags)) are required to define the following functions to support the runtime:
 
   * [cpuinit](https://github.com/usbarmory/tamago/blob/master/arm/init.s): pre-runtime CPU initialization
   * [runtime.hwinit](https://github.com/usbarmory/tamago/blob/master/board/nxp/mx6ullevk/mx6ullevk.go): early runtime hardware initialization
@@ -197,11 +197,8 @@ As an example the [imx6ul](https://github.com/usbarmory/tamago/tree/master/soc/n
 package uses the 128KB On-Chip RAM (also known as iRAM) for
 [DMA transfers](https://github.com/usbarmory/tamago/blob/master/dma/dma.go).
 
-Board packages and applications are free to
-[override](https://github.com/usbarmory/tamago/blob/master/board/usbarmory/mk2/mem.go)
-`ramStart` and `ramSize` as well as
-[re-initialize](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/init.go)
-DMA buffers if more space is required.
+Board packages and applications are free [re-initialize DMA buffers](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/init.go)
+if more, or alternate, space is required.
 
 ## Interrupts
 
