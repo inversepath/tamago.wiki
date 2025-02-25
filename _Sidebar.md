@@ -12,6 +12,7 @@
 * SiFive Unleashed: [sifive_u](https://github.com/usbarmory/tamago/tree/master/board/qemu/sifive_u)
 * QEMU microvm: [qemu/microvm](https://github.com/usbarmory/tamago/tree/master/board/qemu/microvm)
 * Firecracker microvm: [firecracker/microvm](https://github.com/usbarmory/tamago/tree/master/board/firecracker/microvm)
+* UEFI: [efi](https://github.com/usbarmory/go-boot/tree/master/efi)
 
 ## Processor support packages
 
@@ -22,6 +23,7 @@
 
 ## Applications
 
+* [go-boot](https://github.com/usbarmory/go-boot)
 * [GoKey](https://github.com/usbarmory/GoKey)
 * [GoTEE](https://github.com/usbarmory/GoTEE)
 * [ArmoredWitness](https://github.com/transparency-dev/armored-witness)

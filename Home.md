@@ -86,10 +86,14 @@ The following table summarizes currently supported RISC-V SoCs and boards
 Supported AMD64 targets
 =======================
 
-| CPU              | Board                                                                     | CPU package                                                    | Board package                                                                                    |
+The following table summarizes currently supported x86-64 targets
+(`GOOS=tamago GOARCH=amd64`).
+
+| CPU              | Platform                                                                  | CPU package                                                    | Platform package                                                                                 |
 |------------------|---------------------------------------------------------------------------|----------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
 | AMD/Intel 64-bit | [QEMU microvm](https://www.qemu.org/docs/master/system/i386/microvm.html) | [amd64](https://github.com/usbarmory/tamago/tree/master/amd64) | [qemu/microvm](https://github.com/usbarmory/tamago/tree/master/board/qemu/microvm)               |
 | AMD/Intel 64-bit | [Firecracker microvm](https://firecracker-microvm.github.io)              | [amd64](https://github.com/usbarmory/tamago/tree/master/amd64) | [firecracker/microvm](https://github.com/usbarmory/tamago/tree/master/board/firecracker/microvm) |
+| AMD/Intel 64-bit | [UEFI](https://uefi.org/)                                                 | [amd64](https://github.com/usbarmory/tamago/tree/master/amd64) | [efi](https://github.com/usbarmory/GoBoot/tree/master/efi)                                       |
 
 Userspace targets
 =================
@@ -181,12 +185,13 @@ cd tamago-example && make qemu
 Applications using TamaGo
 =========================
 
+* [go-boot](https://github.com/usbarmory/go-boot) - the bare metal Go UEFI bootloader
 * [GoKey](https://github.com/usbarmory/GoKey) - the bare metal Go smartcard
 * [GoTEE](https://github.com/usbarmory/GoTEE) - Go Trusted Execution Environment
 * [ArmoredWitness](https://github.com/transparency-dev/armored-witness) - cross-ecosystem witness network
 * [armory-drive](https://github.com/usbarmory/armory-drive) - USB encrypted drive
 * [armory-ums](https://github.com/usbarmory/armory-ums) - USB Mass Storage firmware
-* [armory-boot](https://github.com/usbarmory/armory-boot) - primary bootloader
+* [armory-boot](https://github.com/usbarmory/armory-boot) - USB armory bootloader
 * [tamago-example](https://github.com/usbarmory/tamago-example) - TamaGo example application
 
 External drivers using TamaGo

@@ -71,6 +71,7 @@ Go own libraries, on the NXP DCP/CAAM hardware cryptographic accelerators.
 
 The following applications provide some examples:
 
+  * [go-boot](https://github.com/usbarmory/go-boot) - UEFI bootloader
   * [GoKey](https://github.com/usbarmory/GoKey) - OpenPGP/U2F/age smartcard
   * [GoTEE](https://github.com/usbarmory/GoTEE) - Trusted Execution Environment w/ TrustZone
   * [ArmoredWitness](https://github.com/transparency-dev/armored-witness) - cross-ecosystem witness network
@@ -182,7 +183,7 @@ The TinyGo FAQ has an excellent
 
 ## Are there plans to get TamaGo merged upstream?
 
-The TamaGo modifications as clean and isolated as possible to allow easy upstream merging, despite this the Go core team declined our proposals for official inclusion ([#37503](https://github.com/golang/go/issues/37503),  [#46802](https://github.com/golang/go/issues/46802)).
+The TamaGo modifications as clean and isolated as possible to allow easy upstream merging, despite this the Go core team declined our proposals for official inclusion ([#37503](https://github.com/golang/go/issues/37503), [#46802](https://github.com/golang/go/issues/46802)).
 
 For now TamaGo patches against the standard Go distribution remain maintained as an out-of-tree port, with our commitment to consistently keep them up to date.
 
