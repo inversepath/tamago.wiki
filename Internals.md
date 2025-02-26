@@ -81,6 +81,7 @@ architectures runs under Linux natively or using
 ```
   +----------------------------------+ 0x00000000
   |                                  |
+  |             UNUSED               |
   |                                  |
   +----------------------------------+ 0x00009000
   |                                  |
@@ -130,6 +131,11 @@ architectures runs under Linux natively or using
 ```
   +----------------------------------+ 0x00000000
   |                                  |
+  |            ZERO PAGE             |
+  |                                  |
+  +----------------------------------+ 0x00001000
+  |                                  |
+  |             UNUSED               |
   |                                  |
   +----------------------------------+ runtime.ramStart (default for runtime.vecTableStart)
   |                                  |
