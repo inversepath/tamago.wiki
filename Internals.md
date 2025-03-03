@@ -79,9 +79,9 @@ architectures runs under Linux natively or using
 ### Default memory layout (AMD64)
 
 ```
-  +----------------------------------+ 0x00000000
+  +----------------------------------+ 0x00000000 (zero page start)
   |                                  |
-  |            ZERO PAGE             |
+  |           INACCESSIBLE           |
   |                                  |
   +----------------------------------+ 0x00009000
   |                                  |
@@ -89,9 +89,9 @@ architectures runs under Linux natively or using
   |                                  |
   +----------------------------------+ 0x0000d000
   |                                  |
-  |            ZERO PAGE             |
+  |           INACCESSIBLE           |
   |                                  |
-  +----------------------------------+ 0x00200000
+  +----------------------------------+ 0x00200000 (zero page end)
   |                                  |
   |             UNUSED               |
   |                                  |
@@ -133,11 +133,11 @@ architectures runs under Linux natively or using
 ### Default memory layout (ARM)
 
 ```
-  +----------------------------------+ 0x00000000
+  +----------------------------------+ 0x00000000 (zero page start)
   |                                  |
-  |            ZERO PAGE             |
+  |           INACCESSIBLE           |
   |                                  |
-  +----------------------------------+ 0x00001000
+  +----------------------------------+ 0x00001000 (zero page end)
   |                                  |
   |             UNUSED               |
   |                                  |
