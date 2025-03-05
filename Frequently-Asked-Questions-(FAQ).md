@@ -71,7 +71,7 @@ Go own libraries, on the NXP DCP/CAAM hardware cryptographic accelerators.
 
 The following applications provide some examples:
 
-  * [go-boot](https://github.com/usbarmory/go-boot) - UEFI bootloader
+  * [go-boot](https://github.com/usbarmory/go-boot) - UEFI boot manager
   * [GoKey](https://github.com/usbarmory/GoKey) - OpenPGP/U2F/age smartcard
   * [GoTEE](https://github.com/usbarmory/GoTEE) - Trusted Execution Environment w/ TrustZone
   * [ArmoredWitness](https://github.com/transparency-dev/armored-witness) - cross-ecosystem witness network
