@@ -4,8 +4,9 @@
 * [Compatibility](https://github.com/usbarmory/tamago/wiki/Compatibility)
 * [FAQ](https://github.com/usbarmory/tamago/wiki/Frequently-Asked-Questions-(FAQ))
 
-## Board support packages
+## Platform support packages
 
+* Cloud Hypervisor: [cloud_hypervisor/vm](https://github.com/usbarmory/tamago/tree/master/board/cloud_hypervisor/vm)
 * QEMU microvm: [qemu/microvm](https://github.com/usbarmory/tamago/tree/master/board/qemu/microvm)
 * Firecracker microvm: [firecracker/microvm](https://github.com/usbarmory/tamago/tree/master/board/firecracker/microvm)
 * UEFI: [uefi/x64](https://github.com/usbarmory/go-boot/tree/main/uefi/x64)

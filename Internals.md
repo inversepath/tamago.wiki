@@ -127,7 +127,7 @@ architectures runs under Linux natively or using
   |                                  |
   |           UNCACHEABLE            |
   |                                  |
-  +----------------------------------+ 0xffffffff
+  +----------------------------------+ 0x17fffffff
 ```
 
 ### Default memory layout (ARM)
