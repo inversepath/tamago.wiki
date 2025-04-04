@@ -247,11 +247,14 @@ func ServiceInterrupts(isr func(id int)) {
 
 On AMD/Intel 64-bit architecture interrupts are supported with the following helpers:
 
-* Package [apic](https://pkg.go.dev/github.com/usbarmory/tamago/soc/intel/apic),
+* Package [apic](https://pkg.go.dev/github.com/usbarmory/tamago/soc/intel/apic)
   provides a driver for Intel Local (LAPIC) and I/O (IOAPIC) Advanced Programmable Interrupt Controllers.
 
-* Function [ServiceInterrupts](https://pkg.go.dev/github.com/usbarmory/tamago/amd64#ServiceInterrupts),
-  which allows registration of a goroutine as IRQ handler.
+* Package [pci](https://pkg.go.dev/github.com/usbarmory/tamago/soc/intel/pci)
+  provides support for [MSI-X](https://en.wikipedia.org/wiki/Message_Signaled_Interrupts).
+
+* Function [ServiceInterrupts](https://pkg.go.dev/github.com/usbarmory/tamago/amd64#ServiceInterrupts)
+  allows registration of a goroutine as IRQ handler.
 
 The following projects provide an example use of such helpers:
 
