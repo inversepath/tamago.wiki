@@ -76,7 +76,7 @@ architectures runs under Linux natively or using
 [qemu-system-riscv64](https://www.qemu.org/docs/master/system/target-riscv.html) via
 [binfmt_misc](https://docs.kernel.org/admin-guide/binfmt-misc.html) respectively.
 
-* To support [interrupt * handling](https://github.com/usbarmory/tamago/wiki/Internals#interrupts)
+* To support [interrupt handling](https://github.com/usbarmory/tamago/wiki/Internals#interrupts)
 sleeping for `math.MaxInt64` (e.g. the maximum allowed sleep duration in
 nanoseconds), without any other runtime activity ongoing or scheduled in the
 future, halts the processor until an interrupt is received.
