@@ -39,6 +39,12 @@ to ease maintainability and potential upstream acceptance.
   * [runtime.nanotime1](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/timer.go): system time in nanoseconds
   * [runtime.ramStart](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/mem.go), [runtime.ramSize](https://github.com/usbarmory/tamago/blob/master/board/usbarmory/mk2/mem.go) and [runtime.ramStackOffset](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/init.go): RAM layout
 
+* Board support packages or applications can optionally define the following:
+
+  * [runtime.Bloc](https://github.com/usbarmory/tamago/blob/master/user/linux/runtime.go): heap memory start address override
+  * [runtime.Exit](https://github.com/usbarmory/tamago/blob/development/amd64/amd64.go): runtime termination
+  * [runtime.Idle](https://github.com/usbarmory/tamago/blob/development/amd64/amd64.go): CPU idle time management
+
 * The [memory allocation](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/mem_tamago.go)
 is identical to [plan9](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/mem_plan9.go)
 with the exception of the [brk](https://9p.io/magic/man2html/2/brk) call which is not required.
@@ -75,11 +81,6 @@ architectures runs under Linux natively or using
 [qemu-system-arm](https://www.qemu.org/docs/master/system/target-arm.html) and
 [qemu-system-riscv64](https://www.qemu.org/docs/master/system/target-riscv.html) via
 [binfmt_misc](https://docs.kernel.org/admin-guide/binfmt-misc.html) respectively.
-
-* To support [interrupt handling](https://github.com/usbarmory/tamago/wiki/Internals#interrupts),
-sleeping for `math.MaxInt64` (e.g. the maximum allowed sleep duration in
-nanoseconds), without any other runtime activity ongoing or scheduled in the
-future, halts the processor until an interrupt is received.
 
 ### Default memory layout (AMD64)
 
@@ -252,6 +253,12 @@ To reduce power consumption when the CPU is idle, if the runtime detects that
 the indefinite sleep is the only ongoing, or activity scheduled in the future,
 the processor is halted until an interrupt is received.
 
+To reduce power consumption when the CPU is idle, tamago
+[amd64](https://github.com/usbarmory/tamago/blob/development/amd64/amd64.go)
+and [arm](https://github.com/usbarmory/tamago/blob/development/arm/arm.go)
+packages use the optional `runtime.Idle` function to halt the processor until
+an interrupt is received when no runtime activity is scheduled in the future.
+
 ### Interrupts (AMD64)
 
 On AMD/Intel 64-bit architecture interrupts are supported with the following helpers:
@@ -281,6 +288,9 @@ On the ARM architecture interrupts are supported with the following helpers:
 * Function [ServiceInterrupts](https://pkg.go.dev/github.com/usbarmory/tamago/arm#ServiceInterrupts),
   allows registration of a goroutine as IRQ handler.
 
+* Function [SetAlarm](https://pkg.go.dev/github.com/usbarmory/tamago/arm#CPU.SetAlarm),
+  allows registration of a physical countdown timer to raise an interrupt at a specific time.
+
 * Peripheral drivers functions to enable specific controller IRQs as needed,
   such as NXP [ENET](https://pkg.go.dev/github.com/usbarmory/tamago/soc/nxp/enet#ENET.EnableInterrupt) Ethernet driver.
 
@@ -294,3 +304,6 @@ The following projects provide an example use of such helpers:
 * TrustZone Watchdog [enabling](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/tz.go),
   and [servicing](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/handler.go)
   in [GoTEE-example](https://github.com/usbarmory/GoTEE-example).
+
+* The [tamago-example](https://github.com/usbarmory/tamago-example/blob/development/network/imx.go)
+  interrupt handler for ARM halts the processor at any given idle period.
