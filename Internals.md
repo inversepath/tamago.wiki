@@ -249,10 +249,6 @@ func ServiceInterrupts(isr func(id int)) {
 }
 ```
 
-To reduce power consumption when the CPU is idle, if the runtime detects that
-the indefinite sleep is the only ongoing, or activity scheduled in the future,
-the processor is halted until an interrupt is received.
-
 To reduce power consumption when the CPU is idle, tamago
 [amd64](https://github.com/usbarmory/tamago/blob/development/amd64/amd64.go)
 and [arm](https://github.com/usbarmory/tamago/blob/development/arm/arm.go)
