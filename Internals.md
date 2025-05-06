@@ -77,10 +77,9 @@ see [imx-enet](https://github.com/usbarmory/imx-enet) or [virtio-net](https://gi
 [ARM](https://github.com/usbarmory/tamago-go/blob/latest/src/testing/testing_tamago_arm.s) and
 [RISCV64](https://github.com/usbarmory/tamago-go/blob/latest/src/testing/testing_tamago_riscv64.s)
 architectures runs under Linux natively or using
-[qemu-system-x86_64](https://www.qemu.org/docs/master/system/target-i386.html),
-[qemu-system-arm](https://www.qemu.org/docs/master/system/target-arm.html) and
-[qemu-system-riscv64](https://www.qemu.org/docs/master/system/target-riscv.html) via
-[binfmt_misc](https://docs.kernel.org/admin-guide/binfmt-misc.html) respectively.
+[qemu-user-static](https://www.qemu.org/docs/master/user/main.html)
+via
+[binfmt_misc](https://docs.kernel.org/admin-guide/binfmt-misc.html).
 
 ### Default memory layout (AMD64)
 

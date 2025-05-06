@@ -15,10 +15,9 @@ The [testing environment](https://github.com/usbarmory/tamago-go/blob/tamago1.24
 [ARM](https://github.com/usbarmory/tamago-go/blob/tamago1.24.0/src/testing/testing_tamago_arm.s) and
 [RISCV64](https://github.com/usbarmory/tamago-go/blob/tamago1.24.0/src/testing/testing_tamago_riscv64.s)
 architectures runs under Linux natively or using
-[qemu-system-x86_64](https://www.qemu.org/docs/master/system/target-i386.html),
-[qemu-system-arm](https://www.qemu.org/docs/master/system/target-arm.html) and
-[qemu-system-riscv64](https://www.qemu.org/docs/master/system/target-riscv.html) via
-[binfmt_misc](https://docs.kernel.org/admin-guide/binfmt-misc.html) respectively.
+[qemu-user-static](https://www.qemu.org/docs/master/user/main.html)
+via
+[binfmt_misc](https://docs.kernel.org/admin-guide/binfmt-misc.html).
 
 The following test runs can be executed within a built [TamaGo
 compiler](https://github.com/usbarmory/tamago-go) on a natively supported architecture or cross-compiling with the relevant `GOARCH` override.
