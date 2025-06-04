@@ -216,4 +216,4 @@ Start developing drivers and send pull requests!
 
 Of course!
 
-This is precisely what we do at [WithSecure Foundry](https://foundry.withsecure.com)
+Please email us at usbarmory@inversepath.com.
