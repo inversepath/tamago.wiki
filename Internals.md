@@ -14,9 +14,7 @@
 ### Go language and library support
 
 The `GOOS=tamago` target maintains full language and standard library support,
-see the following page for all compatibility notes:
-
-* [Compatibility](https://github.com/usbarmory/tamago/wiki/Compatibility)
+see [Compatibility](https://github.com/usbarmory/tamago/wiki/Compatibility).
 
 ### Go runtime API for `GOOS=tamago`
 
