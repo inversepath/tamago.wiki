@@ -258,7 +258,8 @@ an interrupt is received when no runtime activity is scheduled in the future.
 
 On AMD/Intel 64-bit architecture interrupts are supported with the following helpers:
 
-* Package [apic](https://pkg.go.dev/github.com/usbarmory/tamago/soc/intel/apic)
+* Packages [lapic](https://pkg.go.dev/github.com/usbarmory/tamago/amd64/lapic) and
+  [ioapic](https://pkg.go.dev/github.com/usbarmory/tamago/soc/intel/ioapic)
   provides a driver for Intel Local (LAPIC) and I/O (IOAPIC) Advanced Programmable Interrupt Controllers.
 
 * Package [pci](https://pkg.go.dev/github.com/usbarmory/tamago/soc/intel/pci)
