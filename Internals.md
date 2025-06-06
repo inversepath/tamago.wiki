@@ -42,8 +42,8 @@ to ease maintainability and potential upstream acceptance.
 * Board support packages or applications can optionally define the following:
 
   * [runtime.Bloc](https://github.com/usbarmory/tamago/blob/master/user/linux/runtime.go): heap memory start address override
-  * [runtime.Exit](https://github.com/usbarmory/tamago/blob/development/amd64/amd64.go): runtime termination
-  * [runtime.Idle](https://github.com/usbarmory/tamago/blob/development/amd64/amd64.go): CPU idle time management
+  * [runtime.Exit](https://github.com/usbarmory/tamago/blob/master/amd64/amd64.go): runtime termination
+  * [runtime.Idle](https://github.com/usbarmory/tamago/blob/master/amd64/amd64.go): CPU idle time management
 
 * The [memory allocation](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/mem_tamago.go)
 is identical to [plan9](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/mem_plan9.go)
@@ -249,8 +249,8 @@ func ServiceInterrupts(isr func(id int)) {
 ```
 
 To reduce power consumption when the CPU is idle, tamago
-[amd64](https://github.com/usbarmory/tamago/blob/development/amd64/amd64.go)
-and [arm](https://github.com/usbarmory/tamago/blob/development/arm/arm.go)
+[amd64](https://github.com/usbarmory/tamago/blob/master/amd64/amd64.go)
+and [arm](https://github.com/usbarmory/tamago/blob/master/arm/arm.go)
 packages use the optional `runtime.Idle` function to halt the processor until
 an interrupt is received when no runtime activity is scheduled in the future.
 
@@ -301,5 +301,5 @@ The following projects provide an example use of such helpers:
   and [servicing](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/handler.go)
   in [GoTEE-example](https://github.com/usbarmory/GoTEE-example).
 
-* The [tamago-example](https://github.com/usbarmory/tamago-example/blob/development/network/imx.go)
+* The [tamago-example](https://github.com/usbarmory/tamago-example/blob/master/network/imx.go)
   interrupt handler for ARM halts the processor at any given idle period.
