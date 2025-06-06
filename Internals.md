@@ -18,6 +18,8 @@ see [Compatibility](https://github.com/usbarmory/tamago/wiki/Compatibility).
 
 ### Go runtime API for `GOOS=tamago`
 
+[![Go Reference](https://pkg.go.dev/badge/github.com/usbarmory/tamago/doc/doc.svg)](https://pkg.go.dev/github.com/usbarmory/tamago/doc)
+
 Board support packages or applications are required to define specific
 functions to support the runtime, additional functions/variables can be
 optionally set for more fine grained control over the runtime context.
