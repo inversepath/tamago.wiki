@@ -18,32 +18,28 @@ see the following page for all compatibility notes:
 
 * [Compatibility](https://github.com/usbarmory/tamago/wiki/Compatibility)
 
+### Go runtime API for `GOOS=tamago`
+
+Board support packages or applications are required to define specific
+functions to support the runtime, additional functions/variables can be
+optionally set for more fine grained control over the runtime context.
+
+The API is described in package
+[tamago/doc](https://pkg.go.dev/github.com/usbarmory/tamago/doc).
+
 ### Go distribution changes
 
 * TamaGo modifications to the original Go distribution are
 [minimal](https://github.com/golang/go/compare/go1.24.0..usbarmory:tamago1.24.0)
 to ease maintainability and potential upstream acceptance.
 
-* TamaGo support is implemented with a clean separation from other OSes, all
-  modifications are conditional to compilation option `GOOS=tamago` and do not
-  affect other architectures.
+TamaGo support is implemented with a clean separation from other OSes, all
+modifications are conditional to compilation option `GOOS=tamago` and do not
+affect other architectures.
 
 ### Go runtime changes
 
-* Board support packages (or [applications](https://github.com/usbarmory/tamago?tab=readme-ov-file#build-tags)) are required to define the following functions to support the runtime:
-
-  * [cpuinit](https://github.com/usbarmory/tamago/blob/master/arm/init.s): pre-runtime CPU initialization
-  * [runtime.hwinit](https://github.com/usbarmory/tamago/blob/master/board/nxp/mx6ullevk/mx6ullevk.go): early runtime hardware initialization
-  * [runtime.printk](https://github.com/usbarmory/tamago/blob/master/board/nxp/mx6ullevk/console.go): standard output (e.g. serial console)
-  * [runtime.initRNG](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx6ul/rng.go) and [runtime.getRandomData](https://github.com/usbarmory/tamago/tree/master/internal/rng/rng.go): random number generation initialization and retrieval
-  * [runtime.nanotime1](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/timer.go): system time in nanoseconds
-  * [runtime.ramStart](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/mem.go), [runtime.ramSize](https://github.com/usbarmory/tamago/blob/master/board/usbarmory/mk2/mem.go) and [runtime.ramStackOffset](https://github.com/usbarmory/tamago/blob/master/soc/nxp/imx6ul/init.go): RAM layout
-
-* Board support packages or applications can optionally define the following:
-
-  * [runtime.Bloc](https://github.com/usbarmory/tamago/blob/master/user/linux/runtime.go): heap memory start address override
-  * [runtime.Exit](https://github.com/usbarmory/tamago/blob/master/amd64/amd64.go): runtime termination
-  * [runtime.Idle](https://github.com/usbarmory/tamago/blob/master/amd64/amd64.go): CPU idle time management
+In addition to the runtime API, the following changes are highlighted:
 
 * The [memory allocation](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/mem_tamago.go)
 is identical to [plan9](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/mem_plan9.go)
