@@ -63,6 +63,9 @@ architectures.
 As expected, performance is identical if not superior on equivalent Go code and
 CPU resources.
 
+There is currently only support for single-threaded operation (e.g.
+GOMAXPROCS=1), SMP on amd64 targets is [being developed](https://github.com/usbarmory/tamago/pull/51).
+
 ## So what can I do with it?
 
 On the [USB armory Mk II](https://github.com/usbarmory/usbarmory/wiki) TamaGo
@@ -108,15 +111,23 @@ extensive re-use of the original Go runtime and packages, entails that
 
 ### Embedded Go
 
-The [Embedded Go](https://github.com/embeddedgo) project is a quite new effort, with a very similar approach to TamaGo but which targets the ARMv7-M/Thumb2 architecture by adding new compiler support for it within the Go runtime.
+The [Embedded Go](https://github.com/embeddedgo) project is a quite new effort,
+with a very similar approach to TamaGo but which targets the ARMv7-M/Thumb2
+architecture by adding new compiler support for it within the Go runtime.
 
-Similarly to TamaGo it adds a specific `GOOS=noos` support but targeting microcontrollers, it supports threading and re-uses less existing Go runtime components than TamaGo.
+Similarly to TamaGo it adds a specific `GOOS=noos` support but targeting
+microcontrollers, it supports threading and re-uses less existing Go runtime
+components than TamaGo.
 
-The need to add a new `GOARCH`, in addition to the new `GOOS` and its threading re-implementation, makes it a somewhat more invasive (but with reasons!) patch than TamaGo other than currently targeting a different class of hardware.
+The need to add a new `GOARCH`, in addition to the new `GOOS` and its threading
+re-implementation, makes it a somewhat more invasive (but with reasons!) patch
+than TamaGo other than currently targeting a different class of hardware.
 
 ### eggos
 
-The [eggos](https://github.com/icexin/eggos) project is a quite new effort, which targets x86 platforms. It re-uses the vanilla compiler by wrapping `GOOS=linux` required syscalls back to Go. It represents a cool novel approach to bare metal Go unikernels on x86.
+The [eggos](https://github.com/icexin/eggos) project targeted x86 platforms,
+re-using the vanilla compiler by wrapping `GOOS=linux` required syscalls back
+to Go.
 
 ### Biscuit
 
