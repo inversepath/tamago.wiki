@@ -45,10 +45,6 @@ In addition to the runtime API, the following changes are highlighted:
 is identical to [plan9](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/mem_plan9.go)
 with the exception of the [brk](https://9p.io/magic/man2html/2/brk) call which is not required.
 
-* There is no support for threads, just like for Go js/wasm support, and
-[locking](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/lock_tamago.go) is identical
-to [js/wasm](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/lock_js.go).
-
 * The only supported, and required, syscall is [write](https://github.com/usbarmory/tamago-go/blob/latest/src/syscall/zsyscall_tamago_arm.go) which allows only stdout and stderr file descriptors.
 
 * The [crypto/rand](https://github.com/usbarmory/tamago-go/blob/latest/src/crypto/rand/rand_tamago.go)

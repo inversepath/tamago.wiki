@@ -60,8 +60,8 @@ architectures.
 
 ## What is the performance compared to Go running under a conventional OS?
 
-As expected, performance is identical if not superior on a single core (for now there is
-no multi-core support in TamaGo).
+As expected, performance is identical if not superior on equivalent Go code and
+CPU resources.
 
 ## So what can I do with it?
 
@@ -110,7 +110,7 @@ extensive re-use of the original Go runtime and packages, entails that
 
 The [Embedded Go](https://github.com/embeddedgo) project is a quite new effort, with a very similar approach to TamaGo but which targets the ARMv7-M/Thumb2 architecture by adding new compiler support for it within the Go runtime.
 
-Similarly to TamaGo it adds a specific `GOOS=noos` support but targeting microcontrollers, it supports threading (which is still not supported in TamaGo) and re-uses less existing Go runtime components than TamaGo.
+Similarly to TamaGo it adds a specific `GOOS=noos` support but targeting microcontrollers, it supports threading and re-uses less existing Go runtime components than TamaGo.
 
 The need to add a new `GOARCH`, in addition to the new `GOOS` and its threading re-implementation, makes it a somewhat more invasive (but with reasons!) patch than TamaGo other than currently targeting a different class of hardware.
 
@@ -149,8 +149,7 @@ modification which aims to achieve a similar goal to TamaGo.
 
 The Go runtime modifications applied by G.E.R.T. are however fairly extensive
 for the required task, Biscuit concepts are adapted to the ARM architecture
-with a rather extensive overhaul of the runtime, also to include multi-threaded
-support which is not initially sought by TamaGo.
+with a rather extensive overhaul of the runtime.
 
 Unlike G.E.R.T, which hijacks the `GOOS=linux` support like Biscuit does,
 TamaGo places strong emphasis on code re-use from existing architectures
