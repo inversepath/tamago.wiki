@@ -58,14 +58,12 @@ ok      crypto/tls      0.218s
 Most applications and libraries are not limited under `GOOS=tamago`, caveats
 are common with existing single-threaded Go behavior:
 
-* There is no thread support ([yet](https://github.com/usbarmory/tamago/pull/51))
-  and GOMAXPROCS is fixed to 1, this also means that Go >= 1.14 asynchronous
-  preemption for Goroutines is not supported (just like js/wasm). Therefore
-  [avoid starving the scheduler](http://www.sarathlakshman.com/2016/06/15/pitfall-of-golang-scheduler).
+* Asynchronous preemption for Goroutines is not supported, for this reason on
+  single-core platforms [scheduler starvation should be avoided](http://www.sarathlakshman.com/2016/06/15/pitfall-of-golang-scheduler).
 
-* Just like Go js/wasm blocking functions which are not executed in a new
-  goroutine, while no other goroutine is running, will cause a deadlock
-  (similar to [this](https://github.com/golang/go/issues/34478) and
+  In such cases, just like Go js/wasm, blocking functions which are not
+  executed in a new goroutine, while no other goroutine is running, will cause
+  a deadlock (similar to [this](https://github.com/golang/go/issues/34478) and
   [this](https://github.com/golang/go/issues/32764)). As long as you never
   sleep in your main function without anything else going on this is quite
   natural to avoid.
