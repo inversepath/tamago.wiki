@@ -235,7 +235,7 @@ func ServiceInterrupts(isr func(id int)) {
 		time.Sleep(math.MaxInt64)
 
 		// handle interrupts
-		isr(id)
+		isr(irq_number())
 	}
 }
 ```
