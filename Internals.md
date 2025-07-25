@@ -150,7 +150,7 @@ via
   |                                  |
   |       EXCEPTION STACK (16 kB)    |
   |                                  |
-  +----------------------------------+ runtime.ramStart + 0xC000 (48 kB)
+  +----------------------------------+ runtime.ramStart + 0xc000 (48 kB)
   |                                  |
   |       L2 PAGE TABLE (16 kB)      |
   |                                  |
