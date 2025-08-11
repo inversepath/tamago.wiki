@@ -55,8 +55,8 @@ ok      crypto/tls      0.218s
 
 ## Go application limitations
 
-Most applications and libraries are not limited under `GOOS=tamago`, caveats
-are common with existing single-threaded Go behavior:
+Most applications and libraries are not limited under `GOOS=tamago`, the
+following caveats apply:
 
 * Asynchronous preemption for Goroutines is not supported, for this reason on
   single-core platforms [scheduler starvation should be avoided](http://www.sarathlakshman.com/2016/06/15/pitfall-of-golang-scheduler).

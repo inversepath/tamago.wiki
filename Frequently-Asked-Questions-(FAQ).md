@@ -63,9 +63,6 @@ architectures.
 As expected, performance is identical if not superior on equivalent Go code and
 CPU resources.
 
-There is currently only support for single-threaded operation (e.g.
-GOMAXPROCS=1), SMP on amd64 targets is [being developed](https://github.com/usbarmory/tamago/pull/51).
-
 ## So what can I do with it?
 
 On the [USB armory Mk II](https://github.com/usbarmory/usbarmory/wiki) TamaGo
@@ -116,8 +113,7 @@ with a very similar approach to TamaGo but which targets the ARMv7-M/Thumb2
 architecture by adding new compiler support for it within the Go runtime.
 
 Similarly to TamaGo it adds a specific `GOOS=noos` support but targeting
-microcontrollers, it supports threading and re-uses less existing Go runtime
-components than TamaGo.
+microcontrollers, it re-uses less existing Go runtime components than TamaGo.
 
 The need to add a new `GOARCH`, in addition to the new `GOOS` and its threading
 re-implementation, makes it a somewhat more invasive (but with reasons!) patch
