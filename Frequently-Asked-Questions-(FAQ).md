@@ -222,4 +222,4 @@ Start developing drivers and send pull requests!
 
 Of course!
 
-Please email us at usbarmory@inversepath.com.
+Please email us at usbarmory@inversepath.com and/or take a look at [Reversec Foundry](https://reversec.com/foundry).
