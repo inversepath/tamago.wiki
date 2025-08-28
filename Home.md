@@ -229,7 +229,7 @@ License
 =======
 
 tamago | https://github.com/usbarmory/tamago  
-Copyright (c) WithSecure Corporation
+Copyright (c) The TamaGo Authors. All Rights Reserved.
 
 This project is distributed under the BSD-style license found in the
 [LICENSE](https://github.com/usbarmory/tamago/blob/master/LICENSE) file.
