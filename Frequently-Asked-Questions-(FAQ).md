@@ -56,7 +56,7 @@ for a few caveats.
 Yes, there is support for interrupts on
 [AMD64](https://github.com/usbarmory/tamago/wiki/Internals#interrupts-amd64) and
 [ARM](https://github.com/usbarmory/tamago/wiki/Internals#interrupts-arm)
-architectures.
+architectures, see [Interrupts](https://github.com/usbarmory/tamago/wiki/Internals#interrupts).
 
 ## What is the performance compared to Go running under a conventional OS?
 
