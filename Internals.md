@@ -252,7 +252,7 @@ More precise power management patterns can take advantage of countdown timers:
 runtime.Idle = func(pollUntil int64) {
 	if pollUntil == 0 {
 		return
-        }
+	}
 
 	cpu.SetAlarm(pollUntil)
 	cpu.WaitInterrupt()
