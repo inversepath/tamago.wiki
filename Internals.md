@@ -246,6 +246,20 @@ and [arm](https://github.com/usbarmory/tamago/blob/master/arm/arm.go)
 packages use the optional `runtime.Idle` function to halt the processor until
 an interrupt is received when no runtime activity is scheduled in the future.
 
+More precise power management patterns can take advantage of countdown timers:
+
+```go
+runtime.Idle = func(pollUntil int64) {
+	if pollUntil == 0 {
+		return
+        }
+
+	cpu.SetAlarm(pollUntil)
+	cpu.WaitInterrupt()
+	cpu.SetAlarm(0)
+	}
+```
+
 ### Interrupts (AMD64)
 
 On AMD/Intel 64-bit architecture interrupts are supported with the following helpers:
@@ -259,6 +273,12 @@ On AMD/Intel 64-bit architecture interrupts are supported with the following hel
 
 * Function [ServiceInterrupts](https://pkg.go.dev/github.com/usbarmory/tamago/amd64#ServiceInterrupts)
   allows registration of a goroutine as IRQ handler.
+
+* Function [SetAlarm](https://pkg.go.dev/github.com/usbarmory/tamago/amd64#CPU.SetAlarm),
+  allows registration of a physical countdown timer to raise an interrupt at a specific time.
+
+* Function [WaitInterrupt](https://pkg.go.dev/github.com/usbarmory/tamago/amd64#CPU.WaitInterrupt)
+  allows explicit wait for an interrupt event.
 
 The following projects provide an example use of such helpers:
 
@@ -278,6 +298,9 @@ On the ARM architecture interrupts are supported with the following helpers:
 
 * Function [SetAlarm](https://pkg.go.dev/github.com/usbarmory/tamago/arm#CPU.SetAlarm),
   allows registration of a physical countdown timer to raise an interrupt at a specific time.
+
+* Function [WaitInterrupt](https://pkg.go.dev/github.com/usbarmory/tamago/arm#CPU.WaitInterrupt)
+  allows explicit wait for an interrupt event.
 
 * Peripheral drivers functions to enable specific controller IRQs as needed,
   such as NXP [ENET](https://pkg.go.dev/github.com/usbarmory/tamago/soc/nxp/enet#ENET.EnableInterrupt) Ethernet driver.
