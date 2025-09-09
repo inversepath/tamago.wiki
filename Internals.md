@@ -257,7 +257,7 @@ runtime.Idle = func(pollUntil int64) {
 	cpu.SetAlarm(pollUntil)
 	cpu.WaitInterrupt()
 	cpu.SetAlarm(0)
-	}
+}
 ```
 
 ### Interrupts (AMD64)
