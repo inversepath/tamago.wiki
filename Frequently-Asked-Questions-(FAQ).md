@@ -41,6 +41,9 @@ physical Ethernet devices.
 The [VirtIO network driver](https://github.com/usbarmory/virtio-net) supports
 networking as I/O virtualization in KVM.
 
+The [generic network driver](https://github.com/usbarmory/go-net) supports
+networking over a [generic interface](https://pkg.go.dev/github.com/usbarmory/go-net#NetworkDevice).
+
 The [imx6 UART driver](https://github.com/usbarmory/tamago/tree/master/soc/nxp/uart/uart.go) supports serial communication,
 allowing on the [USB armory Mk II](https://github.com/usbarmory/tamago/tree/master/board/usbarmory) console or Bluetooth communication.
 
