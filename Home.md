@@ -1,5 +1,5 @@
-TamaGo - bare metal Go for AMD64/ARM/RISC-V processors
-======================================================
+TamaGo - bare metal Go
+======================
 
 tamago | https://github.com/usbarmory/tamago  
 
@@ -9,7 +9,7 @@ Introduction
 ============
 
 TamaGo is a framework that enables compilation and execution of unencumbered Go
-applications on bare metal AMD64/ARM/RISC-V processors.
+applications on bare metal AMD64/ARM//ARM64/RISC-V processors.
 
 The projects spawns from the desire of reducing the attack surface of embedded
 systems firmware by removing any runtime dependency on C code and Operating
@@ -115,11 +115,11 @@ runtime to directly access OS resources, this results in:
 
 The following table summarizes currently available userspace support:
 
-| Operating System                             | `GOARCH`          | Runtime packages                                                                             |
-|----------------------------------------------|-------------------|----------------------------------------------------------------------------------------------|
-| [Linux](https://www.kernel.org/)             | amd64,arm,riscv64 | [linux](https://github.com/usbarmory/tamago/tree/master/user/linux)                          |
-| [Linux](https://www.kernel.org/)             | amd64,arm,riscv64 | [testing](https://github.com/usbarmory/tamago-go/blob/latest/src/testing/testing_tamago.go)¹ |
-| [GoTEE](https://github.com/usbarmory/GoTEE/) |       arm,riscv64 | [applet](https://pkg.go.dev/github.com/usbarmory/GoTEE/applet)                               |
+| Operating System                             | `GOARCH`                | Runtime packages                                                                             |
+|----------------------------------------------|-------------------------|----------------------------------------------------------------------------------------------|
+| [Linux](https://www.kernel.org/)             | amd64,arm,riscv64       | [linux](https://github.com/usbarmory/tamago/tree/master/user/linux)                          |
+| [Linux](https://www.kernel.org/)             | amd64,arm,arm64,riscv64 | [testing](https://github.com/usbarmory/tamago-go/blob/latest/src/testing/testing_tamago.go)¹ |
+| [GoTEE](https://github.com/usbarmory/GoTEE/) |             arm,riscv64 | [applet](https://pkg.go.dev/github.com/usbarmory/GoTEE/applet)                               |
 
 ¹ Used to run [standard distribution tests](https://github.com/usbarmory/tamago/wiki/Compatibility)
 
