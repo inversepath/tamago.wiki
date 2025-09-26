@@ -9,7 +9,7 @@ Introduction
 ============
 
 TamaGo is a framework that enables compilation and execution of unencumbered Go
-applications on bare metal AMD64/ARM/ARM64/RISC-V processors.
+applications on bare metal processors (amd64, arm, arm64, riscv64).
 
 The projects spawns from the desire of reducing the attack surface of embedded
 systems firmware by removing any runtime dependency on C code and Operating
