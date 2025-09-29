@@ -87,6 +87,14 @@ The following table summarizes currently supported ARM SoCs and boards
 | Broadcom BCM2835      | [Raspberry Pi 1 Model B+](https://www.raspberrypi.org/products/raspberry-pi-1-model-b-plus/)                                                                                         | [bcm2835](https://github.com/usbarmory/tamago/tree/master/soc/bcm2835)   | [pi/pi1](https://github.com/usbarmory/tamago/tree/master/board/raspberrypi)      |
 | Broadcom BCM2836      | [Raspberry Pi 2 Model B](https://www.raspberrypi.org/products/raspberry-pi-2-model-b)                                                                                                | [bcm2835](https://github.com/usbarmory/tamago/tree/master/soc/bcm2835)   | [pi/pi2](https://github.com/usbarmory/tamago/tree/master/board/raspberrypi)      |
 
+Supported ARM64 targets
+=======================
+
+The support for an actual target is work-in-progress, the
+[testing environment](https://github.com/usbarmory/tamago-go/blob/tamago1.25.1/src/testing/testing_tamago.go)
+is supported and all Go standard library packages are supported and
+[tested using original distribution tests](https://github.com/usbarmory/tamago/wiki/Compatibility).
+
 Supported RISC-V targets
 ========================
 
@@ -117,7 +125,7 @@ The following table summarizes currently available userspace support:
 
 | Operating System                             | `GOARCH`                | Runtime packages                                                                             |
 |----------------------------------------------|-------------------------|----------------------------------------------------------------------------------------------|
-| [Linux](https://www.kernel.org/)             | amd64,arm,riscv64       | [linux](https://github.com/usbarmory/tamago/tree/master/user/linux)                          |
+| [Linux](https://www.kernel.org/)             | amd64,arm,arm64,riscv64 | [linux](https://github.com/usbarmory/tamago/tree/master/user/linux)                          |
 | [Linux](https://www.kernel.org/)             | amd64,arm,arm64,riscv64 | [testing](https://github.com/usbarmory/tamago-go/blob/latest/src/testing/testing_tamago.go)¹ |
 | [GoTEE](https://github.com/usbarmory/GoTEE/) |             arm,riscv64 | [applet](https://pkg.go.dev/github.com/usbarmory/GoTEE/applet)                               |
 

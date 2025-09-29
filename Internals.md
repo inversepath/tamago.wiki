@@ -66,7 +66,8 @@ see [imx-enet](https://github.com/usbarmory/imx-enet) or [virtio-net](https://gi
 
 * The [testing environment](https://github.com/usbarmory/tamago-go/blob/latest/src/testing/testing_tamago.go) for
 [AMD64](https://github.com/usbarmory/tamago-go/blob/latest/src/testing/testing_tamago_amd64.s),
-[ARM](https://github.com/usbarmory/tamago-go/blob/latest/src/testing/testing_tamago_arm.s) and
+[ARM](https://github.com/usbarmory/tamago-go/blob/latest/src/testing/testing_tamago_arm.s),
+[ARM64](https://github.com/usbarmory/tamago-go/blob/latest/src/testing/testing_tamago_arm64.s) and
 [RISCV64](https://github.com/usbarmory/tamago-go/blob/latest/src/testing/testing_tamago_riscv64.s)
 architectures runs under Linux natively or using
 [qemu-user-static](https://www.qemu.org/docs/master/user/main.html)
@@ -243,10 +244,10 @@ func ServiceInterrupts(isr func(id int)) {
 To reduce power consumption when the CPU is idle, tamago
 [amd64](https://github.com/usbarmory/tamago/blob/master/amd64/amd64.go)
 and [arm](https://github.com/usbarmory/tamago/blob/master/arm/arm.go)
-packages use the optional `runtime.Idle` function to halt the processor until
-an interrupt is received when no runtime activity is scheduled in the future.
+packages use the optional `runtime.Idle` function to halt the processor, until
+an interrupt is received, when no runtime activity is scheduled in the future.
 
-More precise power management patterns can take advantage of countdown timers:
+More aggressive power management patterns can take advantage of countdown timers:
 
 ```go
 runtime.Idle = func(pollUntil int64) {
