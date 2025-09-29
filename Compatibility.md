@@ -72,7 +72,7 @@ following caveats apply:
 
 * Due to the intrinsic nature of a bare metal application: there is no OS,
   there are no users, there are no signals, there are no environment variables.
-  This can be seen as a feature, rather than a limitation.
+  These are intended to be seen as featurs, rather than limitations.
 
 * Applications which import packages that rely on unsupported system calls may
   not compile or work as expected (for instance terminal prompt packages will
