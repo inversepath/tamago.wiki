@@ -3,6 +3,8 @@ TamaGo - bare metal Go
 
 tamago | https://github.com/usbarmory/tamago  
 
+Copyright (c) The TamaGo Authors. All Rights Reserved.  
+
 ![TamaGo gopher](https://github.com/usbarmory/tamago/wiki/images/tamago.svg?sanitize=true)
 
 Introduction
@@ -38,8 +40,9 @@ The modifications maintain [complete standard library support](https://github.co
 Such aspects are motivated by the desire of providing a framework that allows
 secure Go firmware development on embedded systems.
 
-Current release level
-=====================
+Current releases
+================
+
 The following links are the latest releases for the
 [TamaGo modified Go distribution](https://github.com/usbarmory/tamago-go),
 which adds `GOOS=tamago` support to the corresponding Go version, and
@@ -110,7 +113,7 @@ Userspace targets
 
 The execution of programs compiled with `GOOS=tamago` can also take place in
 user space by importing any package that implements the required
-[runtime changes](https://github.com/usbarmory/tamago/wiki/Internals#go-runtime-changes)
+[runtime changes](https://pkg.go.dev/github.com/usbarmory/tamago/doc)
 with OS supervision instead of bare metal drivers.
 
 Compiling and running Go programs in user space as `GOOS=tamago` provides the
@@ -173,6 +176,18 @@ GOOS=tamago ${TAMAGO} build main.go
 
 See the respective board package README file for compilation information for
 each specific target.
+
+Build tags
+==========
+
+The following build tags allow application to override TamaGo own definition of
+functions [required by the runtime](https://pkg.go.dev/github.com/usbarmory/tamago/doc):
+
+* `linkramstart`: override `ramStart`
+* `linkramsize`: override `ramSize`
+* `linkprintk`: override `printk`
+* `linkcpuinit`: override `cpuinit`
+* `test_run`: required on `go test` [invocations](https://github.com/usbarmory/tamago/wiki/Compatibility)
 
 Executing and debugging
 =======================
