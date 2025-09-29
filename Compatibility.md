@@ -80,7 +80,7 @@ following caveats apply:
 
 * Cgo is not supported.
 
-* Care must be taken with direct or indirect (e.g. dependencies) use of the
+* On `GOOS=arm` care must be taken with direct or indirect (e.g. dependencies) use of the
   atomic package due to the last of [these bugs](https://golang.org/pkg/sync/atomic/#pkg-note-BUG).
   This is a generic Go [issue](https://github.com/golang/go/issues/599) not
-  specific to TamaGo, but possible due to TamaGo main targets being 32-bit ones.
+  specific to TamaGo but possible on the supported 32-bit target.
