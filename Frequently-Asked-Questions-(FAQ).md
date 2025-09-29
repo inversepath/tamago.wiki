@@ -1,7 +1,7 @@
 ## What is TamaGo?
 
 TamaGo is a framework that enables compilation and execution of unencumbered Go
-applications on bare metal processors (amd64, arm, arm64, riscv64).
+applications on bare metal processors (AMD64, ARM, ARM64, RISCV64).
 
 The project spawns from the desire of reducing the attack surface of embedded
 systems firmware by removing any runtime dependency on C code and Operating
@@ -54,11 +54,15 @@ compiled/developed as expected, see
 [Compatibility](https://github.com/usbarmory/tamago/wiki/Compatibility)
 for a few caveats.
 
+## Can I run `go test` when using `GOOS=tamago`?
+
+Yes, however the `fakenet` and `user_linux` tags must be added, see [Compatibility](https://github.com/usbarmory/tamago/wiki/Compatibility).
+
 ## Are interrupts supported?
 
 Yes, there is support for interrupts on
-[AMD64](https://github.com/usbarmory/tamago/wiki/Internals#interrupts-amd64) and
-[ARM](https://github.com/usbarmory/tamago/wiki/Internals#interrupts-arm)
+[amd64](https://github.com/usbarmory/tamago/wiki/Internals#interrupts-amd64) and
+[arm](https://github.com/usbarmory/tamago/wiki/Internals#interrupts-arm)
 architectures, see [Interrupts](https://github.com/usbarmory/tamago/wiki/Internals#interrupts).
 
 ## What is the performance compared to Go running under a conventional OS?
@@ -72,7 +76,15 @@ On the [USB armory Mk II](https://github.com/usbarmory/usbarmory/wiki) TamaGo
 is currently capable of perform cryptographic operations leveraging, other than
 Go own libraries, on the NXP DCP/CAAM hardware cryptographic accelerators.
 
-The following applications provide some examples:
+On AMD/Intel processors TamaGo can run bare metal Go code under a
+[KVM](https://en.wikipedia.org/wiki/Kernel-based_Virtual_Machine), 
+such as [QEMU microvm](https://www.qemu.org/docs/master/system/i386/microvm.html),
+or under [UEFI](https://en.wikipedia.org/wiki/UEFI) to act as boot manager.
+
+Finally, the TamaGo modifications also find applications in
+[user space](https://github.com/usbarmory/tamago/wiki#userspace-targets).
+
+The following projects provide some examples:
 
   * [go-boot](https://github.com/usbarmory/go-boot) - UEFI boot manager
   * [GoKey](https://github.com/usbarmory/GoKey) - OpenPGP/U2F/age smartcard
@@ -81,11 +93,6 @@ The following applications provide some examples:
   * [armory-drive](https://github.com/usbarmory/armory-drive) - USB encrypted drive
   * [armory-ums](https://github.com/usbarmory/armory-ums) - USB mass storage interfacing
   * [armory-boot](https://github.com/usbarmory/armory-boot) - secure primary boot loader
-
-On AMD64 TamaGo can run bare metal Go code under a [KVM](https://en.wikipedia.org/wiki/Kernel-based_Virtual_Machine)
-such as [QEMU microvm](https://www.qemu.org/docs/master/system/i386/microvm.html).
-
-Finally, the TamaGo modifications also find applications in [user space](https://github.com/usbarmory/tamago/wiki#userspace-targets).
 
 ## How does TamaGo differ from past/current similar efforts?
 

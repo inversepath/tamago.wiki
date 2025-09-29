@@ -41,15 +41,15 @@ ALL TESTS PASSED
 Individual package(s):
 
 ```
-GOOS=tamago bin/go test -tags test_run,fakenet runtime net crypto/tls
+GOOS=tamago bin/go test -tags fakenet,user_linux runtime net crypto/tls
 ok      runtime 2.504s
 ok      net     0.862s
 ok      crypto/tls      0.218s
 ```
 
 > [!NOTE]
-> the `test_run` tag is required to enable Linux system call bridging,  
-> the `fakenet` tag is required for testing individual packages making network API calls
+> the `fakenet` tag is required for testing individual packages making network API calls,  
+> the `user_linux` tag is required to enable Linux system call bridging.
 
 > [!WARNING]
 > runtime flags (e.g. `-run`) are ignored due to lack of `os.Args` support
