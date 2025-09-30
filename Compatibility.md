@@ -49,7 +49,7 @@ ok      crypto/tls      0.218s
 
 > [!NOTE]
 > the `fakenet` tag is required for testing individual packages making network API calls,  
-> the `user_linux` tag is required to enable Linux system call bridging.
+> the `user_$GOHOSTOS` tag is required to enable OS system call bridging, currently only `user_linux` is supported.
 
 > [!WARNING]
 > runtime flags (e.g. `-run`) are ignored due to lack of `os.Args` support
