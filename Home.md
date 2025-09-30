@@ -231,8 +231,8 @@ Additional resources
 
 * [Package API](https://pkg.go.dev/github.com/usbarmory/tamago)
 * [Runtime API](https://pkg.go.dev/github.com/usbarmory/tamago/doc)
-* [Internals](https://github.com/usbarmory/tamago/wiki/Internals)
 * [Compatibility](https://github.com/usbarmory/tamago/wiki/Compatibility)
+* [Internals](https://github.com/usbarmory/tamago/wiki/Internals)
 * [FAQ](https://github.com/usbarmory/tamago/wiki/Frequently-Asked-Questions-(FAQ))
 * [TamaGo presentation](https://github.com/abarisani/abarisani.github.io/tree/master/research/tamago)
 * [ArmoredWitness presentation](https://github.com/abarisani/abarisani.github.io/tree/master/research/witness)
