@@ -10,8 +10,8 @@
 * Cloud Hypervisor: [cloud_hypervisor/vm](https://github.com/usbarmory/tamago/tree/master/board/cloud_hypervisor/vm)
 * QEMU microvm: [qemu/microvm](https://github.com/usbarmory/tamago/tree/master/board/qemu/microvm)
 * Firecracker microvm: [firecracker/microvm](https://github.com/usbarmory/tamago/tree/master/board/firecracker/microvm)
-* UEFI: [uefi/x64](https://github.com/usbarmory/go-boot/tree/main/uefi/x64)
 * KVM: [kvm](https://github.com/usbarmory/tamago/tree/master/kvm)
+* UEFI: [uefi](https://github.com/usbarmory/go-boot/tree/main/uefi)
 * USB armory: [usbarmory](https://github.com/usbarmory/tamago/tree/master/board/usbarmory)
 * MCIMX6ULL-EVK: [mx6ullevk](https://github.com/usbarmory/tamago/tree/master/board/nxp/mx6ullevk)
 * Raspberry Pi: [pi](https://github.com/usbarmory/tamago/tree/master/board/raspberrypi)
@@ -19,7 +19,7 @@
 
 ## Processor support packages
 
-* AMD/Intel 64-bit: [amd64](https://github.com/usbarmory/tamago/tree/master/amd64), [intel](https://github.com/usbarmory/tamago/tree/master/soc/intel)
+* AMD/Intel 64-bit: [amd64](https://github.com/usbarmory/tamago/tree/master/amd64), [intel](https://github.com/usbarmory/tamago/tree/master/soc/intel), [uefi/x64](https://github.com/usbarmory/go-boot/tree/main/uefi/x64)
 * NXP i.MX6UL: [imx6ul](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx6ul)
 * BCM2835: [bcm2835](https://github.com/usbarmory/tamago/tree/master/soc/bcm2835)
 * SiFive FU540: [fu540](https://github.com/usbarmory/tamago/tree/master/soc/sifive/fu540)
