@@ -94,6 +94,10 @@ The following projects provide some examples:
   * [armory-ums](https://github.com/usbarmory/armory-ums) - USB mass storage interfacing
   * [armory-boot](https://github.com/usbarmory/armory-boot) - secure primary boot loader
 
+## Can I deploy TamaGo unikernels in the cloud?
+
+Yes! See our example for [Google Compute Engine deployment](https://github.com/usbarmory/tamago-example/tree/master/tools#google-compute-engine).
+
 ## How does TamaGo differ from past/current similar efforts?
 
 ### TinyGo
