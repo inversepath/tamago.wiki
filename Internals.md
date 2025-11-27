@@ -342,9 +342,5 @@ The following projects provide an example use of such helpers:
   [handling](https://github.com/usbarmory/tamago-example/blob/master/network/imx8.go) in
   [tamago-example](https://github.com/usbarmory/tamago-example).
 
-* TrustZone Watchdog [enabling](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/tz.go),
-  and [servicing](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/handler.go)
-  in [GoTEE-example](https://github.com/usbarmory/GoTEE-example).
-
 * The [tamago-example](https://github.com/usbarmory/tamago-example/blob/master/network/imx8.go)
   interrupt handler for ARM halts the processor at any given idle period.
