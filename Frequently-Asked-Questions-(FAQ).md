@@ -35,7 +35,7 @@ guess you can call it TamaGotchi ＼(＾O＾)／.
 
 The [imx6 USB driver](https://github.com/usbarmory/tamago/tree/master/soc/nxp/usb) supports enumeration and bulk endpoints, example use cases are [Mass Storage](https://github.com/usbarmory/armory-ums), [Ethernet](https://github.com/usbarmory/imx-usbnet) with full [TCP/IP stack integration](https://github.com/usbarmory/tamago-example/blob/master/network), [CCID](https://github.com/usbarmory/GoKey/tree/master/internal/ccid), [U2F](https://github.com/usbarmory/GoKey/tree/master/internal/u2f), [Serial](https://github.com/usbarmory/imx-usbserial).
 
-The [imx6 Ethernet driver](https://github.com/usbarmory/imx-enet) supports
+The [i.MX Ethernet driver](https://github.com/usbarmory/imx-enet) supports
 physical Ethernet devices.
 
 The [VirtIO network driver](https://github.com/usbarmory/virtio-net) supports
@@ -61,8 +61,9 @@ Yes, however the `fakenet` and `user_linux` tags must be added, see [Compatibili
 ## Are interrupts supported?
 
 Yes, there is support for interrupts on
-[amd64](https://github.com/usbarmory/tamago/wiki/Internals#interrupts-amd64) and
-[arm](https://github.com/usbarmory/tamago/wiki/Internals#interrupts-arm)
+[amd64](https://github.com/usbarmory/tamago/wiki/Internals#interrupts-amd64),
+[arm](https://github.com/usbarmory/tamago/wiki/Internals#interrupts-arm) and
+[arm64](https://github.com/usbarmory/tamago/wiki/Internals#interrupts-arm64)
 architectures, see [Interrupts](https://github.com/usbarmory/tamago/wiki/Internals#interrupts).
 
 ## What is the performance compared to Go running under a conventional OS?

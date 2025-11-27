@@ -14,6 +14,7 @@
 * KVM: [kvm](https://github.com/usbarmory/tamago/tree/master/kvm)
 * USB armory: [usbarmory](https://github.com/usbarmory/tamago/tree/master/board/usbarmory)
 * MCIMX6ULL-EVK: [mx6ullevk](https://github.com/usbarmory/tamago/tree/master/board/nxp/mx6ullevk)
+* 8MPLUSLPD4-EVK: [imx8mpevk](https://github.com/usbarmory/tamago/tree/master/board/nxp/imx8mpevk)
 * Raspberry Pi: [pi](https://github.com/usbarmory/tamago/tree/master/board/raspberrypi)
 * SiFive Unleashed: [sifive_u](https://github.com/usbarmory/tamago/tree/master/board/qemu/sifive_u)
 
@@ -21,6 +22,7 @@
 
 * AMD/Intel 64-bit: [amd64](https://github.com/usbarmory/tamago/tree/master/amd64), [intel](https://github.com/usbarmory/tamago/tree/master/soc/intel)
 * NXP i.MX6UL: [imx6ul](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx6ul)
+* NXP i.MX8MP: [imx8mp](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx8mp)
 * BCM2835: [bcm2835](https://github.com/usbarmory/tamago/tree/master/soc/bcm2835)
 * SiFive FU540: [fu540](https://github.com/usbarmory/tamago/tree/master/soc/sifive/fu540)
 

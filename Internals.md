@@ -292,7 +292,7 @@ The following projects provide an example use of such helpers:
 On the ARM architecture interrupts are supported with the following helpers:
 
 * Package [gic](https://pkg.go.dev/github.com/usbarmory/tamago/arm/gic),
-  provides a driver for the ARM Generic Interrupt Controller.
+  provides a driver for the ARM Generic Interrupt Controller (GICv2).
 
 * Function [ServiceInterrupts](https://pkg.go.dev/github.com/usbarmory/tamago/arm#ServiceInterrupts),
   allows registration of a goroutine as IRQ handler.
@@ -310,12 +310,41 @@ The following projects provide an example use of such helpers:
 
 * [Ethernet](https://github.com/usbarmory/tamago-example/blob/master/network/imx-enet.go) and
   [USB](https://github.com/usbarmory/tamago-example/blob/master/network/imx-usbnet.go) interrupt
-  [handling](https://github.com/usbarmory/tamago-example/blob/master/network/imx.go) in
+  [handling](https://github.com/usbarmory/tamago-example/blob/master/network/imx6.go) in
   [tamago-example](https://github.com/usbarmory/tamago-example).
 
 * TrustZone Watchdog [enabling](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/tz.go),
   and [servicing](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/handler.go)
   in [GoTEE-example](https://github.com/usbarmory/GoTEE-example).
 
-* The [tamago-example](https://github.com/usbarmory/tamago-example/blob/master/network/imx.go)
+* The [tamago-example](https://github.com/usbarmory/tamago-example/blob/master/network/imx6.go)
+  interrupt handler for ARM halts the processor at any given idle period.
+
+### Interrupts (ARM64)
+
+On the ARM64 architecture interrupts are supported with the following helpers:
+
+* Package [gic](https://pkg.go.dev/github.com/usbarmory/tamago/arm64/gic),
+  provides a driver for the ARM Generic Interrupt Controller (GICv3).
+
+* Function [ServiceInterrupts](https://pkg.go.dev/github.com/usbarmory/tamago/arm64#ServiceInterrupts),
+  allows registration of a goroutine as IRQ handler.
+
+* Function [WaitInterrupt](https://pkg.go.dev/github.com/usbarmory/tamago/arm64#CPU.WaitInterrupt)
+  allows explicit wait for an interrupt event.
+
+* Peripheral drivers functions to enable specific controller IRQs as needed,
+  such as NXP [ENET](https://pkg.go.dev/github.com/usbarmory/tamago/soc/nxp/enet#ENET.EnableInterrupt) Ethernet driver.
+
+The following projects provide an example use of such helpers:
+
+* [Ethernet](https://github.com/usbarmory/tamago-example/blob/master/network/imx-enet.go) interrupt
+  [handling](https://github.com/usbarmory/tamago-example/blob/master/network/imx8.go) in
+  [tamago-example](https://github.com/usbarmory/tamago-example).
+
+* TrustZone Watchdog [enabling](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/tz.go),
+  and [servicing](https://github.com/usbarmory/GoTEE-example/blob/master/trusted_os_usbarmory/internal/handler.go)
+  in [GoTEE-example](https://github.com/usbarmory/GoTEE-example).
+
+* The [tamago-example](https://github.com/usbarmory/tamago-example/blob/master/network/imx8.go)
   interrupt handler for ARM halts the processor at any given idle period.
