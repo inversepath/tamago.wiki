@@ -330,6 +330,9 @@ On the ARM64 architecture interrupts are supported with the following helpers:
 * Function [ServiceInterrupts](https://pkg.go.dev/github.com/usbarmory/tamago/arm64#ServiceInterrupts),
   allows registration of a goroutine as IRQ handler.
 
+* Function [SetAlarm](https://pkg.go.dev/github.com/usbarmory/tamago/arm64#CPU.SetAlarm),
+  allows registration of a physical countdown timer to raise an interrupt at a specific time.
+
 * Function [WaitInterrupt](https://pkg.go.dev/github.com/usbarmory/tamago/arm64#CPU.WaitInterrupt)
   allows explicit wait for an interrupt event.
 
