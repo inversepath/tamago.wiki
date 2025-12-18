@@ -11,7 +11,7 @@
 * QEMU microvm: [qemu/microvm](https://github.com/usbarmory/tamago/tree/master/board/qemu/microvm)
 * Firecracker microvm: [firecracker/microvm](https://github.com/usbarmory/tamago/tree/master/board/firecracker/microvm)
 * UEFI: [uefi/x64](https://github.com/usbarmory/go-boot/tree/main/uefi/x64)
-* KVM: [kvm](https://github.com/usbarmory/tamago/tree/master/kvm)
+* Google Compute Engine: [google/gcp](https://github.com/usbarmory/tamago/tree/master/board/google/gcp)
 * USB armory: [usbarmory](https://github.com/usbarmory/tamago/tree/master/board/usbarmory)
 * MCIMX6ULL-EVK: [mx6ullevk](https://github.com/usbarmory/tamago/tree/master/board/nxp/mx6ullevk)
 * 8MPLUSLPD4-EVK: [imx8mpevk](https://github.com/usbarmory/tamago/tree/master/board/nxp/imx8mpevk)
