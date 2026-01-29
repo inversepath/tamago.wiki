@@ -36,7 +36,7 @@
 * [armory-ums](https://github.com/usbarmory/armory-ums)
 * [armory-boot](https://github.com/usbarmory/armory-boot)
 * [tamago-example](https://github.com/usbarmory/tamago-example)
-* [tamago-sev-example](https://github.com/usbarmory/tamago-sev-example) - Confidential VM (AMD SEV-SNP) example
+* [tamago-sev-example](https://github.com/usbarmory/tamago-sev-example)
 
 ## External drivers
 
