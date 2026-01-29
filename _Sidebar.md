@@ -36,6 +36,7 @@
 * [armory-ums](https://github.com/usbarmory/armory-ums)
 * [armory-boot](https://github.com/usbarmory/armory-boot)
 * [tamago-example](https://github.com/usbarmory/tamago-example)
+* [tamago-sev-example](https://github.com/usbarmory/tamago-sev-example) - Confidential VM (AMD SEV-SNP) example
 
 ## External drivers
 
@@ -43,3 +44,4 @@
 * [imx-usbnet](https://github.com/usbarmory/imx-usbnet)
 * [imx-enet](https://github.com/usbarmory/imx-enet)
 * [virtio-net](https://github.com/usbarmory/virtio-net)
+* [go-net](https://github.com/usbarmory/go-net) - Generic Network driver

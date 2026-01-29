@@ -98,7 +98,8 @@ The following projects provide some examples:
 ## Can I deploy TamaGo unikernels in the cloud?
 
 Yes! See relevant documentation for Google Compute Engine deployments in
-[tamago-example](https://github.com/usbarmory/tamago-example/tree/master/tools#google-compute-engine)
+[tamago-example](https://github.com/usbarmory/tamago-example/tree/master/tools#google-compute-engine) (plain VM),
+[tamago-sev-example](https://github.com/usbarmory/tamago-sev-example) (confidential VM with AMD SEV-SNP)
 and
 [go-boot](https://github.com/usbarmory/go-boot/?tab=readme-ov-file#cloud-deployments).
 
