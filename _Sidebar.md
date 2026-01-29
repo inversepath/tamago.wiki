@@ -44,4 +44,4 @@
 * [imx-usbnet](https://github.com/usbarmory/imx-usbnet)
 * [imx-enet](https://github.com/usbarmory/imx-enet)
 * [virtio-net](https://github.com/usbarmory/virtio-net)
-* [go-net](https://github.com/usbarmory/go-net) - Generic Network driver
+* [go-net](https://github.com/usbarmory/go-net)
