@@ -41,7 +41,7 @@ ALL TESTS PASSED
 Individual package(s):
 
 ```
-GOOS=tamago bin/go test -tags fakenet,user_linux runtime net crypto/tls
+GOOS=tamago bin/go test -tags fakenet runtime net crypto/tls
 ok      runtime 2.504s
 ok      net     0.862s
 ok      crypto/tls      0.218s
@@ -49,7 +49,6 @@ ok      crypto/tls      0.218s
 
 > [!NOTE]
 > the `fakenet` tag is required for testing individual packages making network API calls,  
-> the `user_$GOHOSTOS` tag is required to enable OS system call bridging, currently only `user_linux` is supported.
 
 > [!WARNING]
 > runtime flags (e.g. `-run`) are ignored due to lack of `os.Args` support

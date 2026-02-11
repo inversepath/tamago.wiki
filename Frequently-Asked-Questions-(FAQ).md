@@ -56,7 +56,7 @@ for a few caveats.
 
 ## Can I run `go test` when using `GOOS=tamago`?
 
-Yes, however the `fakenet` and `user_linux` tags must be added, see [Compatibility](https://github.com/usbarmory/tamago/wiki/Compatibility).
+Yes, however the `fakenet` might be needed, see [Compatibility](https://github.com/usbarmory/tamago/wiki/Compatibility).
 
 ## Are interrupts supported?
 
@@ -224,7 +224,7 @@ Additionally networked applications can use Go [pprof](https://golang.org/pkg/ne
 
 We prepare [binary releases](https://github.com/usbarmory/tamago-go/releases/latest) for this purpose, if you want to cross compile your own here's how to do it:
 
-```
+```sh
 git clone https://github.com/usbarmory/tamago-go && \
 cd tamago-go && git pull && git checkout latest && cd src && \
 GOARCH=arm GOROOT_FINAL=/usr/local/tamago GOARM=7 ./make.bash && \
