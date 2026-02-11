@@ -6,22 +6,19 @@ stdlib is tested using original distribution tests, status is tracked through a
 
 [![GitHub release](https://img.shields.io/github/v/release/usbarmory/tamago-go)](https://github.com/usbarmory/tamago-go/tree/latest) [![Build Status](https://github.com/usbarmory/tamago-go/workflows/Build%20Go%20compiler/badge.svg)](https://github.com/usbarmory/tamago-go/actions)
 
-Distribution tests are executed by mocking the required runtime support,
-implemented with bare metal drivers under `GOOS=tamago,` with a bridge to
-standard Linux system calls.
+Distribution tests are executed under the default implementation for
+[runtime/goos](https://github.com/usbarmory/tamago-go/tree/latest/src/runtime/goos)
+which provides standard Linux system calls bridge for `GOOS=tamago` under Linux
+on amd64/arm/arm64/riscv64 architectures.
 
-The [testing environment](https://github.com/usbarmory/tamago-go/blob/tamago1.25.1/src/testing/testing_tamago.go) for
-[AMD64](https://github.com/usbarmory/tamago-go/blob/tamago1.25.1/src/testing/testing_tamago_amd64.s),
-[ARM](https://github.com/usbarmory/tamago-go/blob/tamago1.25.1/src/testing/testing_tamago_arm.s),
-[ARM64](https://github.com/usbarmory/tamago-go/blob/tamago1.25.1/src/testing/testing_tamago_arm64.s) and
-[RISCV64](https://github.com/usbarmory/tamago-go/blob/tamago1.25.1/src/testing/testing_tamago_riscv64.s)
-architectures runs under Linux natively or using
+The following test runs can be executed within a built
+[TamaGo compiler](https://github.com/usbarmory/tamago-go)
+on native Linux or under cross-compilation, with the relevant `GOARCH` override, as supported by
+
 [qemu-user-static](https://www.qemu.org/docs/master/user/main.html)
 via
 [binfmt_misc](https://docs.kernel.org/admin-guide/binfmt-misc.html).
 
-The following test runs can be executed within a built [TamaGo
-compiler](https://github.com/usbarmory/tamago-go) on a natively supported architecture or cross-compiling with the relevant `GOARCH` override.
 
 Standard distribution tests:
 
