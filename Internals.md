@@ -30,7 +30,7 @@ The API is described in package
 ### Go distribution changes
 
 * TamaGo modifications to the original Go distribution are
-[minimal](https://github.com/golang/go/compare/go1.25.0..usbarmory:tamago1.25.0)
+[minimal](https://github.com/golang/go/compare/go1.26.1..usbarmory:tamago1.26.1)
 to ease maintainability and potential upstream acceptance.
 
 TamaGo support is implemented with a clean separation from other OSes, all
