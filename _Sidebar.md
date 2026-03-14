@@ -17,6 +17,7 @@
 * 8MPLUSLPD4-EVK: [imx8mpevk](https://github.com/usbarmory/tamago/tree/master/board/nxp/imx8mpevk)
 * Raspberry Pi: [pi](https://github.com/usbarmory/tamago/tree/master/board/raspberrypi)
 * SiFive Unleashed: [sifive_u](https://github.com/usbarmory/tamago/tree/master/board/qemu/sifive_u)
+* AI Foundry Erbium: [erbium_emu](https://github.com/usbarmory/tamago/tree/master/board/aifoundry/erbium_emu)
 
 ## Processor support packages
 
@@ -25,6 +26,7 @@
 * NXP i.MX8MP: [imx8mp](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx8mp)
 * BCM2835: [bcm2835](https://github.com/usbarmory/tamago/tree/master/soc/bcm2835)
 * SiFive FU540: [fu540](https://github.com/usbarmory/tamago/tree/master/soc/sifive/fu540)
+* AI Foundry Erbium: [erbium](https://github.com/usbarmory/tamago/tree/master/soc/aifoundry/erbium)
 
 ## Applications
 
@@ -37,6 +39,7 @@
 * [armory-boot](https://github.com/usbarmory/armory-boot)
 * [tamago-example](https://github.com/usbarmory/tamago-example)
 * [tamago-sev-example](https://github.com/usbarmory/tamago-sev-example)
+* [kotama](https://github.com/usbarmory/kotama)
 
 ## External drivers
 
