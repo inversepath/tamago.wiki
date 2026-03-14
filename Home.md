@@ -230,6 +230,7 @@ definition for the `runtime/goos` overlay:
 * `linkramsize`: override `ramSize`
 * `linkprintk`: override `printk`
 * `linkcpuinit`: override `cpuinit`
+* `tiny`: reduce heap allocation requirements
 
 Executing and debugging
 =======================
@@ -261,6 +262,7 @@ Applications using TamaGo
 * [armory-boot](https://github.com/usbarmory/armory-boot) - USB armory boot loader
 * [tamago-example](https://github.com/usbarmory/tamago-example) - TamaGo example application
 * [tamago-sev-example](https://github.com/usbarmory/tamago-sev-example) - Confidential VM (AMD SEV-SNP) example
+* [kotama](https://github.com/usbarmory/kotama) - Tiny RISC-V target demonstrator
 
 External drivers using TamaGo
 =============================
@@ -280,7 +282,6 @@ Additional resources
 * [Internals](https://github.com/usbarmory/tamago/wiki/Internals)
 * [FAQ](https://github.com/usbarmory/tamago/wiki/Frequently-Asked-Questions-(FAQ))
 * Presentations: [TamaGo](https://github.com/abarisani/abarisani.github.io/tree/master/research/tamago), [ArmoredWitness](https://github.com/abarisani/abarisani.github.io/tree/master/research/witness)
-* Experiments: [kotama](https://github.com/usbarmory/kotama)
 
 Maintainers
 ===========
