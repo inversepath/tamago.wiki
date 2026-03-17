@@ -213,21 +213,22 @@ This enables the following pattern to implement ISRs:
 
 ```go
 func ServiceInterrupts(isr func(id int)) {
-	irqHandlerG, _ = runtime.GetG()
+	c := make(chan os.Signal, 1)
+	signal.Notify(c, irqSignal) // e.g. syscall.SIGTRAP
 
-	// irqHandlerG gets registered to be woken up by runtime.WakeG with
-	// architecture specific code, see tamago/{amd64|arm}/irq.{go|s}
+	go func() {
+		for {
+			// re-enable interrupts after we get parked
+			go irq_enable()
 
-	for {
-		// re-enable interrupts after we get parked
-		go irq_enable()
+			// wait for interrupt raised from Go assembly
+			// handler using signal.Relay(irqSignal)
+			<-c
 
-		// sleep indefinitely until woken up by runtime.WakeG
-		time.Sleep(math.MaxInt64)
-
-		// handle interrupts
-		isr(irq_number())
-	}
+			// service interrupt
+			isr()
+		}
+	}()
 }
 ```
 
