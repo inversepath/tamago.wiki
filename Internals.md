@@ -216,19 +216,17 @@ func ServiceInterrupts(isr func(id int)) {
 	c := make(chan os.Signal, 1)
 	signal.Notify(c, irqSignal) // e.g. syscall.SIGTRAP
 
-	go func() {
-		for {
-			// re-enable interrupts after we get parked
-			go irq_enable()
+	for {
+		// re-enable interrupts after we get parked
+		go irq_enable()
 
-			// wait for interrupt raised from Go assembly
-			// handler using signal.Relay(irqSignal)
-			<-c
+		// wait for interrupt raised from Go assembly
+		// handler using signal.Relay(irqSignal)
+		<-c
 
-			// service interrupt
-			isr()
-		}
-	}()
+		// service interrupt
+		isr()
+	}
 }
 ```
 
