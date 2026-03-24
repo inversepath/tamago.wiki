@@ -197,8 +197,6 @@ information.
 
 Well why not both? :)
 
-Someone is already working on [bare metal Rust for the USB armory Mk II](https://github.com/iqlusioninc/usbarmory.rs).
-
 The TamaGo project spawns from the desire of being able to use Go
 excellent cryptographic primitives on embedded systems, without carrying the
 burden of a full blown OS.
@@ -208,9 +206,14 @@ The TinyGo FAQ has an excellent
 
 ## Are there plans to get TamaGo merged upstream?
 
-For now TamaGo patches against the standard Go distribution remain maintained as an out-of-tree port, with our commitment to consistently keep them up to date.
+For now TamaGo patches against the standard Go distribution remain maintained
+as an out-of-tree port, with our commitment to consistently keep them up to
+date.
 
-While past proposals for official inclusion have been rejected ([#37503](https://github.com/golang/go/issues/37503), [#46802](https://github.com/golang/go/issues/46802)) a current one is up for consideration ([#73608](https://github.com/golang/go/issues/73608)).
+While past proposals for official inclusion have been rejected
+([#37503](https://github.com/golang/go/issues/37503),
+[#46802](https://github.com/golang/go/issues/46802)) a current one is up for
+consideration ([#73608](https://github.com/golang/go/issues/73608)).
 
 ## How can I debug applications?
 
@@ -220,7 +223,7 @@ On emulated hardware, such as QEMU, [GDB can also be used](https://github.com/us
 
 Additionally networked applications can use Go [pprof](https://golang.org/pkg/net/http/pprof/) as usual.
 
-## I want to compile on the USB armory Mk II itself, can I cross compile the TamaGo compiler for it to save time?
+## Can I cross compile the TamaGo compiler for it to save time?
 
 We prepare [binary releases](https://github.com/usbarmory/tamago-go/releases/latest) for this purpose, if you want to cross compile your own here's how to do it:
 

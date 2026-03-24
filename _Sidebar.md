@@ -15,20 +15,22 @@
 * USB armory: [usbarmory](https://github.com/usbarmory/tamago/tree/master/board/usbarmory)
 * MCIMX6ULL-EVK: [mx6ullevk](https://github.com/usbarmory/tamago/tree/master/board/nxp/mx6ullevk)
 * 8MPLUSLPD4-EVK: [imx8mpevk](https://github.com/usbarmory/tamago/tree/master/board/nxp/imx8mpevk)
-* EVB-LAN9696-24Port: [lan969evb](https://github.com/usbarmory/tamago/tree/development/board/microchip/lan9696evb)
+* EVB-LAN9696-24Port: [lan969evb](https://github.com/usbarmory/tamago/tree/master/board/microchip/lan9696evb)
 * Raspberry Pi: [pi](https://github.com/usbarmory/tamago/tree/master/board/raspberrypi)
 * SiFive Unleashed: [sifive_u](https://github.com/usbarmory/tamago/tree/master/board/qemu/sifive_u)
 * AI Foundry Erbium: [erbium_emu](https://github.com/usbarmory/tamago/tree/master/board/aifoundry/erbium_emu)
+* AI Foundry ET-SoC-1: [sys_emu](https://github.com/usbarmory/tamago/tree/master/board/aifoundry/sys_emu)
 
 ## Processor support packages
 
 * AMD/Intel 64-bit: [amd64](https://github.com/usbarmory/tamago/tree/master/amd64), [intel](https://github.com/usbarmory/tamago/tree/master/soc/intel)
 * NXP i.MX6UL: [imx6ul](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx6ul)
 * NXP i.MX8MP: [imx8mp](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx8mp)
-* Microchip LAN969x: [lan969x](https://github.com/usbarmory/tamago/tree/development/soc/microchip/lan969x)
+* Microchip LAN969x: [lan969x](https://github.com/usbarmory/tamago/tree/master/soc/microchip/lan969x)
 * BCM2835: [bcm2835](https://github.com/usbarmory/tamago/tree/master/soc/bcm2835)
 * SiFive FU540: [fu540](https://github.com/usbarmory/tamago/tree/master/soc/sifive/fu540)
 * AI Foundry Erbium: [erbium](https://github.com/usbarmory/tamago/tree/master/soc/aifoundry/erbium)
+* AI Foundry ET-SoC-1: [etsoc1](https://github.com/usbarmory/tamago/tree/master/soc/aifoundry/etsoc1)
 
 ## Applications
 

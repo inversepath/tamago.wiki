@@ -335,4 +335,4 @@ The following projects provide an example use of such helpers:
   [tamago-example](https://github.com/usbarmory/tamago-example).
 
 * The [tamago-example](https://github.com/usbarmory/tamago-example/blob/master/network/imx8.go)
-  interrupt handler for ARM halts the processor at any given idle period.
+  interrupt handler for ARM64 halts the processor at any given idle period.
