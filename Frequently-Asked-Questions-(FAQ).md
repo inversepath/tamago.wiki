@@ -33,16 +33,15 @@ guess you can call it TamaGotchi ＼(＾O＾)／.
 
 ## How do I perform I/O from my TamaGo application?
 
-The [imx6 USB driver](https://github.com/usbarmory/tamago/tree/master/soc/nxp/usb) supports enumeration and bulk endpoints, example use cases are [Mass Storage](https://github.com/usbarmory/armory-ums), [Ethernet](https://github.com/usbarmory/imx-usbnet) with full [TCP/IP stack integration](https://github.com/usbarmory/tamago-example/blob/master/network), [CCID](https://github.com/usbarmory/GoKey/tree/master/internal/ccid), [U2F](https://github.com/usbarmory/GoKey/tree/master/internal/u2f), [Serial](https://github.com/usbarmory/imx-usbserial).
-
-The [i.MX Ethernet driver](https://github.com/usbarmory/imx-enet) supports
-physical Ethernet devices.
-
-The [VirtIO network driver](https://github.com/usbarmory/virtio-net) supports
-networking as I/O virtualization in KVM.
+The [imx6 USB driver](https://github.com/usbarmory/tamago/tree/master/soc/nxp/usb) supports enumeration and bulk endpoints, example use cases are [Mass Storage](https://github.com/usbarmory/armory-ums), [Ethernet](https://github.com/usbarmory/go-net) with full [TCP/IP stack integration](https://github.com/usbarmory/tamago-example/blob/master/network), [CCID](https://github.com/usbarmory/GoKey/tree/master/internal/ccid), [U2F](https://github.com/usbarmory/GoKey/tree/master/internal/u2f), [Serial](https://github.com/usbarmory/imx-usbserial).
 
 The [generic network driver](https://github.com/usbarmory/go-net) supports
-networking over a [generic interface](https://pkg.go.dev/github.com/usbarmory/go-net#NetworkDevice).
+networking over a [generic interface](https://pkg.go.dev/github.com/usbarmory/go-net#NetworkDevice),
+implemented by the
+[i.MX Ethernet driver](https://pkg.go.dev/github.com/usbarmory/tamago/soc/nxp/enet),
+[i.MX Ethernet over USB driver](https://pkg.go.dev/github.com/usbarmory/go-net/imx-usb),
+[UEFI Simple Network driver](https://pkg.go.dev/github.com/usbarmory/go-boot/uefi#SimpleNetwork)
+and [VirtIO network driver](https://github.com/usbarmory/go-net/tree/main/virtio).
 
 The [imx6 UART driver](https://github.com/usbarmory/tamago/tree/master/soc/nxp/uart/uart.go) supports serial communication,
 allowing on the [USB armory Mk II](https://github.com/usbarmory/tamago/tree/master/board/usbarmory) console or Bluetooth communication.

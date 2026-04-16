@@ -47,8 +47,7 @@
 
 ## External drivers
 
-* [imx-usbserial](https://github.com/usbarmory/imx-usbserial)
-* [imx-usbnet](https://github.com/usbarmory/imx-usbnet)
-* [imx-enet](https://github.com/usbarmory/imx-enet)
-* [virtio-net](https://github.com/usbarmory/virtio-net)
 * [go-net](https://github.com/usbarmory/go-net)
+* [go-net/imx-usb](https://github.com/usbarmory/go-net/tree/main/imx-usb)
+* [go-net/virtio](https://github.com/usbarmory/go-net/tree/main/virtio)
+* [imx-usbserial](https://github.com/usbarmory/imx-usbserial)
