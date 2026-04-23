@@ -44,6 +44,7 @@
 * [tamago-example](https://github.com/usbarmory/tamago-example)
 * [tamago-sev-example](https://github.com/usbarmory/tamago-sev-example)
 * [kotama](https://github.com/usbarmory/kotama)
+* [kanzashi](https://github.com/abarisani/kanzashi)
 
 ## External drivers
 
