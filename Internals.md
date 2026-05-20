@@ -42,27 +42,38 @@ affect other architectures.
 In addition to the runtime API, the following changes are highlighted:
 
 * The [memory allocation](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/mem_tamago.go)
-is identical to [plan9](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/mem_plan9.go)
-with the exception of the [brk](https://9p.io/magic/man2html/2/brk) call which is not required.
+  is identical to [plan9](https://github.com/usbarmory/tamago-go/blob/latest/src/runtime/mem_plan9.go)
+  with the exception of the [brk](https://9p.io/magic/man2html/2/brk) call which is not required.
 
-* The only supported, and required, syscall is [write](https://github.com/usbarmory/tamago-go/blob/latest/src/syscall/zsyscall_tamago_arm.go) which allows only stdout and stderr file descriptors.
+* Asynchronous preemption for Goroutines is not supported, additionally
+  [Ms](https://go.dev/src/runtime/HACKING#gs-ms-ps) are never dropped and M <=
+  P is always enforced, in other words every CPU is assigned at most one
+  persistent "OS thread".
+
+* The only supported, and required, syscall is
+  [write](https://github.com/usbarmory/tamago-go/blob/latest/src/syscall/zsyscall_tamago_arm.go)
+  which allows only stdout and stderr file descriptors.
 
 * The [crypto/rand](https://github.com/usbarmory/tamago-go/blob/latest/src/crypto/rand/rand_tamago.go)
-support is delegated to the supporting SoC driver, for example with the
-[imx6ul](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx6ul) packages support for the
-[RNGB](https://github.com/usbarmory/tamago/tree/master/soc/nxp/rngb/rngb.go) True Random Number Generator
-or [amd64](https://github.com/usbarmory/tamago/tree/master/amd64) use of
-[RDRAND](https://github.com/usbarmory/tamago/blob/master/amd64/rng.s).
+  support is delegated to the supporting SoC driver, for example with the
+  [imx6ul](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx6ul)
+  packages support for the
+  [RNGB](https://github.com/usbarmory/tamago/tree/master/soc/nxp/rngb/rngb.go)
+  True Random Number Generator or
+  [amd64](https://github.com/usbarmory/tamago/tree/master/amd64) use of
+  [RDRAND](https://github.com/usbarmory/tamago/blob/master/amd64/rng.s).
 
 * The [file system support](https://github.com/usbarmory/tamago-go/blob/latest/src/syscall/fs_tamago.go)
-is identical to [NaCl](https://github.com/golang/go/blob/go1.13.8/src/syscall/fs_nacl.go) and
-provides a volatile in-memory emulated disk, the [file descriptor support](https://github.com/usbarmory/tamago-go/blob/latest/src/syscall/fd_tamago.go)
-is therefore also identical to [NaCl](https://github.com/golang/go/blob/go1.13.8/src/syscall/fd_nacl.go)
-to support it.
+  is identical to [NaCl](https://github.com/golang/go/blob/go1.13.8/src/syscall/fs_nacl.go)
+  and provides a volatile in-memory emulated disk, the
+  [file descriptor support](https://github.com/usbarmory/tamago-go/blob/latest/src/syscall/fd_tamago.go)
+  is therefore also identical to [NaCl](https://github.com/golang/go/blob/go1.13.8/src/syscall/fd_nacl.go)
+  to support it.
 
 * Network I/O through Go own net package requires the application to set an external
-[Socket function](https://github.com/usbarmory/tamago-go/blob/latest/src/net/net_tamago.go),
-see [imx-enet](https://github.com/usbarmory/imx-enet) or [virtio-net](https://github.com/usbarmory/virtio-net) for examples.
+  [Socket function](https://github.com/usbarmory/tamago-go/blob/latest/src/net/net_tamago.go),
+  see [imx-enet](https://github.com/usbarmory/imx-enet) or
+  [virtio-net](https://github.com/usbarmory/virtio-net) for examples.
 
 ### Default memory layout (AMD64)
 
