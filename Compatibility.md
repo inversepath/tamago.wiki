@@ -56,12 +56,8 @@ ok      crypto/tls      0.218s
 Most applications and libraries are not limited under `GOOS=tamago`, the
 following caveats apply:
 
-* Asynchronous preemption for Goroutines is not supported, additionally
-  [Ms](https://go.dev/src/runtime/HACKING#gs-ms-ps) are never dropped and
-  M <= P is always enforced, in other words every CPU is assigned at most
-  one persistent "OS thread".
-
-  For this reason [scheduler starvation should be avoided](http://www.sarathlakshman.com/2016/06/15/pitfall-of-golang-scheduler).
+* Asynchronous preemption for Goroutines is not supported (just like
+  js/wasm/plan9). For this reason [scheduler starvation should be avoided](http://www.sarathlakshman.com/2016/06/15/pitfall-of-golang-scheduler).
 
   On single-core platforms, just like Go js/wasm, blocking functions which are
   not executed in a new goroutine, while no other goroutine is running, will
@@ -72,7 +68,7 @@ following caveats apply:
 
   On multi-core platforms (currently only [amd64](https://pkg.go.dev/github.com/usbarmory/tamago/amd64#CPU.InitSMP))
   scheduler starvation might happen in the unlikely scenario every core is
-  busy processing an unpreemptible loop, if such cases are a concern an interrupt service
+  busy processing an unpreemptible loop. If such case is a concern an interrupt service
   routine, handling a [timer](https://pkg.go.dev/github.com/usbarmory/tamago/amd64#CPU.SetAlarm)
   can be used to serve as watchdog.
 
