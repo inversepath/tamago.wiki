@@ -17,9 +17,12 @@
 * 8MPLUSLPD4-EVK: [imx8mpevk](https://github.com/usbarmory/tamago/tree/master/board/nxp/imx8mpevk)
 * EVB-LAN9696-24Port: [lan969evb](https://github.com/usbarmory/tamago/tree/master/board/microchip/lan9696evb)
 * Raspberry Pi: [pi](https://github.com/usbarmory/tamago/tree/master/board/raspberrypi)
-* SiFive Unleashed: [sifive_u](https://github.com/usbarmory/tamago/tree/master/board/qemu/sifive_u)
+* NuMaker-IIoT-NUC980G2: [nuc980iiot](https://github.com/usbarmory/tamago/tree/master/board/nuvoton/nuc980iiot)
 * AI Foundry Erbium: [erbium_emu](https://github.com/usbarmory/tamago/tree/master/board/aifoundry/erbium_emu)
 * AI Foundry ET-SoC-1: [sys_emu](https://github.com/usbarmory/tamago/tree/master/board/aifoundry/sys_emu)
+* MilkV Vega: [vega](https://github.com/usbarmory/tamago/tree/master/board/milkv/vega)
+* Nuclei QEMU: [eval_soc](https://github.com/usbarmory/tamago/tree/master/board/nuclei/eval_soc)
+* SiFive Unleashed: [sifive_u](https://github.com/usbarmory/tamago/tree/master/board/qemu/sifive_u)
 
 ## Processor support packages
 
@@ -28,9 +31,11 @@
 * NXP i.MX8MP: [imx8mp](https://github.com/usbarmory/tamago/tree/master/soc/nxp/imx8mp)
 * Microchip LAN969x: [lan969x](https://github.com/usbarmory/tamago/tree/master/soc/microchip/lan969x)
 * BCM2835: [bcm2835](https://github.com/usbarmory/tamago/tree/master/soc/bcm2835)
-* SiFive FU540: [fu540](https://github.com/usbarmory/tamago/tree/master/soc/sifive/fu540)
+* Nuvoton NUC980: [nuc980](https://github.com/usbarmory/tamago/tree/master/soc/nuvoton/nuc980)
 * AI Foundry Erbium: [erbium](https://github.com/usbarmory/tamago/tree/master/soc/aifoundry/erbium)
 * AI Foundry ET-SoC-1: [etsoc1](https://github.com/usbarmory/tamago/tree/master/soc/aifoundry/etsoc1)
+* Fisilink FSL91030: [fsl91030](https://github.com/usbarmory/tamago/tree/master/soc/fisilink/fsl91030)
+* SiFive FU540: [fu540](https://github.com/usbarmory/tamago/tree/master/soc/sifive/fu540)
 
 ## Applications
 
