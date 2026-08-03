@@ -23,6 +23,7 @@
 * MilkV Vega: [vega](https://github.com/usbarmory/tamago/tree/master/board/milkv/vega)
 * Nuclei QEMU: [eval_soc](https://github.com/usbarmory/tamago/tree/master/board/nuclei/eval_soc)
 * SiFive Unleashed: [sifive_u](https://github.com/usbarmory/tamago/tree/master/board/qemu/sifive_u)
+* QEMU virt: [virt](https://github.com/usbarmory/tamago/tree/master/board/qemu/virt)
 
 ## Processor support packages
 
@@ -36,6 +37,7 @@
 * AI Foundry ET-SoC-1: [etsoc1](https://github.com/usbarmory/tamago/tree/master/soc/aifoundry/etsoc1)
 * Fisilink FSL91030: [fsl91030](https://github.com/usbarmory/tamago/tree/master/soc/fisilink/fsl91030)
 * SiFive FU540: [fu540](https://github.com/usbarmory/tamago/tree/master/soc/sifive/fu540)
+* Loongson 3A5000: [ls3aa5000](https://github.com/usbarmory/tamago/tree/master/soc/loongson/ls3a5000)
 
 ## Applications
 
