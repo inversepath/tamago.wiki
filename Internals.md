@@ -212,11 +212,10 @@ if more, or alternate, space is required.
 ## Interrupts
 
 The handling of [interrupts](https://en.wikipedia.org/wiki/Interrupt) is
-achieved by `GOOS=tamago` specific `runtime.WakeG` which implements a pure Go
+achieved by `GOOS=tamago` specific `runtime.wakeG` which implements a pure Go
 assembly procedure to wake a sleeping goroutine.
 
-In combination with `runtime.GetG`, which obtains the current goroutine
-pointer, this allows to park an arbitrary goroutine and asynchronously wake it
+This allows to park an arbitrary goroutine and asynchronously wake it
 from an execution context outside the Go runtime, such as an interrupt service
 routine (ISR) vector.
 
