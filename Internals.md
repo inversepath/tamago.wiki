@@ -212,14 +212,13 @@ if more, or alternate, space is required.
 ## Interrupts
 
 The handling of [interrupts](https://en.wikipedia.org/wiki/Interrupt) is
-achieved by `GOOS=tamago` specific `runtime.wakeG` which implements a pure Go
-assembly procedure to wake a sleeping goroutine.
+achieved by the `GOOS=tamago` specific `os/signal.Relay` function, which is
+safe to call in assembly interrupt/exception handlers to relay a signal for
+[os/signal.Notify](https://pkg.go.dev/os/signal#Notify).
 
-This allows to park an arbitrary goroutine and asynchronously wake it
+This allows to an arbitrary goroutine to listen on a channel which is signaled
 from an execution context outside the Go runtime, such as an interrupt service
-routine (ISR) vector.
-
-This enables the following pattern to implement ISRs:
+routine (ISR) vector:
 
 ```go
 func ServiceInterrupts(isr func(id int)) {
@@ -227,8 +226,8 @@ func ServiceInterrupts(isr func(id int)) {
 	signal.Notify(c, irqSignal) // e.g. syscall.SIGTRAP
 
 	for {
-		// re-enable interrupts after we get parked
-		go irq_enable()
+		// (re)enable interrupts
+		irq_enable()
 
 		// wait for interrupt raised from Go assembly
 		// handler using signal.Relay(irqSignal)
@@ -250,11 +249,10 @@ More aggressive power management patterns can take advantage of countdown timers
 
 ```go
 runtime.Idle = func(pollUntil int64) {
-	if pollUntil == 0 {
-		return
+	if pollUntil > 0 {
+		cpu.SetAlarm(pollUntil)
 	}
 
-	cpu.SetAlarm(pollUntil)
 	cpu.WaitInterrupt()
 	cpu.SetAlarm(0)
 }
