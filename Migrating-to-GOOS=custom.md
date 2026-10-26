@@ -31,6 +31,6 @@ The following tamago library changes, against the current implementation, are im
 | `runtime/goos.RamSize`        | `mem.RamSize`                    |
 | `runtime/goos.RamStackOffset` | `mem.RamStackOffset`             |
 | `runtime.MemRegion`           | `mem.Region`                     |
-| `runtime.TextRegion`          | `mem.Text                        |
+| `runtime.TextRegion`          | `mem.Text`                       |
 | `(*CPU).GetTime`              | `(*CPU).GetTime(monotonic bool)` |
 | `runtime.CPU`                 | `(*CPU).Name`                    |
