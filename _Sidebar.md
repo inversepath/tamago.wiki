@@ -4,6 +4,7 @@
 * [Compatibility](https://github.com/usbarmory/tamago/wiki/Compatibility)
 * [Internals](https://github.com/usbarmory/tamago/wiki/Internals)
 * [FAQ](https://github.com/usbarmory/tamago/wiki/Frequently-Asked-Questions-(FAQ))
+* [Upstream proposal](https://github.com/usbarmory/tamago/wiki/Migrating-to-GOOS=custom)
 
 ## Platform support packages
 
