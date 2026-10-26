@@ -216,7 +216,7 @@ consideration ([#73608](https://github.com/golang/go/issues/73608)).
 
 The current proposal introduces several changes for migrating from
 `GOOS=tamago`
-[`GOOS=custom`](https://github.com/usbarmory/tamago/wiki/Migrating-to-GOOS=custom).
+[to `GOOS=custom`](https://github.com/usbarmory/tamago/wiki/Migrating-to-GOOS=custom).
 
 ## How can I debug applications?
 
