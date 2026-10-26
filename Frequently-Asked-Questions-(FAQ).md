@@ -214,6 +214,10 @@ While past proposals for official inclusion have been rejected
 [#46802](https://github.com/golang/go/issues/46802)) a current one is up for
 consideration ([#73608](https://github.com/golang/go/issues/73608)).
 
+The current proposal introduces several changes for migrating from
+`GOOS=tamago`
+[`GOOS=custom`](https://github.com/usbarmory/tamago/wiki/Migrating-to-GOOS=custom).
+
 ## How can I debug applications?
 
 On real hardware [GDB and JTAG are available](https://github.com/usbarmory/tamago/tree/master/board/usbarmory#executing-and-debugging).
