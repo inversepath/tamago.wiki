@@ -9,7 +9,7 @@ stdlib is tested using original distribution tests, status is tracked through a
 Distribution tests are executed under the default implementation for
 [runtime/goos](https://github.com/usbarmory/tamago-go/tree/latest/src/runtime/goos)
 which provides standard Linux system calls bridge for `GOOS=tamago` under Linux
-on amd64/arm/arm64/riscv64 architectures.
+on amd64/arm/arm64/loong64/riscv64 architectures.
 
 The following test runs can be executed within a built
 [TamaGo compiler](https://github.com/usbarmory/tamago-go)
