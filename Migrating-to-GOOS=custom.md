@@ -1,4 +1,4 @@
-The Go distribution changes created for `GOOS=tamago`, and required by the [tamago package](https://github.com/usbarmory/tamago) are part of an [upstream proposal](https://github.com/golang/go/issues/73608) with accompanying [design document](https://go-review.googlesource.com/c/proposal/+/821260/12/design/73608-custom-goos.md).
+The Go distribution changes created for `GOOS=tamago`, and required by the [tamago package](https://github.com/usbarmory/tamago), are part of an [upstream proposal](https://github.com/golang/go/issues/73608) with accompanying [design document](https://go-review.googlesource.com/c/proposal/+/821260/12/design/73608-custom-goos.md).
 
 > [!IMPORTANT]
 > These changes will be part of the future major release of [tamago-go](https://github.com/usbarmory/tamago-go) and [tamago](https://github.com/usbarmory/tamago), regardless of upstream adoption.
