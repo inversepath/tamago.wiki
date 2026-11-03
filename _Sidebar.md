@@ -53,6 +53,7 @@
 * [tamago-sev-example](https://github.com/usbarmory/tamago-sev-example)
 * [kotama](https://github.com/usbarmory/kotama)
 * [kanzashi](https://github.com/abarisani/kanzashi)
+* [eggshell](https://github.com/usbarmory/eggshell)
 
 ## External drivers
 
