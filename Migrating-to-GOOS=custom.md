@@ -1,7 +1,7 @@
 The Go distribution changes created for `GOOS=tamago`, and required by the [tamago package](https://github.com/usbarmory/tamago), are part of an [upstream proposal](https://github.com/golang/go/issues/73608) and described in its [design document](https://go-review.googlesource.com/c/proposal/+/821260/12/design/73608-custom-goos.md).
 
 > [!IMPORTANT]
-> These changes will be part of the future major release of [tamago-go](https://github.com/usbarmory/tamago-go) and [tamago](https://github.com/usbarmory/tamago), regardless of upstream adoption.
+> These changes, except the `GOOS` target rename, will be part of future major releases of [tamago-go](https://github.com/usbarmory/tamago-go) and [tamago](https://github.com/usbarmory/tamago) regardless of upstream adoption.
 
 The following Go distribution changes, against the current implementation, are introduced by the proposal:
 
@@ -35,7 +35,7 @@ The following tamago library changes, against the current implementation, are im
 | `(*CPU).GetTime`              | `(*CPU).GetTime(monotonic bool)` |
 | `runtime.CPU`                 | `(*CPU).Name`                    |
 
-All changes are implemented in the following repositories:
+All such changes, except the `GOOS` renaming which will still be tracked as `tamago` until upstream acceptance, are implemented in the following repositories:
   * https://github.com/abarisani/tamago-go/tree/tamago1.27.5-73608
   * https://github.com/abarisani/tamago/tree/proposal
   * https://github.com/abarisani/tamago-example/tree/proposal
