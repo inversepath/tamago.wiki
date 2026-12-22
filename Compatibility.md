@@ -9,12 +9,11 @@ stdlib is tested using original distribution tests, status is tracked through a
 Distribution tests are executed under the default implementation for
 [runtime/goos](https://github.com/usbarmory/tamago-go/tree/latest/src/runtime/goos)
 which provides standard Linux system calls bridge for `GOOS=tamago` under Linux
-on amd64/arm/arm64/loong64/riscv64 architectures.
+on `GOARCH` set to either `amd64`, `arm`, `arm64`, `loong64`, `riscv64` architectures.
 
 The following test runs can be executed within a built
 [TamaGo compiler](https://github.com/usbarmory/tamago-go)
 on native Linux or under cross-compilation, with the relevant `GOARCH` override, as supported by
-
 [qemu-user-static](https://www.qemu.org/docs/master/user/main.html)
 via
 [binfmt_misc](https://docs.kernel.org/admin-guide/binfmt-misc.html).
