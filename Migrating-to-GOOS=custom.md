@@ -36,6 +36,6 @@ The following tamago library changes, against the current implementation, are im
 | `runtime.CPU`                 | `(*CPU).Name`                    |
 
 All changes are implemented in the following repositories:
-  * https://github.com/abarisani/tamago-go/tree/tamago1.27.4-73608
+  * https://github.com/abarisani/tamago-go/tree/tamago1.27.5-73608
   * https://github.com/abarisani/tamago/tree/proposal
   * https://github.com/abarisani/tamago-example/tree/proposal
